@@ -3,7 +3,8 @@ type: software
 message: "Experimental results. See TERMS.md. If you use Hercyna or the released decision-scored benchmark tables in your research or engineering evaluation, please cite it using this metadata."
 title: "Hercyna: Decision-Scored Agent Memory Benchmark"
 version: "3.0.0"
-date-released: "2026-12-17"
+date-released: "2026-12-16"
+doi: "10.5281/zenodo.25277199"
 url: "https://hercyna.org"
 repository-code: "https://github.com/hercyna/hercyna"
 license:
@@ -16,6 +17,9 @@ authors:
     affiliation: "Independent Researcher"
     orcid: "https://orcid.org/0009-0008-2191-6575"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25277200"
+    description: "Zenodo archive of v3.0.0"
   - type: url
     value: "https://osf.io/sxum5"
     description: "Study 3 (protocol v3) OSF preregistration"

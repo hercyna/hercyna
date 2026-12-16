@@ -3170,7 +3170,7 @@ def _method_prose(root: Path) -> str:
         'Released synthetic cases and metric pack files are licensed under CC BY 4.0 (<code>LICENSE-DATA</code>). '
         'See <a href="legal.html">Legal notice</a> and <a href="terms.html">Terms of use</a>.</p></section>'
         + '<section id="citation"><h2>Citation</h2>'
-        '<p>Release metadata lives in <code>CITATION.cff</code> (version <code>3.0.0</code>, date <code>2026-12-17</code>).</p>'
+        '<p>Release metadata lives in <code>CITATION.cff</code> (version <code>3.0.0</code>, date <code>2026-12-16</code>).</p>'
         '<div class="code-block"><div class="code-head"><span>BibTeX</span>'
         + _copy_btn(BIBTEX_ENTRY, "Copy BibTeX")
         + f'</div><pre><code>{E(BIBTEX_ENTRY)}</code></pre></div></section>'

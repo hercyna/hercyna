@@ -2,7 +2,7 @@
 
 All notable changes to Hercyna, the agent-memory benchmark.
 
-## v3.0.0 (2026-12-17)
+## v3.0.0 (2026-12-16)
 
 ### Added
 

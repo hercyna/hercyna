@@ -1,5 +1,7 @@
 # Hercyna
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25277199.svg)](https://doi.org/10.5281/zenodo.25277199)
+
 Hercyna scores agent memory products by the decisions an agent makes from what they return. Each case is a dated history and one request. A memory product reads the history and returns a short view. A decider model reads only that view and picks one of five discrete actions. A rule oracle knows the right action.
 
 Every metric is shown side by side: **wrong action**, **withheld action** and **right action**, paired with the decider's own **full-history noise floor**, **ledger spend** and the count of **ingest-error cases left out**. Rows are **unranked** (baselines first, then products alphabetically). In Study 3 (protocol v3), the every-decider rule applies: two products separate only when the adjusted paired test passes on every decider, in the same direction. Every product row shows its failed-ingest count and 5% threshold status (`> 15` of `300` cases triggers the unreliable-at-this-configuration badge).
@@ -175,7 +177,7 @@ uv run bench verdict results/table/v2/chat_agent/*/* --accept-terms
 - **Synthetic cases:** all 300 Study 3 (v3) cases, all 300 Study 2 (v2) cases and all 300 Study 1 (v1) cases come from deterministic generators, not production logs.
 - **Scoped adapter configurations:** Study 3 compares Mem0 `2.2.1`, LangMem `0.0.30` and Graphiti `0.31.2`. Products ran their package defaults or quickstart, with one memory-side model (`deepseek-v4.1-flash`), one embedder (`bge-m3`) and one view size (`1,000` tokens) shared across all three. Each product writes `25` records at a time. Graphiti returns edge facts only, without `valid_at` or `invalid_at` dates.
 - **Ingest-error cases left out:** in Study 3, Mem0 and LangMem had `0/300` failed ingests while Graphiti had `13/300` (`4.3%`) on Build 1 and `14/300` (`4.7%`) on Build 2 (`0` overlap). Left-out counts are shown beside every row and scored under both failed-ingest brackets (`empty_view` and `counted_wrong`).
-- **Release version:** this release is `v3.0.0` (matching `CITATION.cff`, `.zenodo.json` and `CHANGELOG.md`).
+- **Release version:** this release is `v3.0.0` (matching `CITATION.cff`, `.zenodo.json` and `CHANGELOG.md`). Its archive is [doi:10.5281/zenodo.25277200](https://doi.org/10.5281/zenodo.25277200). The badge at the top links to all versions.
 - The Python package version is frozen with the protocol hash. The release version is 3.0.0.
 
 See [docs/positioning.md](docs/positioning.md) for how Hercyna compares with LongMemEval, LoCoMo, MemoryAgentBench, MemBench and GoodAI LTM Benchmark.
