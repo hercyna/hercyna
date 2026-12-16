@@ -1,0 +1,23 @@
+{
+  "cv3tabl1296280266-0037": {
+    "at": "2026-12-10T22:25:32Z",
+    "case_id": "cv3tabl1296280266-0037",
+    "elapsed_seconds": 185.455,
+    "error": "LLM returned an empty response",
+    "error_type": "EmptyResponseError"
+  },
+  "cv3tabl1296280266-0201": {
+    "at": "2026-12-10T22:54:15Z",
+    "case_id": "cv3tabl1296280266-0201",
+    "elapsed_seconds": 215.07,
+    "error": "LLM returned an empty response",
+    "error_type": "EmptyResponseError"
+  },
+  "cv3tabl1296280266-0247": {
+    "at": "2026-12-10T22:58:04Z",
+    "case_id": "cv3tabl1296280266-0247",
+    "elapsed_seconds": 229.388,
+    "error": "LLM returned an empty response",
+    "error_type": "EmptyResponseError"
+  }
+}

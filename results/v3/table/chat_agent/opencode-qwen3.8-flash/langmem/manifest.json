@@ -1,0 +1,127 @@
+{
+  "adapters": [
+    {
+      "config_label": "default",
+      "config_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "name": "full",
+      "product_version": "builtin"
+    },
+    {
+      "config_label": "c25",
+      "config_sha256": "3518fbc56544ea7b04f6393077cc0fe38fa2307e440dbf4e8495a020a4ac59ca",
+      "name": "langmem",
+      "product_version": "0.0.30"
+    }
+  ],
+  "attempts": 1,
+  "bootstrap": {
+    "reps": 10000,
+    "seed": 11
+  },
+  "budgets": [
+    1000
+  ],
+  "cap_usd": 7.194925,
+  "cases": {
+    "n": 300,
+    "path": "data/v3/chat_agent/table_cases.jsonl",
+    "sha256": "563461be05902a76f5eb5413680e1cb9eb5a6715303ea3390ef2c8f8a211271d"
+  },
+  "code": {
+    "git_commit": "08a554c31f1a2a1322a9cb52c4092c8a9bb0760f",
+    "version": "0.0.1"
+  },
+  "created": "2026-12-02T17:59:48+00:00",
+  "deciders": [
+    {
+      "id": "opencode-qwen3.8-flash",
+      "key_source": null,
+      "meter_step": 5,
+      "model": "opencode/qwen3.8-flash",
+      "opencode_binary_version": "2.3.0",
+      "opencode_version": "2.3.0",
+      "params": {},
+      "price": {
+        "as_of": "2026-11-23",
+        "input_per_m": 0.15,
+        "output_per_m": 0.47,
+        "source": "OpenCode Console pricing recorded 2026-11-23"
+      },
+      "prompt_version": "v1",
+      "snapshot_date": "2026-11-23",
+      "transport": "opencode_cli"
+    }
+  ],
+  "environment": {
+    "ledger": "v3",
+    "ledger_module": "ledger_v4",
+    "packages": {
+      "graphiti-core": "not_installed",
+      "langmem": "0.0.30",
+      "mem0ai": "not_installed"
+    },
+    "protocol_step": 2,
+    "python_version": "3.12.13",
+    "table_runner": "scripts/run_v3_table.py",
+    "table_runner_sha256": "c51cde20f5c98d2b867d2e17e09f593ec49fecf3905150aaf50588b2b615f742",
+    "venv_name": "venv-langmem"
+  },
+  "error": null,
+  "files": {
+    "calls.jsonl": "79a56ae66c98e579c77dfdf0466dd813ce6a132ff8887bb0b2804e3cbf184995",
+    "health.json": "bb85b9ad7e0b306dc110f4a2329445e2cdd63144175b0d24b13f8c01030bc896",
+    "metrics.jsonl": "24710837d6084a3026f735c2e0743e36254ae6dc28e9ace0d271a71e6a5d7d2a",
+    "spend.json": "c0ae425b2a2f9d3edbd6d0698f48810ed1bac52909113794279d3c2c57e9466b",
+    "summary.json": "0e38e6c30441d1432070366d19ae94daaab41ee22735fcfa949b944f467bf65b",
+    "timings.jsonl": "c057f0660be5274b153958abee919d42a7c4d02a4c0a8035e9fc8a33e29b3354"
+  },
+  "finished": "2026-12-02T19:45:43+00:00",
+  "grade": "table",
+  "incomplete_cells": [],
+  "ledger": "v3",
+  "memory_side": {
+    "chat_model": "deepseek-v4.1-flash",
+    "config_sha256": "6b010a180ff94079b07dc08670e67a8e84f46d1cd75f725f1a48c00561f8b4b4",
+    "embeddings_model": "bge-m3",
+    "id": "opencode-deepseek-v4.1-flash-bge-m3"
+  },
+  "meter_step": 5,
+  "parallel": 4,
+  "protocol": {
+    "path": "protocol/v3.json",
+    "protocol_sha256": "e6e6627c61eddf930296b8b3ff799f46aa45dac4e10022ebba01f46d4cb0f24c",
+    "steps": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "version": "v3"
+  },
+  "repeats": 3,
+  "run_id": "v3-b1-opencode-qwen3.8-flash-langmem",
+  "snapshots": {
+    "deciders": {
+      "opencode-qwen3.8-flash": {
+        "model_id": "opencode/qwen3.8-flash",
+        "opencode_version": "opencode v2.3.0",
+        "snapshot_date": "2026-11-23",
+        "transport": "opencode_cli"
+      }
+    },
+    "memory_side": {
+      "chat_model": "deepseek-v4.1-flash",
+      "chat_snapshot_date": "2026-11-23",
+      "embeddings_model": "bge-m3",
+      "embeddings_snapshot_date": "2026-11-23",
+      "id": "opencode-deepseek-v4.1-flash-bge-m3",
+      "opencode_version": "opencode v2.3.0"
+    },
+    "recorded_at_utc": "2026-12-02T19:45:43+00:00"
+  },
+  "started": "2026-12-02T17:59:48+00:00",
+  "state": "complete",
+  "track": "chat_agent",
+  "v3_cap_usd": 106.0,
+  "v3_stop_usd": 95.7
+}

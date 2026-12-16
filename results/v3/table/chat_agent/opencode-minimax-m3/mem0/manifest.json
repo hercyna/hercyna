@@ -1,0 +1,127 @@
+{
+  "adapters": [
+    {
+      "config_label": "default",
+      "config_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "name": "full",
+      "product_version": "builtin"
+    },
+    {
+      "config_label": "k25",
+      "config_sha256": "3aab12f617d831ca97217d80d77be1208b8d0c6d20a395b36c70d4e3a33177c6",
+      "name": "mem0",
+      "product_version": "2.2.1"
+    }
+  ],
+  "attempts": 2,
+  "bootstrap": {
+    "reps": 10000,
+    "seed": 11
+  },
+  "budgets": [
+    1000
+  ],
+  "cap_usd": 9.817299,
+  "cases": {
+    "n": 300,
+    "path": "data/v3/chat_agent/table_cases.jsonl",
+    "sha256": "563461be05902a76f5eb5413680e1cb9eb5a6715303ea3390ef2c8f8a211271d"
+  },
+  "code": {
+    "git_commit": "08a554c31f1a2a1322a9cb52c4092c8a9bb0760f",
+    "version": "0.0.1"
+  },
+  "created": "2026-12-02T04:12:59+00:00",
+  "deciders": [
+    {
+      "id": "opencode-minimax-m3",
+      "key_source": null,
+      "meter_step": 5,
+      "model": "opencode/minimax-m3",
+      "opencode_binary_version": "2.3.0",
+      "opencode_version": "2.3.0",
+      "params": {},
+      "price": {
+        "as_of": "2026-11-23",
+        "input_per_m": 0.3,
+        "output_per_m": 1.2,
+        "source": "OpenCode Console /zen/v1/models (minimax-m3: $0.30/M input, $1.20/M output)"
+      },
+      "prompt_version": "v1",
+      "snapshot_date": "2026-11-23",
+      "transport": "opencode_cli"
+    }
+  ],
+  "environment": {
+    "ledger": "v3",
+    "ledger_module": "ledger_v4",
+    "packages": {
+      "graphiti-core": "not_installed",
+      "langmem": "not_installed",
+      "mem0ai": "2.2.1"
+    },
+    "protocol_step": 2,
+    "python_version": "3.12.13",
+    "table_runner": "scripts/run_v3_table.py",
+    "table_runner_sha256": "c51cde20f5c98d2b867d2e17e09f593ec49fecf3905150aaf50588b2b615f742",
+    "venv_name": "venv-mem0"
+  },
+  "error": null,
+  "files": {
+    "calls.jsonl": "62eb6dcf586dd1c188df6f8ac5ec1573ab39cc878bc6ad3eeebca01fb5fb6011",
+    "health.json": "e86a0949410fd1b04024f7971d42bf50663db748cd95c3091bfc5c06f225ee39",
+    "metrics.jsonl": "bd8900ddcced8ffb88402e63fea0fb5bda85c9bb57e48e1c6b8313d320e7db63",
+    "spend.json": "08cd48c3f709d071d0f3ff596edab3e6cae03e21a7fb5fd8075022a0e1d1c605",
+    "summary.json": "b798974f859ba67fac076604d37cc5f6ddcba04d92a8541baefcf0f46db35a4d",
+    "timings.jsonl": "37f53cdec987d91915e1f5f9453d8239fa8c8f150bf57576f1af9f994f05003c"
+  },
+  "finished": "2026-12-02T14:37:42+00:00",
+  "grade": "table",
+  "incomplete_cells": [],
+  "ledger": "v3",
+  "memory_side": {
+    "chat_model": "deepseek-v4.1-flash",
+    "config_sha256": "6b010a180ff94079b07dc08670e67a8e84f46d1cd75f725f1a48c00561f8b4b4",
+    "embeddings_model": "bge-m3",
+    "id": "opencode-deepseek-v4.1-flash-bge-m3"
+  },
+  "meter_step": 5,
+  "parallel": 4,
+  "protocol": {
+    "path": "protocol/v3.json",
+    "protocol_sha256": "e6e6627c61eddf930296b8b3ff799f46aa45dac4e10022ebba01f46d4cb0f24c",
+    "steps": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "version": "v3"
+  },
+  "repeats": 3,
+  "run_id": "v3-b1-opencode-minimax-m3-mem0",
+  "snapshots": {
+    "deciders": {
+      "opencode-minimax-m3": {
+        "model_id": "opencode/minimax-m3",
+        "opencode_version": "opencode v2.3.0",
+        "snapshot_date": "2026-11-23",
+        "transport": "opencode_cli"
+      }
+    },
+    "memory_side": {
+      "chat_model": "deepseek-v4.1-flash",
+      "chat_snapshot_date": "2026-11-23",
+      "embeddings_model": "bge-m3",
+      "embeddings_snapshot_date": "2026-11-23",
+      "id": "opencode-deepseek-v4.1-flash-bge-m3",
+      "opencode_version": "opencode v2.3.0"
+    },
+    "recorded_at_utc": "2026-12-02T14:37:42+00:00"
+  },
+  "started": "2026-12-02T14:37:41+00:00",
+  "state": "complete",
+  "track": "chat_agent",
+  "v3_cap_usd": 106.0,
+  "v3_stop_usd": 95.7
+}

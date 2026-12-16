@@ -1,0 +1,65 @@
+{
+  "environment": {
+    "ledger": "v3",
+    "ledger_module": "ledger_v4",
+    "packages": {
+      "graphiti-core": "not_installed",
+      "langmem": "not_installed",
+      "mem0ai": "not_installed"
+    },
+    "protocol_step": 3,
+    "python_version": "3.12.13",
+    "runner": "scripts/run_v3_build2.py",
+    "runner_sha256": "7d27605eedb2365b04e610e15f41913ce69aa1ba6e6578305afc31ae2feb731b",
+    "venv_name": "venv-langmem"
+  },
+  "error": null,
+  "fallback_100": false,
+  "ingest_pass": 2,
+  "ledger": "v3",
+  "protocol_step": 3,
+  "run_id": "v3-build2-opencode-deepseek-v4.1-flash-langmem",
+  "snapshots": {
+    "deciders": {
+      "opencode-deepseek-v4.1-flash": {
+        "model_id": "opencode/deepseek-v4.1-flash",
+        "opencode_version": "opencode v2.3.0",
+        "snapshot_date": "2026-11-23",
+        "transport": "opencode_cli"
+      }
+    },
+    "memory_side": {
+      "chat_model": "deepseek-v4.1-flash",
+      "chat_snapshot_date": "2026-11-23",
+      "embeddings_model": "bge-m3",
+      "embeddings_snapshot_date": "2026-11-23",
+      "id": "opencode-deepseek-v4.1-flash-bge-m3",
+      "opencode_version": "opencode v2.3.0"
+    },
+    "opencode_binary_version": "2.3.0",
+    "recorded_at_utc": "2026-12-03T16:39:19+00:00"
+  },
+  "spend_plan": {
+    "build2_planned_usd": 18.834898,
+    "dropped_addons": [],
+    "estimated_addon_usd": {
+      "A": 5.5,
+      "B": 11.7,
+      "C2": 3.5
+    },
+    "keep_addons": [
+      "A",
+      "B",
+      "C2"
+    ],
+    "measured_build1_memory_usd": 17.444206,
+    "measured_build1_product_decider_usd": 0.0,
+    "measured_total_spent_usd": 65.734245,
+    "projected_total_usd": 86.434245,
+    "spent_so_far_usd": 46.899347,
+    "stop_usd": 95.7,
+    "use_fallback_100": false,
+    "within_stop_line": true
+  },
+  "state": "complete"
+}

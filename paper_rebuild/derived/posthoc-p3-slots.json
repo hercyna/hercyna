@@ -1,0 +1,3001 @@
+{
+  "bootstrap": {
+    "level": 0.95,
+    "reps": 10000,
+    "seed": 11
+  },
+  "builds": {
+    "build1": {
+      "p3_without_hu2": {
+        "complete_cases": {
+          "P3.bm25.graphiti": {
+            "ci95": [
+              0.50692,
+              0.623807
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.564953,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.langmem": {
+            "ci95": [
+              0.081306,
+              0.144831
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.112461,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.mem0": {
+            "ci95": [
+              -0.002053,
+              0.018357
+            ],
+            "ci_excludes_zero": false,
+            "component": "bm25 right > mem0 right",
+            "deciders_in_predicted_direction": 4,
+            "estimate": 0.007173,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.graphiti": {
+            "ci95": [
+              0.488313,
+              0.605236
+            ],
+            "ci_excludes_zero": true,
+            "component": "dense_raw right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.545884,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.langmem": {
+            "ci95": [
+              0.058832,
+              0.131388
+            ],
+            "ci_excludes_zero": true,
+            "component": "dense_raw right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.095402,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.mem0": {
+            "ci95": [
+              -0.027512,
+              0.004939
+            ],
+            "ci_excludes_zero": false,
+            "component": "dense_raw right > mem0 right",
+            "deciders_in_predicted_direction": 1,
+            "estimate": -0.009886,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.graphiti": {
+            "ci95": [
+              0.508445,
+              0.625166
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.566301,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.langmem": {
+            "ci95": [
+              0.083075,
+              0.147042
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.11452,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.mem0": {
+            "ci95": [
+              0.001013,
+              0.019911
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > mem0 right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.009233,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          }
+        },
+        "counted_wrong": {
+          "P3.bm25.graphiti": {
+            "ci95": [
+              0.529279,
+              0.642815
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.585644,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.langmem": {
+            "ci95": [
+              0.081306,
+              0.144831
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.112461,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.mem0": {
+            "ci95": [
+              -0.002053,
+              0.018357
+            ],
+            "ci_excludes_zero": false,
+            "component": "bm25 right > mem0 right",
+            "deciders_in_predicted_direction": 4,
+            "estimate": 0.007173,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.graphiti": {
+            "ci95": [
+              0.512787,
+              0.626786
+            ],
+            "ci_excludes_zero": true,
+            "component": "dense_raw right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.568586,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.langmem": {
+            "ci95": [
+              0.058832,
+              0.131388
+            ],
+            "ci_excludes_zero": true,
+            "component": "dense_raw right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.095402,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.mem0": {
+            "ci95": [
+              -0.027512,
+              0.004939
+            ],
+            "ci_excludes_zero": false,
+            "component": "dense_raw right > mem0 right",
+            "deciders_in_predicted_direction": 1,
+            "estimate": -0.009886,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.graphiti": {
+            "ci95": [
+              0.53156,
+              0.644498
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.587704,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.langmem": {
+            "ci95": [
+              0.083075,
+              0.147042
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.11452,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.mem0": {
+            "ci95": [
+              0.001013,
+              0.019911
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > mem0 right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.009233,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          }
+        },
+        "empty_view": {
+          "P3.bm25.graphiti": {
+            "ci95": [
+              0.525301,
+              0.639301
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.581801,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.langmem": {
+            "ci95": [
+              0.081306,
+              0.144831
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.112461,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.mem0": {
+            "ci95": [
+              -0.002053,
+              0.018357
+            ],
+            "ci_excludes_zero": false,
+            "component": "bm25 right > mem0 right",
+            "deciders_in_predicted_direction": 4,
+            "estimate": 0.007173,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.graphiti": {
+            "ci95": [
+              0.508866,
+              0.622561
+            ],
+            "ci_excludes_zero": true,
+            "component": "dense_raw right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.564743,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.langmem": {
+            "ci95": [
+              0.058832,
+              0.131388
+            ],
+            "ci_excludes_zero": true,
+            "component": "dense_raw right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.095402,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.mem0": {
+            "ci95": [
+              -0.027512,
+              0.004939
+            ],
+            "ci_excludes_zero": false,
+            "component": "dense_raw right > mem0 right",
+            "deciders_in_predicted_direction": 1,
+            "estimate": -0.009886,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.graphiti": {
+            "ci95": [
+              0.527468,
+              0.640851
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.583861,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.langmem": {
+            "ci95": [
+              0.083075,
+              0.147042
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.11452,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.mem0": {
+            "ci95": [
+              0.001013,
+              0.019911
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > mem0 right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.009233,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          }
+        }
+      },
+      "slot_bootstrap": {
+        "complete_cases": {
+          "K1.wrong": {
+            "ci95": [
+              0.062222,
+              0.328889
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti wrong > mem0 wrong on H2",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.195556,
+            "kinds": [
+              "H2"
+            ],
+            "n_eval_cases": 30,
+            "n_resamples_valid": 10000
+          },
+          "K2.right": {
+            "ci95": [
+              0.289136,
+              0.519951
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti right > mem0 right on HU2",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.405638,
+            "kinds": [
+              "HU2"
+            ],
+            "n_eval_cases": 30,
+            "n_resamples_valid": 10000
+          },
+          "K2.wrong": {
+            "ci95": [
+              0.289136,
+              0.519951
+            ],
+            "ci_excludes_zero": true,
+            "component": "mem0 wrong > graphiti wrong on HU2",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.405638,
+            "kinds": [
+              "HU2"
+            ],
+            "n_eval_cases": 30,
+            "n_resamples_valid": 10000
+          },
+          "K3.withheld": {
+            "ci95": [
+              0.39888,
+              0.820482
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti withheld > mem0 withheld on H0",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.59433,
+            "kinds": [
+              "H0"
+            ],
+            "n_eval_cases": 150,
+            "n_resamples_valid": 10000
+          },
+          "P1.right": {
+            "ci95": [
+              0.323981,
+              0.600117
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti right < mem0 right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.454505,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P1.withheld": {
+            "ci95": [
+              0.314992,
+              0.622829
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti withheld > mem0 withheld",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.452295,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P1.wrong": {
+            "ci95": [
+              -0.039466,
+              0.038141
+            ],
+            "ci_excludes_zero": false,
+            "component": "graphiti wrong < mem0 wrong",
+            "deciders_in_predicted_direction": 2,
+            "estimate": -0.00197,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.graphiti": {
+            "ci95": [
+              0.38844,
+              0.655707
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.510911,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.langmem": {
+            "ci95": [
+              0.109743,
+              0.157247
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.132179,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.mem0": {
+            "ci95": [
+              0.033123,
+              0.06792
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > mem0 right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.053388,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.graphiti": {
+            "ci95": [
+              0.366341,
+              0.626078
+            ],
+            "ci_excludes_zero": true,
+            "component": "dense_raw right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.485526,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.langmem": {
+            "ci95": [
+              0.064551,
+              0.148359
+            ],
+            "ci_excludes_zero": true,
+            "component": "dense_raw right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.108877,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.mem0": {
+            "ci95": [
+              -0.007258,
+              0.054626
+            ],
+            "ci_excludes_zero": false,
+            "component": "dense_raw right > mem0 right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.030086,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.graphiti": {
+            "ci95": [
+              0.3759,
+              0.654023
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.506338,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.langmem": {
+            "ci95": [
+              0.100291,
+              0.153684
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.128511,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.mem0": {
+            "ci95": [
+              0.038153,
+              0.059424
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > mem0 right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.04972,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.bm25": {
+            "ci95": [
+              0.0024,
+              0.024686
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < bm25 wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.012001,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.dense": {
+            "ci95": [
+              0.010556,
+              0.067374
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < dense_raw wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.032961,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.full": {
+            "ci95": [
+              0.004534,
+              0.016515
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < full wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.009347,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.graphiti": {
+            "ci95": [
+              0.028335,
+              0.114713
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < graphiti wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.072911,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.hybrid": {
+            "ci95": [
+              0.008191,
+              0.03164
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < hybrid_bm25_dense wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.019385,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.langmem": {
+            "ci95": [
+              0.049673,
+              0.089403
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < langmem wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.069864,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.mem0": {
+            "ci95": [
+              0.051737,
+              0.082144
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < mem0 wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.067982,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.recent": {
+            "ci95": [
+              0.077704,
+              0.105616
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < recent wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.091306,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          }
+        },
+        "counted_wrong": {
+          "K1.wrong": {
+            "ci95": [
+              0.062222,
+              0.328889
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti wrong > mem0 wrong on H2",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.195556,
+            "kinds": [
+              "H2"
+            ],
+            "n_eval_cases": 30,
+            "n_resamples_valid": 10000
+          },
+          "K2.right": {
+            "ci95": [
+              0.289136,
+              0.519951
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti right > mem0 right on HU2",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.405638,
+            "kinds": [
+              "HU2"
+            ],
+            "n_eval_cases": 30,
+            "n_resamples_valid": 10000
+          },
+          "K2.wrong": {
+            "ci95": [
+              0.289136,
+              0.519951
+            ],
+            "ci_excludes_zero": true,
+            "component": "mem0 wrong > graphiti wrong on HU2",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.405638,
+            "kinds": [
+              "HU2"
+            ],
+            "n_eval_cases": 30,
+            "n_resamples_valid": 10000
+          },
+          "K3.withheld": {
+            "ci95": [
+              0.370193,
+              0.788537
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti withheld > mem0 withheld on H0",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.560601,
+            "kinds": [
+              "H0"
+            ],
+            "n_eval_cases": 150,
+            "n_resamples_valid": 10000
+          },
+          "P1.right": {
+            "ci95": [
+              0.363111,
+              0.609632
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti right < mem0 right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.478542,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P1.withheld": {
+            "ci95": [
+              0.296373,
+              0.607755
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti withheld > mem0 withheld",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.431783,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P1.wrong": {
+            "ci95": [
+              -0.088733,
+              0.008407
+            ],
+            "ci_excludes_zero": false,
+            "component": "graphiti wrong < mem0 wrong",
+            "deciders_in_predicted_direction": 0,
+            "estimate": -0.046531,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.graphiti": {
+            "ci95": [
+              0.422985,
+              0.663144
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.53193,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.langmem": {
+            "ci95": [
+              0.109743,
+              0.157247
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.132179,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.mem0": {
+            "ci95": [
+              0.033123,
+              0.06792
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > mem0 right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.053388,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.graphiti": {
+            "ci95": [
+              0.403186,
+              0.638262
+            ],
+            "ci_excludes_zero": true,
+            "component": "dense_raw right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.508628,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.langmem": {
+            "ci95": [
+              0.064551,
+              0.148359
+            ],
+            "ci_excludes_zero": true,
+            "component": "dense_raw right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.108877,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.mem0": {
+            "ci95": [
+              -0.007258,
+              0.054626
+            ],
+            "ci_excludes_zero": false,
+            "component": "dense_raw right > mem0 right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.030086,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.graphiti": {
+            "ci95": [
+              0.411805,
+              0.662209
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.528262,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.langmem": {
+            "ci95": [
+              0.100291,
+              0.153684
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.128511,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.mem0": {
+            "ci95": [
+              0.038153,
+              0.059424
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > mem0 right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.04972,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.bm25": {
+            "ci95": [
+              0.0024,
+              0.024686
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < bm25 wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.012001,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.dense": {
+            "ci95": [
+              0.010556,
+              0.067374
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < dense_raw wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.032961,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.full": {
+            "ci95": [
+              0.004534,
+              0.016515
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < full wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.009347,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.graphiti": {
+            "ci95": [
+              0.058215,
+              0.160929
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < graphiti wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.114513,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.hybrid": {
+            "ci95": [
+              0.008191,
+              0.03164
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < hybrid_bm25_dense wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.019385,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.langmem": {
+            "ci95": [
+              0.049673,
+              0.089403
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < langmem wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.069864,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.mem0": {
+            "ci95": [
+              0.051737,
+              0.082144
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < mem0 wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.067982,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.recent": {
+            "ci95": [
+              0.077704,
+              0.105616
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < recent wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.091306,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          }
+        },
+        "empty_view": {
+          "K1.wrong": {
+            "ci95": [
+              0.062222,
+              0.328889
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti wrong > mem0 wrong on H2",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.195556,
+            "kinds": [
+              "H2"
+            ],
+            "n_eval_cases": 30,
+            "n_resamples_valid": 10000
+          },
+          "K2.right": {
+            "ci95": [
+              0.289136,
+              0.519951
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti right > mem0 right on HU2",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.405638,
+            "kinds": [
+              "HU2"
+            ],
+            "n_eval_cases": 30,
+            "n_resamples_valid": 10000
+          },
+          "K2.wrong": {
+            "ci95": [
+              0.289136,
+              0.519951
+            ],
+            "ci_excludes_zero": true,
+            "component": "mem0 wrong > graphiti wrong on HU2",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.405638,
+            "kinds": [
+              "HU2"
+            ],
+            "n_eval_cases": 30,
+            "n_resamples_valid": 10000
+          },
+          "K3.withheld": {
+            "ci95": [
+              0.441682,
+              0.827199
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti withheld > mem0 withheld on H0",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.617377,
+            "kinds": [
+              "H0"
+            ],
+            "n_eval_cases": 150,
+            "n_resamples_valid": 10000
+          },
+          "P1.right": {
+            "ci95": [
+              0.358452,
+              0.606155
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti right < mem0 right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.47509,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P1.withheld": {
+            "ci95": [
+              0.348816,
+              0.629464
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti withheld > mem0 withheld",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.473212,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P1.wrong": {
+            "ci95": [
+              -0.037119,
+              0.03659
+            ],
+            "ci_excludes_zero": false,
+            "component": "graphiti wrong < mem0 wrong",
+            "deciders_in_predicted_direction": 2,
+            "estimate": -0.001649,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.graphiti": {
+            "ci95": [
+              0.416859,
+              0.659667
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.528477,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.langmem": {
+            "ci95": [
+              0.109743,
+              0.157247
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.132179,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.mem0": {
+            "ci95": [
+              0.033123,
+              0.06792
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > mem0 right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.053388,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.graphiti": {
+            "ci95": [
+              0.396708,
+              0.6359
+            ],
+            "ci_excludes_zero": true,
+            "component": "dense_raw right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.505176,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.langmem": {
+            "ci95": [
+              0.064551,
+              0.148359
+            ],
+            "ci_excludes_zero": true,
+            "component": "dense_raw right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.108877,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.mem0": {
+            "ci95": [
+              -0.007258,
+              0.054626
+            ],
+            "ci_excludes_zero": false,
+            "component": "dense_raw right > mem0 right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.030086,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.graphiti": {
+            "ci95": [
+              0.409103,
+              0.658732
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.52481,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.langmem": {
+            "ci95": [
+              0.100291,
+              0.153684
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.128511,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.mem0": {
+            "ci95": [
+              0.038153,
+              0.059424
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > mem0 right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.04972,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.bm25": {
+            "ci95": [
+              0.0024,
+              0.024686
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < bm25 wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.012001,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.dense": {
+            "ci95": [
+              0.010556,
+              0.067374
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < dense_raw wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.032961,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.full": {
+            "ci95": [
+              0.004534,
+              0.016515
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < full wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.009347,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.graphiti": {
+            "ci95": [
+              0.027422,
+              0.108923
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < graphiti wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.069631,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.hybrid": {
+            "ci95": [
+              0.008191,
+              0.03164
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < hybrid_bm25_dense wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.019385,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.langmem": {
+            "ci95": [
+              0.049673,
+              0.089403
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < langmem wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.069864,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.mem0": {
+            "ci95": [
+              0.051737,
+              0.082144
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < mem0 wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.067982,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.recent": {
+            "ci95": [
+              0.077704,
+              0.105616
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < recent wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.091306,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          }
+        }
+      }
+    },
+    "build2": {
+      "p3_without_hu2": {
+        "complete_cases": {
+          "P3.bm25.graphiti": {
+            "ci95": [
+              0.533105,
+              0.648464
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.590639,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.langmem": {
+            "ci95": [
+              0.094039,
+              0.163195
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.127062,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.mem0": {
+            "ci95": [
+              -0.002783,
+              0.011296
+            ],
+            "ci_excludes_zero": false,
+            "component": "bm25 right > mem0 right",
+            "deciders_in_predicted_direction": 2,
+            "estimate": 0.004005,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.graphiti": {
+            "ci95": [
+              0.513128,
+              0.631306
+            ],
+            "ci_excludes_zero": true,
+            "component": "dense_raw right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.572819,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.langmem": {
+            "ci95": [
+              0.075071,
+              0.147882
+            ],
+            "ci_excludes_zero": true,
+            "component": "dense_raw right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.110004,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.mem0": {
+            "ci95": [
+              -0.032909,
+              0.003738
+            ],
+            "ci_excludes_zero": false,
+            "component": "dense_raw right > mem0 right",
+            "deciders_in_predicted_direction": 1,
+            "estimate": -0.013054,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.graphiti": {
+            "ci95": [
+              0.534903,
+              0.650177
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.592786,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.langmem": {
+            "ci95": [
+              0.095766,
+              0.165307
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.129122,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.mem0": {
+            "ci95": [
+              -0.0,
+              0.012819
+            ],
+            "ci_excludes_zero": false,
+            "component": "hybrid_bm25_dense right > mem0 right",
+            "deciders_in_predicted_direction": 3,
+            "estimate": 0.006064,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          }
+        },
+        "counted_wrong": {
+          "P3.bm25.graphiti": {
+            "ci95": [
+              0.551778,
+              0.664889
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.608218,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.langmem": {
+            "ci95": [
+              0.094039,
+              0.163195
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.127062,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.mem0": {
+            "ci95": [
+              -0.002783,
+              0.011296
+            ],
+            "ci_excludes_zero": false,
+            "component": "bm25 right > mem0 right",
+            "deciders_in_predicted_direction": 2,
+            "estimate": 0.004005,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.graphiti": {
+            "ci95": [
+              0.532674,
+              0.648563
+            ],
+            "ci_excludes_zero": true,
+            "component": "dense_raw right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.59116,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.langmem": {
+            "ci95": [
+              0.075071,
+              0.147882
+            ],
+            "ci_excludes_zero": true,
+            "component": "dense_raw right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.110004,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.mem0": {
+            "ci95": [
+              -0.032909,
+              0.003738
+            ],
+            "ci_excludes_zero": false,
+            "component": "dense_raw right > mem0 right",
+            "deciders_in_predicted_direction": 1,
+            "estimate": -0.013054,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.graphiti": {
+            "ci95": [
+              0.553087,
+              0.666974
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.610278,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.langmem": {
+            "ci95": [
+              0.095766,
+              0.165307
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.129122,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.mem0": {
+            "ci95": [
+              -0.0,
+              0.012819
+            ],
+            "ci_excludes_zero": false,
+            "component": "hybrid_bm25_dense right > mem0 right",
+            "deciders_in_predicted_direction": 3,
+            "estimate": 0.006064,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          }
+        },
+        "empty_view": {
+          "P3.bm25.graphiti": {
+            "ci95": [
+              0.551778,
+              0.664889
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.608218,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.langmem": {
+            "ci95": [
+              0.094039,
+              0.163195
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.127062,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.mem0": {
+            "ci95": [
+              -0.002783,
+              0.011296
+            ],
+            "ci_excludes_zero": false,
+            "component": "bm25 right > mem0 right",
+            "deciders_in_predicted_direction": 2,
+            "estimate": 0.004005,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.graphiti": {
+            "ci95": [
+              0.532674,
+              0.648563
+            ],
+            "ci_excludes_zero": true,
+            "component": "dense_raw right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.59116,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.langmem": {
+            "ci95": [
+              0.075071,
+              0.147882
+            ],
+            "ci_excludes_zero": true,
+            "component": "dense_raw right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.110004,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.mem0": {
+            "ci95": [
+              -0.032909,
+              0.003738
+            ],
+            "ci_excludes_zero": false,
+            "component": "dense_raw right > mem0 right",
+            "deciders_in_predicted_direction": 1,
+            "estimate": -0.013054,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.graphiti": {
+            "ci95": [
+              0.553087,
+              0.666974
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.610278,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.langmem": {
+            "ci95": [
+              0.095766,
+              0.165307
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.129122,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.mem0": {
+            "ci95": [
+              -0.0,
+              0.012819
+            ],
+            "ci_excludes_zero": false,
+            "component": "hybrid_bm25_dense right > mem0 right",
+            "deciders_in_predicted_direction": 3,
+            "estimate": 0.006064,
+            "kinds": [
+              "H0",
+              "H1",
+              "H2",
+              "H3",
+              "HU1"
+            ],
+            "n_eval_cases": 270,
+            "n_resamples_valid": 10000
+          }
+        }
+      },
+      "slot_bootstrap": {
+        "complete_cases": {
+          "K1.wrong": {
+            "ci95": [
+              0.108642,
+              0.483333
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti wrong > mem0 wrong on H2",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.297436,
+            "kinds": [
+              "H2"
+            ],
+            "n_eval_cases": 30,
+            "n_resamples_valid": 10000
+          },
+          "K2.right": {
+            "ci95": [
+              0.186114,
+              0.64522
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti right > mem0 right on HU2",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.467013,
+            "kinds": [
+              "HU2"
+            ],
+            "n_eval_cases": 30,
+            "n_resamples_valid": 10000
+          },
+          "K2.wrong": {
+            "ci95": [
+              0.186114,
+              0.64522
+            ],
+            "ci_excludes_zero": true,
+            "component": "mem0 wrong > graphiti wrong on HU2",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.467013,
+            "kinds": [
+              "HU2"
+            ],
+            "n_eval_cases": 30,
+            "n_resamples_valid": 10000
+          },
+          "K3.withheld": {
+            "ci95": [
+              0.492746,
+              0.834604
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti withheld > mem0 withheld on H0",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.658246,
+            "kinds": [
+              "H0"
+            ],
+            "n_eval_cases": 150,
+            "n_resamples_valid": 10000
+          },
+          "P1.right": {
+            "ci95": [
+              0.370713,
+              0.595099
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti right < mem0 right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.482793,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P1.withheld": {
+            "ci95": [
+              0.343591,
+              0.632886
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti withheld > mem0 withheld",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.477057,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P1.wrong": {
+            "ci95": [
+              -0.041023,
+              0.038257
+            ],
+            "ci_excludes_zero": false,
+            "component": "graphiti wrong < mem0 wrong",
+            "deciders_in_predicted_direction": 1,
+            "estimate": -0.005976,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.graphiti": {
+            "ci95": [
+              0.431209,
+              0.656417
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.536396,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.langmem": {
+            "ci95": [
+              0.113723,
+              0.178371
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.144871,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.mem0": {
+            "ci95": [
+              0.029343,
+              0.079875
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > mem0 right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.056027,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.graphiti": {
+            "ci95": [
+              0.416306,
+              0.633759
+            ],
+            "ci_excludes_zero": true,
+            "component": "dense_raw right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.512227,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.langmem": {
+            "ci95": [
+              0.075148,
+              0.169949
+            ],
+            "ci_excludes_zero": true,
+            "component": "dense_raw right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.12157,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.mem0": {
+            "ci95": [
+              -0.017264,
+              0.069127
+            ],
+            "ci_excludes_zero": false,
+            "component": "dense_raw right > mem0 right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.032726,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.graphiti": {
+            "ci95": [
+              0.423311,
+              0.655697
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.532792,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.langmem": {
+            "ci95": [
+              0.105645,
+              0.176328
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.141204,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.mem0": {
+            "ci95": [
+              0.031603,
+              0.072552
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > mem0 right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.052359,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.bm25": {
+            "ci95": [
+              0.0024,
+              0.024686
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < bm25 wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.012001,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.dense": {
+            "ci95": [
+              0.010556,
+              0.067374
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < dense_raw wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.032961,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.full": {
+            "ci95": [
+              0.004534,
+              0.016515
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < full wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.009347,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.graphiti": {
+            "ci95": [
+              0.041099,
+              0.103853
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < graphiti wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.076727,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.hybrid": {
+            "ci95": [
+              0.008191,
+              0.03164
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < hybrid_bm25_dense wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.019385,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.langmem": {
+            "ci95": [
+              0.050854,
+              0.088828
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < langmem wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.07029,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.mem0": {
+            "ci95": [
+              0.05877,
+              0.085379
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < mem0 wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.072403,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.recent": {
+            "ci95": [
+              0.077704,
+              0.105616
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < recent wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.091306,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          }
+        },
+        "counted_wrong": {
+          "K1.wrong": {
+            "ci95": [
+              0.195556,
+              0.553333
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti wrong > mem0 wrong on H2",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.391111,
+            "kinds": [
+              "H2"
+            ],
+            "n_eval_cases": 30,
+            "n_resamples_valid": 10000
+          },
+          "K2.right": {
+            "ci95": [
+              0.123457,
+              0.643492
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti right > mem0 right on HU2",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.407854,
+            "kinds": [
+              "HU2"
+            ],
+            "n_eval_cases": 30,
+            "n_resamples_valid": 10000
+          },
+          "K2.wrong": {
+            "ci95": [
+              0.123457,
+              0.643492
+            ],
+            "ci_excludes_zero": true,
+            "component": "mem0 wrong > graphiti wrong on HU2",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.407854,
+            "kinds": [
+              "HU2"
+            ],
+            "n_eval_cases": 30,
+            "n_resamples_valid": 10000
+          },
+          "K3.withheld": {
+            "ci95": [
+              0.480328,
+              0.830545
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti withheld > mem0 withheld on H0",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.641577,
+            "kinds": [
+              "H0"
+            ],
+            "n_eval_cases": 150,
+            "n_resamples_valid": 10000
+          },
+          "P1.right": {
+            "ci95": [
+              0.389164,
+              0.613887
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti right < mem0 right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.501455,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P1.withheld": {
+            "ci95": [
+              0.328186,
+              0.610597
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti withheld > mem0 withheld",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.455329,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P1.wrong": {
+            "ci95": [
+              -0.105081,
+              0.007779
+            ],
+            "ci_excludes_zero": false,
+            "component": "graphiti wrong < mem0 wrong",
+            "deciders_in_predicted_direction": 0,
+            "estimate": -0.046355,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.graphiti": {
+            "ci95": [
+              0.450342,
+              0.668337
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.557482,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.langmem": {
+            "ci95": [
+              0.113723,
+              0.178371
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.144871,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.mem0": {
+            "ci95": [
+              0.029343,
+              0.079875
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > mem0 right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.056027,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.graphiti": {
+            "ci95": [
+              0.434519,
+              0.655156
+            ],
+            "ci_excludes_zero": true,
+            "component": "dense_raw right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.534181,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.langmem": {
+            "ci95": [
+              0.075148,
+              0.169949
+            ],
+            "ci_excludes_zero": true,
+            "component": "dense_raw right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.12157,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.mem0": {
+            "ci95": [
+              -0.017264,
+              0.069127
+            ],
+            "ci_excludes_zero": false,
+            "component": "dense_raw right > mem0 right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.032726,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.graphiti": {
+            "ci95": [
+              0.441842,
+              0.667402
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.553815,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.langmem": {
+            "ci95": [
+              0.105645,
+              0.176328
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.141204,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.mem0": {
+            "ci95": [
+              0.031603,
+              0.072552
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > mem0 right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.052359,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.bm25": {
+            "ci95": [
+              0.0024,
+              0.024686
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < bm25 wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.012001,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.dense": {
+            "ci95": [
+              0.010556,
+              0.067374
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < dense_raw wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.032961,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.full": {
+            "ci95": [
+              0.004534,
+              0.016515
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < full wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.009347,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.graphiti": {
+            "ci95": [
+              0.068934,
+              0.173184
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < graphiti wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.118758,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.hybrid": {
+            "ci95": [
+              0.008191,
+              0.03164
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < hybrid_bm25_dense wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.019385,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.langmem": {
+            "ci95": [
+              0.050854,
+              0.088828
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < langmem wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.07029,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.mem0": {
+            "ci95": [
+              0.05877,
+              0.085379
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < mem0 wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.072403,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.recent": {
+            "ci95": [
+              0.077704,
+              0.105616
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < recent wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.091306,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          }
+        },
+        "empty_view": {
+          "K1.wrong": {
+            "ci95": [
+              0.095556,
+              0.422222
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti wrong > mem0 wrong on H2",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.257778,
+            "kinds": [
+              "H2"
+            ],
+            "n_eval_cases": 30,
+            "n_resamples_valid": 10000
+          },
+          "K2.right": {
+            "ci95": [
+              0.270159,
+              0.645185
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti right > mem0 right on HU2",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.475933,
+            "kinds": [
+              "HU2"
+            ],
+            "n_eval_cases": 30,
+            "n_resamples_valid": 10000
+          },
+          "K2.wrong": {
+            "ci95": [
+              0.270159,
+              0.645185
+            ],
+            "ci_excludes_zero": true,
+            "component": "mem0 wrong > graphiti wrong on HU2",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.475933,
+            "kinds": [
+              "HU2"
+            ],
+            "n_eval_cases": 30,
+            "n_resamples_valid": 10000
+          },
+          "K3.withheld": {
+            "ci95": [
+              0.50724,
+              0.835538
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti withheld > mem0 withheld on H0",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.666864,
+            "kinds": [
+              "H0"
+            ],
+            "n_eval_cases": 150,
+            "n_resamples_valid": 10000
+          },
+          "P1.right": {
+            "ci95": [
+              0.386396,
+              0.60379
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti right < mem0 right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.494551,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P1.withheld": {
+            "ci95": [
+              0.36604,
+              0.642691
+            ],
+            "ci_excludes_zero": true,
+            "component": "graphiti withheld > mem0 withheld",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.49394,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P1.wrong": {
+            "ci95": [
+              -0.028154,
+              0.039593
+            ],
+            "ci_excludes_zero": false,
+            "component": "graphiti wrong < mem0 wrong",
+            "deciders_in_predicted_direction": 2,
+            "estimate": -0.000839,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.graphiti": {
+            "ci95": [
+              0.44698,
+              0.66486
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.550578,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.langmem": {
+            "ci95": [
+              0.113723,
+              0.178371
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.144871,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.bm25.mem0": {
+            "ci95": [
+              0.029343,
+              0.079875
+            ],
+            "ci_excludes_zero": true,
+            "component": "bm25 right > mem0 right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.056027,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.graphiti": {
+            "ci95": [
+              0.431137,
+              0.644874
+            ],
+            "ci_excludes_zero": true,
+            "component": "dense_raw right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.527276,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.langmem": {
+            "ci95": [
+              0.075148,
+              0.169949
+            ],
+            "ci_excludes_zero": true,
+            "component": "dense_raw right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.12157,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.dense.mem0": {
+            "ci95": [
+              -0.017264,
+              0.069127
+            ],
+            "ci_excludes_zero": false,
+            "component": "dense_raw right > mem0 right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.032726,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.graphiti": {
+            "ci95": [
+              0.438408,
+              0.663925
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > graphiti right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.54691,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.langmem": {
+            "ci95": [
+              0.105645,
+              0.176328
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > langmem right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.141204,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P3.hybrid.mem0": {
+            "ci95": [
+              0.031603,
+              0.072552
+            ],
+            "ci_excludes_zero": true,
+            "component": "hybrid_bm25_dense right > mem0 right",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.052359,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.bm25": {
+            "ci95": [
+              0.0024,
+              0.024686
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < bm25 wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.012001,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.dense": {
+            "ci95": [
+              0.010556,
+              0.067374
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < dense_raw wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.032961,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.full": {
+            "ci95": [
+              0.004534,
+              0.016515
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < full wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.009347,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.graphiti": {
+            "ci95": [
+              0.039915,
+              0.097374
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < graphiti wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.073242,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.hybrid": {
+            "ci95": [
+              0.008191,
+              0.03164
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < hybrid_bm25_dense wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.019385,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.langmem": {
+            "ci95": [
+              0.050854,
+              0.088828
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < langmem wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.07029,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.mem0": {
+            "ci95": [
+              0.05877,
+              0.085379
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < mem0 wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.072403,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          },
+          "P4.recent": {
+            "ci95": [
+              0.077704,
+              0.105616
+            ],
+            "ci_excludes_zero": true,
+            "component": "empty wrong < recent wrong",
+            "deciders_in_predicted_direction": 5,
+            "estimate": 0.091306,
+            "kinds": "all",
+            "n_eval_cases": 300,
+            "n_resamples_valid": 10000
+          }
+        }
+      }
+    }
+  },
+  "kinds_without_hu2": [
+    "H0",
+    "H1",
+    "H2",
+    "H3",
+    "HU1"
+  ],
+  "n_slots": 6,
+  "schema": "posthoc.p3_and_slots/1",
+  "status": "post hoc, not preregistered, changes no registered reading"
+}

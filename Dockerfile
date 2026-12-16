@@ -15,8 +15,10 @@ COPY configs ./configs
 COPY data ./data
 COPY results/table ./results/table
 COPY results/validity ./results/validity
+COPY results/v2/validity ./results/v2/validity
 COPY results/verdicts ./results/verdicts
 COPY results/v2/diagnostics ./results/v2/diagnostics
+COPY paper_rebuild/derived ./paper_rebuild/derived
 COPY site/brand ./site/brand
 COPY site/copy ./site/copy
 COPY site/media ./site/media

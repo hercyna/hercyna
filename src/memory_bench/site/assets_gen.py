@@ -248,17 +248,17 @@ def render_neutral_badge_svg(display_name: str, proto_label: str = "v2", sha8: s
 
 
 def render_explainer_poster_svg() -> str:
-    """Static 1280x720 poster graphic for the 29-second walkthrough video slot."""
+    """Static 1280x720 poster graphic for the 40-second walkthrough video slot."""
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" '
-        'aria-label="Hercyna 29-second walkthrough poster: dated history narrows to a memory view and a five-choice decision">'
+        'aria-label="Hercyna 40-second walkthrough poster: dated history narrows to a memory view and a five-choice decision">'
         '<rect width="1280" height="720" fill="#f7f6f2"/>'
         '<rect width="1280" height="10" fill="#0b666d"/>'
         '<rect x="64" y="64" width="1152" height="592" fill="#ffffff" stroke="#121716" stroke-width="2"/>'
         '<text x="104" y="136" font-family="Georgia, serif" font-size="44" font-weight="600" fill="#121716">'
         'How one memory view changes an agent decision</text>'
         '<text x="104" y="182" font-family="monospace" font-size="20" fill="#4b5653">'
-        '29-second walkthrough · Protocol v2 (68af8d8e) · 300 synthetic multi-session chat cases</text>'
+        '40-second walkthrough · Protocol v2 (68af8d8e) · 300 synthetic multi-session chat cases</text>'
         '<g font-family="monospace" font-size="18" font-weight="600">'
         '<rect x="104" y="250" width="220" height="150" fill="#efece5" stroke="#121716"/>'
         '<text x="124" y="294" fill="#0b666d">01 HISTORY</text>'
@@ -283,20 +283,23 @@ def render_explainer_poster_svg() -> str:
 
 EXPLAINER_VTT = """WEBVTT
 
-00:00.000 --> 00:05.500
-Hercyna tests agent memory products by the action an agent chooses after reading a truncated view.
+00:00.000 --> 00:06.000
+Coding agents, chat assistants, and production agents all lean on memory.
 
-00:05.500 --> 00:11.500
-Each multi-session chat case starts with 55 to 190 dated turns across simulated weeks.
+00:06.000 --> 00:12.000
+When memory drops a rule, the agent acts wrong or holds back.
 
-00:11.500 --> 00:17.500
-Every memory adapter ingests the history in order and returns at most 1,000 view tokens.
+00:12.000 --> 00:21.000
+Hercyna tests memory products on the action the agent takes, not on recall.
 
-00:17.500 --> 00:23.500
-Five gate-passing decider models read only that view and select one of five discrete actions.
+00:21.000 --> 00:28.000
+Wrong, withheld and right, side by side.
 
-00:23.500 --> 00:29.000
-Every row reports wrong action, withheld action, right action, floor noise, and left-out ingest errors together.
+00:28.000 --> 00:35.000
+Then it shows the cause: never stored, or both rules returned.
+
+00:35.000 --> 00:40.000
+Open. Rerunnable. Free to try.
 """
 
 
@@ -447,8 +450,10 @@ def build_well_known_files(site_url: str, page_paths: list[str], built_at: str) 
         "Allow: /\n"
         f"Sitemap: {base}/sitemap.xml\n"
     )
+    # Pages served at a clean route are listed by that final URL, not by a file name that redirects.
+    clean = {"index.html": "", "study3.html": "study3"}
     urls_xml = "".join(
-        f"<url><loc>{E(base)}/{E('' if p == 'index.html' else p)}</loc><lastmod>{E(day)}</lastmod></url>"
+        f"<url><loc>{E(base)}/{E(clean.get(p, p))}</loc><lastmod>{E(day)}</lastmod></url>"
         for p in sorted(set(page_paths))
         if p != "404.html"
     )

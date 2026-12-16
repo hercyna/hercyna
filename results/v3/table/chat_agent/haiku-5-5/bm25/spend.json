@@ -1,0 +1,69 @@
+{
+  "by_adapter": {
+    "bm25": {
+      "cached_calls": 6,
+      "calls": 906,
+      "input_tokens": 1737831,
+      "memory_side": {
+        "embed_calls": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "output_tokens": 0
+      },
+      "output_tokens": 249546,
+      "usd": 0.298553
+    },
+    "full": {
+      "cached_calls": 4,
+      "calls": 1204,
+      "input_tokens": 7396160,
+      "output_tokens": 379566,
+      "usd": 0.929388
+    }
+  },
+  "by_decider": {
+    "haiku-5-5": {
+      "cached_calls": 10,
+      "calls": 2110,
+      "input_tokens": 9133991,
+      "output_tokens": 629112,
+      "usd": 1.227941
+    }
+  },
+  "by_stage": {
+    "floor": {
+      "cached_calls": 4,
+      "calls": 904,
+      "input_tokens": 5547120,
+      "output_tokens": 285485,
+      "usd": 0.697439
+    },
+    "gate": {
+      "cached_calls": 0,
+      "calls": 300,
+      "input_tokens": 1849040,
+      "output_tokens": 94081,
+      "usd": 0.231949
+    },
+    "view": {
+      "cached_calls": 6,
+      "calls": 906,
+      "input_tokens": 1737831,
+      "output_tokens": 249546,
+      "usd": 0.298553
+    }
+  },
+  "cached_calls": 10,
+  "cached_input_tokens": 35240,
+  "cached_output_tokens": 5820,
+  "calls": 2110,
+  "cap_usd": 106.0,
+  "estimated_calls": 0,
+  "input_tokens": 9133991,
+  "ledger": "v3",
+  "output_tokens": 629112,
+  "run_cap_usd": 53.0,
+  "stop_usd": 95.7,
+  "total_usd": 1.227941,
+  "unpriced_calls": 0
+}

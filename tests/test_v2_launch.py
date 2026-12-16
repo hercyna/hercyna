@@ -76,7 +76,7 @@ def test_r14_zero_inline_scripts_styles_and_valid_csp(built_r14: Path) -> None:
         assert hdr in caddy, f"Caddyfile missing {hdr}"
 
     htmls = sorted(built_r14.rglob("*.html"))
-    assert len(htmls) == 37  # 22 root + 15 under v2/
+    assert len(htmls) in (37, 38)  # 22-23 root (incl. study3.html when bundle present) + 15 under v2/
     for hp in htmls:
         p = _StrictAuditParser()
         p.feed(hp.read_text(encoding="utf-8"))
@@ -174,7 +174,11 @@ def test_r14_launch_features_og_png_badges_downloads_and_well_known(built_r14: P
     assert '<meta property="og:image" content="https://hercyna.org/og/index.png">' in idx
     assert '<meta name="twitter:card" content="summary_large_image">' in idx
     assert 'id="coming-next"' in idx and "Coding agents (Mode A), in preparation" in idx
-    assert 'id="explainer"' in idx and "media/explainer-poster.svg" in idx and "media/explainer.vtt" in idx
+    assert 'id="explainer"' in idx and "media/explainer.vtt" in idx
+    if (REPO / "site" / "media" / "explainer-poster.jpg").is_file():
+        assert "media/explainer-poster.jpg" in idx and "media/explainer.mp4" in idx
+    else:
+        assert "media/explainer-poster.svg" in idx
 
     # Neutral badges (never rank, score, or "best")
     badges = sorted((built_r14 / "badge").glob("*.svg"))
@@ -189,8 +193,9 @@ def test_r14_launch_features_og_png_badges_downloads_and_well_known(built_r14: P
     assert "](https://hercyna.org/v2/product-graphiti.html)" in pg
 
     # Downloads with protocol hash in filenames + Atom feed + well-known basics
-    csv_path = built_r14 / "data" / "hercyna-v2-chat-68af8d8e.csv"
-    json_path = built_r14 / "data" / "hercyna-v2-chat-68af8d8e.json"
+    sha8 = json.loads((REPO / "protocol" / "v2.json").read_text(encoding="utf-8"))["protocol_sha256"][:8]
+    csv_path = built_r14 / "data" / f"hercyna-v2-chat-{sha8}.csv"
+    json_path = built_r14 / "data" / f"hercyna-v2-chat-{sha8}.json"
     assert csv_path.is_file() and json_path.is_file()
     rows = list(csv.DictReader(io.StringIO(csv_path.read_text(encoding="utf-8"))))
     assert len(rows) == 40

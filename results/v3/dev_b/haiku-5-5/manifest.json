@@ -1,0 +1,14 @@
+{
+  "cap_usd": 3.85,
+  "error": null,
+  "ledger": "v3",
+  "run_id": "v3-dev-b-haiku-5-5",
+  "snapshot": {
+    "config_path": "configs/v3/deciders/haiku-5-5.json",
+    "model_id": "claude-haiku-5-5",
+    "opencode_version": null,
+    "snapshot_date": "2026-11-23",
+    "transport": "anthropic_command"
+  },
+  "state": "complete"
+}

@@ -1,4 +1,4 @@
-"""The Markdown subset of the copy files: # headings, paragraphs, lists, code spans. Nothing else.
+"""The Markdown subset of the copy files: # headings, paragraphs, lists, code spans, **bold** and links. Nothing else.
 
 Everything is HTML-escaped first; only the subset is turned into tags.
 """
@@ -12,14 +12,22 @@ _HEAD = re.compile(r"^(#{1,3})\s+(.*\S)\s*$")
 _UL = re.compile(r"^\s*[-*]\s+(.*)$")
 _OL = re.compile(r"^\s*\d+[.)]\s+(.*)$")
 _CODE = re.compile(r"`([^`\n]+)`")
+_BOLD = re.compile(r"\*\*(?=\S)(.+?)(?<=\S)\*\*")
+_LINK = re.compile(r"\[([^\[\]\n]+)\]\(((?:https?://|mailto:|[\w./#-]+(?=\)))[^()\s\"<>]*)\)")
 
 
 def inline(text: str) -> str:
-    parts = _CODE.split(text)
-    out = []
-    for i, p in enumerate(parts):
-        out.append(f"<code>{html.escape(p)}</code>" if i % 2 else html.escape(p))
-    return "".join(out)
+    # Code spans are cut out first, so bold may wrap a code span but marks inside code stay as written.
+    codes: list[str] = []
+
+    def keep(m: re.Match[str]) -> str:
+        codes.append(f"<code>{html.escape(m.group(1))}</code>")
+        return f"\x00{len(codes) - 1}\x00"
+
+    s = html.escape(_CODE.sub(keep, text.replace("\x00", "")))
+    s = _LINK.sub(r'<a href="\2">\1</a>', s)
+    s = _BOLD.sub(r"<strong>\1</strong>", s)
+    return re.sub("\x00(\\d+)\x00", lambda m: codes[int(m.group(1))], s)
 
 
 def render(md: str) -> str:

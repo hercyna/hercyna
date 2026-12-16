@@ -198,6 +198,23 @@ def test_mdlite_subset():
         "<h2>T</h2>\n<ol><li>a</li><li>b</li></ol>\n<p>para line</p>")
 
 
+def test_mdlite_bold_and_links():
+    assert mdlite.inline("**Study 3 (`a**b`):** x") == "<strong>Study 3 (<code>a**b</code>):</strong> x"
+    assert mdlite.inline("2 ** 3 and a ** b") == "2 ** 3 and a ** b"
+    assert mdlite.inline("[log](corrections.html) <b>") == '<a href="corrections.html">log</a> &lt;b&gt;'
+    assert "<a" not in mdlite.inline("[x](javascript:alert(1))")
+    # A quote in the address is escaped before the link is built, so it cannot close the attribute.
+    assert mdlite.inline('[x](https://a.b/"on=1)') == '<a href="https://a.b/&quot;on=1">x</a>'
+
+
+@pytest.mark.parametrize("doc", ["TERMS.md", "PRIVACY.md", "LEGAL.md"])
+def test_legal_pages_show_no_raw_markdown(doc):
+    body = mdlite.render((Path(__file__).resolve().parents[1] / doc).read_text(encoding="utf-8"))
+    text = re.sub(r"<code>.*?</code>", "", body)
+    assert "**" not in text
+    assert "](" not in text
+
+
 def _cell(ex, ha, right):
     return {"headline": {"value": ex, "ci95": [ex - 0.01, ex + 0.01]},
             "abstention_above_floor": {"value": ha, "ci95": [ha - 0.01, ha + 0.01]},
@@ -217,7 +234,7 @@ def _slot(cells: dict, label="maintainer run"):
 
 
 def test_board_prints_no_rank_and_keeps_a_fixed_order():
-    """Owner decision on review B1: no rank numbers, even with a leaderboard. Products A to Z, then baselines,
+    """No rank numbers on the public board, even when pairs separate. Products A to Z, then baselines,
     empty after recent."""
     keys = {("mem0", "k25", 1000): (0.06, 0.39, 0.52), ("langmem", "c25", 1000): (0.15, 0.44, 0.38),
             ("graphiti", "e25", 1000): (0.10, 0.67, 0.20), ("empty", "default", 1000): (0.0, 0.9, 0.0),
@@ -273,10 +290,12 @@ def test_what_the_table_shows_is_generated_from_the_cells():
 
 
 def test_row_config_line_reads_records_per_write():
-    assert site_build._config_line("mem0", "k25", 1000) == "bench config · 25 records per write"
-    assert site_build._config_line("langmem", "c40", 1000) == "bench config · 40 records per write"
+    assert site_build._config_line("mem0", "k25", 1000) == "package defaults · 25 records per write"
+    assert site_build._config_line("langmem", "c25", 1000) == "package quickstart · 25 records per write"
+    assert site_build._config_line("graphiti", "e25", 1000) == "package quickstart · 25 records per write"
+    assert site_build._config_line("langmem", "c40", 1000) == "config c40 · 40 records per write"
     assert site_build._config_line("bm25", "default", 1000) == "default · 1000 tokens"
-    assert site_build._config_line("acme", "vendor-tuned", 1000) == "bench config · vendor-tuned"
+    assert site_build._config_line("acme", "vendor-tuned", 1000) == "config vendor-tuned"
 
 
 def test_exploratory_rows_from_the_released_table_folder(root, tmp_path):
@@ -474,13 +493,20 @@ def test_about_page_and_why_section(root, tmp_path):
     why = (tmp_path / "o" / "why.html").read_text()
     assert "Lethe" in why and "Mnemosyne" in why and 'href="about.html"' in why
     assert 'href="why.html"' in index and 'href="why.html"' in about  # its own page, linked from the rail
-    assert "thinkandreason.org" in about
+    assert "thinkandreason.org" in about and "independent applied AI researcher" in about
     for page in (about, index, why):
         low = page.lower()
         local = REPO / "banned_words.local.txt"  # private names, never committed (also read by test_generator)
         names = [w.strip().lower() for w in local.read_text().splitlines() if w.strip()] if local.exists() else []
         for banned in (*names, "published in"):
             assert banned not in low, banned
+
+
+def test_policy_files_are_final():
+    """The terms, privacy and legal pages are built from these files. None carries a draft label."""
+    for name in ("TERMS.md", "PRIVACY.md", "LEGAL.md"):
+        text = (REPO / name).read_text()
+        assert "DRAFT" not in text and "for review" not in text and "Not legal advice." in text, name
 
 
 def test_rank_tiers_follow_the_separation_rule():

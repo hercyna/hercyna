@@ -1,0 +1,31 @@
+{
+  "adapters": [
+    {
+      "cases_done": 0,
+      "config_label": "c25",
+      "errors": 0,
+      "ingest_seconds_mean": 124.572591,
+      "last_error": null,
+      "last_ok_at": "2026-12-01T06:09:26+00:00",
+      "name": "langmem",
+      "ok": true,
+      "product_version": "0.0.30",
+      "product_warnings": {
+        "by_logger": {
+          "extraction": 191
+        },
+        "total": 191
+      },
+      "retrieve_seconds_mean": 0.561239
+    }
+  ],
+  "run_id": "v3-b1-views-langmem",
+  "unattributed_warnings": {
+    "by_logger": {
+      "extraction": 2,
+      "memory_bench.proxy": 4
+    },
+    "total": 6
+  },
+  "updated": "2026-12-01T06:09:26+00:00"
+}

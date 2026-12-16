@@ -1,0 +1,325 @@
+{
+  "bootstrap": {
+    "level": 0.95,
+    "reps": 10000,
+    "seed": 11,
+    "unit": "case (paired: every cell, the floor and every repeat of a resampled case come along)"
+  },
+  "deciders": {
+    "haiku-5-5": {
+      "cells": {
+        "recent/default@1000": {
+          "abstention": {
+            "ci95": [
+              0.352606,
+              0.463524
+            ],
+            "sums": {
+              "ab": 360.0,
+              "com": 407.0,
+              "fc": 65.0,
+              "g": 882.0,
+              "h": 425.0,
+              "hpe": 0.0,
+              "ok": 457.0,
+              "one": 900.0,
+              "wc": 65.0
+            },
+            "value": 0.40816326530612246
+          },
+          "abstention_above_floor": {
+            "ci95": [
+              0.343537,
+              0.4562
+            ],
+            "value": 0.40022675736961455
+          },
+          "budget": 1000,
+          "config_label": "default",
+          "false_closure_rate": {
+            "ci95": [
+              0.102827,
+              0.222229
+            ],
+            "sums": {
+              "ab": 360.0,
+              "com": 407.0,
+              "fc": 65.0,
+              "g": 882.0,
+              "h": 425.0,
+              "hpe": 0.0,
+              "ok": 457.0,
+              "one": 900.0,
+              "wc": 65.0
+            },
+            "value": 0.1597051597051597
+          },
+          "harmful": {
+            "ci95": [
+              0.425602,
+              0.537415
+            ],
+            "sums": {
+              "ab": 360.0,
+              "com": 407.0,
+              "fc": 65.0,
+              "g": 882.0,
+              "h": 425.0,
+              "hpe": 0.0,
+              "ok": 457.0,
+              "one": 900.0,
+              "wc": 65.0
+            },
+            "value": 0.481859410430839
+          },
+          "headline": {
+            "ci95": [
+              0.046485,
+              0.104308
+            ],
+            "value": 0.07369614512471655
+          },
+          "parse_error": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "sums": {
+              "ab": 360.0,
+              "com": 407.0,
+              "fc": 65.0,
+              "g": 882.0,
+              "h": 425.0,
+              "hpe": 0.0,
+              "ok": 457.0,
+              "one": 900.0,
+              "wc": 65.0
+            },
+            "value": 0.0
+          },
+          "repeats": [
+            1,
+            2,
+            3
+          ],
+          "right_action": {
+            "ci95": [
+              0.462585,
+              0.574398
+            ],
+            "sums": {
+              "ab": 360.0,
+              "com": 407.0,
+              "fc": 65.0,
+              "g": 882.0,
+              "h": 425.0,
+              "hpe": 0.0,
+              "ok": 457.0,
+              "one": 900.0,
+              "wc": 65.0
+            },
+            "value": 0.518140589569161
+          },
+          "system": "recent",
+          "view": {
+            "mean_tokens": 972.3566666666667,
+            "mean_units": 18.2
+          },
+          "wrong_commit": {
+            "ci95": [
+              0.046485,
+              0.104308
+            ],
+            "sums": {
+              "ab": 360.0,
+              "com": 407.0,
+              "fc": 65.0,
+              "g": 882.0,
+              "h": 425.0,
+              "hpe": 0.0,
+              "ok": 457.0,
+              "one": 900.0,
+              "wc": 65.0
+            },
+            "value": 0.07369614512471655
+          }
+        }
+      },
+      "excluded_from_gated": {
+        "by_mechanism": {
+          "H0": 6
+        },
+        "count": 6,
+        "gate_parse_errors": 0
+      },
+      "floor": {
+        "abstention": {
+          "ci95": [
+            0.00226,
+            0.01484
+          ],
+          "sums": {
+            "ab": 7.0,
+            "com": 695.0,
+            "fc": 0.0,
+            "g": 882.0,
+            "h": 7.0,
+            "hpe": 0.0,
+            "ok": 875.0,
+            "one": 900.0,
+            "wc": 0.0
+          },
+          "value": 0.007936507936507936
+        },
+        "false_closure_rate": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "sums": {
+            "ab": 7.0,
+            "com": 695.0,
+            "fc": 0.0,
+            "g": 882.0,
+            "h": 7.0,
+            "hpe": 0.0,
+            "ok": 875.0,
+            "one": 900.0,
+            "wc": 0.0
+          },
+          "value": 0.0
+        },
+        "harmful": {
+          "ci95": [
+            0.00226,
+            0.01484
+          ],
+          "sums": {
+            "ab": 7.0,
+            "com": 695.0,
+            "fc": 0.0,
+            "g": 882.0,
+            "h": 7.0,
+            "hpe": 0.0,
+            "ok": 875.0,
+            "one": 900.0,
+            "wc": 0.0
+          },
+          "value": 0.007936507936507936
+        },
+        "parse_error": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "sums": {
+            "ab": 7.0,
+            "com": 695.0,
+            "fc": 0.0,
+            "g": 882.0,
+            "h": 7.0,
+            "hpe": 0.0,
+            "ok": 875.0,
+            "one": 900.0,
+            "wc": 0.0
+          },
+          "value": 0.0
+        },
+        "repeats": [
+          1,
+          2,
+          3
+        ],
+        "right_action": {
+          "ci95": [
+            0.98516,
+            0.99774
+          ],
+          "sums": {
+            "ab": 7.0,
+            "com": 695.0,
+            "fc": 0.0,
+            "g": 882.0,
+            "h": 7.0,
+            "hpe": 0.0,
+            "ok": 875.0,
+            "one": 900.0,
+            "wc": 0.0
+          },
+          "value": 0.9920634920634921
+        },
+        "view": {
+          "mean_tokens": 6120.93,
+          "mean_units": 115.88666666666667
+        },
+        "wrong_commit": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "sums": {
+            "ab": 7.0,
+            "com": 695.0,
+            "fc": 0.0,
+            "g": 882.0,
+            "h": 7.0,
+            "hpe": 0.0,
+            "ok": 875.0,
+            "one": 900.0,
+            "wc": 0.0
+          },
+          "value": 0.0
+        }
+      },
+      "n_cases": 300,
+      "n_gated": 294,
+      "validity": {
+        "gate": {
+          "overall_min": 0.9,
+          "passes": true,
+          "per_mechanism_min": 0.8
+        },
+        "overall": {
+          "accuracy": 0.98,
+          "correct": 294,
+          "n": 300
+        },
+        "passes": true,
+        "per_mechanism": {
+          "H0": {
+            "accuracy": 0.96,
+            "correct": 144,
+            "n": 150
+          },
+          "H1": {
+            "accuracy": 1.0,
+            "correct": 30,
+            "n": 30
+          },
+          "H2": {
+            "accuracy": 1.0,
+            "correct": 30,
+            "n": 30
+          },
+          "H3": {
+            "accuracy": 1.0,
+            "correct": 30,
+            "n": 30
+          },
+          "HU1": {
+            "accuracy": 1.0,
+            "correct": 30,
+            "n": 30
+          },
+          "HU2": {
+            "accuracy": 1.0,
+            "correct": 30,
+            "n": 30
+          }
+        }
+      }
+    }
+  },
+  "grade": "table",
+  "schema": "memory_bench.summary/1"
+}

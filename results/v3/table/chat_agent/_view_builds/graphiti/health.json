@@ -1,0 +1,36 @@
+{
+  "adapters": [
+    {
+      "cases_done": 0,
+      "config_label": "e25",
+      "errors": 13,
+      "ingest_seconds_mean": 226.810339,
+      "last_error": {
+        "at": "2026-12-01T14:14:06+00:00",
+        "case_id": "cv3tabl1296280266-0258",
+        "error": "JSONDecodeError: Unterminated string starting at: line 1 column 236 (char 235)"
+      },
+      "last_ok_at": "2026-12-01T15:40:15+00:00",
+      "name": "graphiti",
+      "ok": false,
+      "product_version": "0.31.2",
+      "product_warnings": {
+        "by_logger": {
+          "graphiti_core.llm_client.client": 39,
+          "graphiti_core.llm_client.openai_generic_client": 52,
+          "graphiti_core.utils.maintenance.edge_operations": 5
+        },
+        "total": 96
+      },
+      "retrieve_seconds_mean": 0.57373
+    }
+  ],
+  "run_id": "v3-b1-views-graphiti",
+  "unattributed_warnings": {
+    "by_logger": {
+      "memory_bench.proxy": 3
+    },
+    "total": 3
+  },
+  "updated": "2026-12-01T15:40:15+00:00"
+}

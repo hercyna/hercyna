@@ -1,0 +1,148 @@
+{
+  "adapters": [
+    {
+      "config_label": "default",
+      "config_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "name": "full",
+      "product_version": "builtin"
+    },
+    {
+      "config_label": "e25",
+      "config_sha256": "5f518ec0dec05fa92eb4b2bc78c44fffed9285209756b43cf016e795e0c69dbc",
+      "name": "graphiti",
+      "product_version": "0.31.2"
+    }
+  ],
+  "attempts": 1,
+  "bootstrap": {
+    "reps": 10000,
+    "seed": 11
+  },
+  "budgets": [
+    1000
+  ],
+  "cap_usd": 6.511545,
+  "cases": {
+    "n": 300,
+    "path": "data/v3/chat_agent/table_cases.jsonl",
+    "sha256": "563461be05902a76f5eb5413680e1cb9eb5a6715303ea3390ef2c8f8a211271d"
+  },
+  "code": {
+    "git_commit": "08a554c31f1a2a1322a9cb52c4092c8a9bb0760f",
+    "version": "0.0.1"
+  },
+  "created": "2026-12-02T19:45:45+00:00",
+  "deciders": [
+    {
+      "id": "opencode-qwen3.8-flash",
+      "key_source": null,
+      "meter_step": 5,
+      "model": "opencode/qwen3.8-flash",
+      "opencode_binary_version": "2.3.0",
+      "opencode_version": "2.3.0",
+      "params": {},
+      "price": {
+        "as_of": "2026-11-23",
+        "input_per_m": 0.15,
+        "output_per_m": 0.47,
+        "source": "OpenCode Console pricing recorded 2026-11-23"
+      },
+      "prompt_version": "v1",
+      "snapshot_date": "2026-11-23",
+      "transport": "opencode_cli"
+    }
+  ],
+  "environment": {
+    "ledger": "v3",
+    "ledger_module": "ledger_v4",
+    "packages": {
+      "graphiti-core": "0.31.2",
+      "langmem": "not_installed",
+      "mem0ai": "not_installed"
+    },
+    "protocol_step": 2,
+    "python_version": "3.12.13",
+    "table_runner": "scripts/run_v3_table.py",
+    "table_runner_sha256": "c51cde20f5c98d2b867d2e17e09f593ec49fecf3905150aaf50588b2b615f742",
+    "venv_name": "venv-graphiti"
+  },
+  "error": null,
+  "files": {
+    "calls.jsonl": "9d13672c88dc2df8a590b07ccf36026abc748683657d54dd627e6249b4b22f2f",
+    "health.json": "4eb839e0e173f0a0527488aefd553de71c4e22096f4a22a1ab8ffbdb98f77e2f",
+    "memory_calls.jsonl": "a2e4b96a262e5d9021a3a58c9dc1f403e1351ea02fc3605a8d45ee802c93d5e3",
+    "metrics.jsonl": "d991689b48a029af1ce851d343adfa03b4a5399f9af75198e1b43f028197e616",
+    "spend.json": "5724be093135192c3f5d74cb4857d1d8e85491a21d84004519196d7a4f638777",
+    "summary.json": "f097ebcbb78c0809d0cd0e329f113b52f4ac2f7b9cd1ea523d2f5c515c5604e5",
+    "timings.jsonl": "d9a57bd69991586958b2d34a87b658992d8bb889fec81befd1ffd8d608c784b2",
+    "view-audit.json": "bc76a75bb10cc231e8eef2cfd32ebd576e730fbd2ec3b6617987704035304688"
+  },
+  "finished": "2026-12-02T21:09:53+00:00",
+  "grade": "table",
+  "incomplete_cells": [
+    {
+      "cell": "graphiti/e25@1000",
+      "missing_cases": [
+        "cv3tabl1296280266-0016",
+        "cv3tabl1296280266-0023",
+        "cv3tabl1296280266-0102",
+        "cv3tabl1296280266-0104",
+        "cv3tabl1296280266-0180",
+        "cv3tabl1296280266-0196",
+        "cv3tabl1296280266-0207",
+        "cv3tabl1296280266-0208",
+        "cv3tabl1296280266-0209",
+        "cv3tabl1296280266-0221",
+        "cv3tabl1296280266-0234",
+        "cv3tabl1296280266-0246",
+        "cv3tabl1296280266-0258"
+      ]
+    }
+  ],
+  "ledger": "v3",
+  "memory_side": {
+    "chat_model": "deepseek-v4.1-flash",
+    "config_sha256": "6b010a180ff94079b07dc08670e67a8e84f46d1cd75f725f1a48c00561f8b4b4",
+    "embeddings_model": "bge-m3",
+    "id": "opencode-deepseek-v4.1-flash-bge-m3"
+  },
+  "meter_step": 5,
+  "parallel": 4,
+  "protocol": {
+    "path": "protocol/v3.json",
+    "protocol_sha256": "e6e6627c61eddf930296b8b3ff799f46aa45dac4e10022ebba01f46d4cb0f24c",
+    "steps": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "version": "v3"
+  },
+  "repeats": 3,
+  "run_id": "v3-b1-opencode-qwen3.8-flash-graphiti",
+  "snapshots": {
+    "deciders": {
+      "opencode-qwen3.8-flash": {
+        "model_id": "opencode/qwen3.8-flash",
+        "opencode_version": "opencode v2.3.0",
+        "snapshot_date": "2026-11-23",
+        "transport": "opencode_cli"
+      }
+    },
+    "memory_side": {
+      "chat_model": "deepseek-v4.1-flash",
+      "chat_snapshot_date": "2026-11-23",
+      "embeddings_model": "bge-m3",
+      "embeddings_snapshot_date": "2026-11-23",
+      "id": "opencode-deepseek-v4.1-flash-bge-m3",
+      "opencode_version": "opencode v2.3.0"
+    },
+    "recorded_at_utc": "2026-12-02T21:09:53+00:00"
+  },
+  "started": "2026-12-02T19:45:45+00:00",
+  "state": "complete",
+  "track": "chat_agent",
+  "v3_cap_usd": 106.0,
+  "v3_stop_usd": 95.7
+}

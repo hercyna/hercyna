@@ -1,0 +1,37 @@
+{
+  "addon": "B",
+  "n_rows": 22500,
+  "prompt_provenance": "addon_b_partial_view_no_confidence",
+  "repeats": 3,
+  "schema": "memory_bench.v3_addon_b/1",
+  "spend_plan": {
+    "build2_planned_usd": 25.063771,
+    "dropped_addons": [],
+    "estimated_addon_usd": {
+      "A": 5.5,
+      "B": 11.745905,
+      "C2": 3.5
+    },
+    "keep_addons": [
+      "A",
+      "B",
+      "C2"
+    ],
+    "measured_build1_memory_usd": 17.444206,
+    "measured_build1_product_decider_usd": 0.0,
+    "measured_total_spent_usd": 87.13447,
+    "projected_total_usd": 92.709023,
+    "spent_so_far_usd": 46.899347,
+    "stop_usd": 95.7,
+    "use_fallback_100": false,
+    "within_stop_line": true
+  },
+  "stopped_by_cap": false,
+  "systems": [
+    "bm25",
+    "empty",
+    "mem0",
+    "langmem",
+    "graphiti"
+  ]
+}

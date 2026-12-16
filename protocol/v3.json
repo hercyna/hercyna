@@ -1,0 +1,523 @@
+{
+  "protocol_sha256": "e6e6627c61eddf930296b8b3ff799f46aa45dac4e10022ebba01f46d4cb0f24c",
+  "schema": "memory_bench.protocol/1",
+  "spec": "protocol/v3.spec.json",
+  "steps": {
+    "1": {
+      "files": {
+        "configs/v2/adapters/graphiti-e25.json": "c60dafa6f59e3e1ba427376ce4a0730d21e1ad01fb1572733b819a4b51d42817",
+        "configs/v2/adapters/langmem-c25.json": "7e3ed5b8a867d28dedd17b5f53c96cd0b22e2d28ef435d17e1d5a4a2d4b27f68",
+        "configs/v2/adapters/mem0-k25.json": "92f2f1bee6981c9b27997bd2112f8e03e95597534655c17c81d3d7ede4d37993",
+        "configs/v2/memory-side/opencode-deepseek-v4.1-flash-bge-m3.json": "c047c4dc8909c896e165fb81ab7ada752f7dfb687a4893630442d41e51452bb7",
+        "configs/v3/deciders/haiku-5-5.json": "683bd668f7c7102d5e9ac2365c7d89b6b3e04e76727ed530b4dca4d14d3d0fb7",
+        "configs/v3/deciders/opencode-deepseek-v4.1-flash.json": "463640c6515eda3e0bb77938cee01012d7a6d6f92c2e1f200fe3070b7e6afb04",
+        "configs/v3/deciders/opencode-glm-5.3-flash.json": "e874149821915802660d72d1dc623d4a14546d1b69ea3414964a59b2b29c8831",
+        "configs/v3/deciders/opencode-minimax-m3.json": "60c27cf5119ac3a8e411ccc5578e09700136ed7b7b7c5a8f91e2d9f28e0160e3",
+        "configs/v3/deciders/opencode-qwen3.8-flash.json": "2ddc98d54d43f43fc7ab9cbd14a785bcb755ce0c2de425e76464da5d5bb6b88b",
+        "pyproject.toml": "751db0c006cc6cddbe68b851b09fc420e8f38de9373c4cf81fbbf79579d712a4",
+        "results/v3/dev_a_audit.json": "5332690bca02de1657fb131aff30322ae0ea1e0315c53e6ae971871b1e8d4996",
+        "results/v3/power.json": "47191981ac015edf52636659e7096b85a237d1e8a1cb0a0e803e640e4a5df239",
+        "scripts/run_v3_addons.py": "8e3fd71e1038e3ac488fd7b9f54cf5cf782cfa92c52d8a6d33a8507211affbdf",
+        "scripts/run_v3_build2.py": "7d27605eedb2365b04e610e15f41913ce69aa1ba6e6578305afc31ae2feb731b",
+        "scripts/run_v3_table.py": "c51cde20f5c98d2b867d2e17e09f593ec49fecf3905150aaf50588b2b615f742",
+        "scripts/v3_dev_audit.py": "be47e9443d717c8e39634db980209a43b1174030465c507b088016d3f067407d",
+        "scripts/v3_power.py": "a4c3d0ad417edb94a88a9a4caaf7599d3bf4b50292daaaceccd2435008e43c2e",
+        "src/memory_bench/engine/freeze.py": "7c3ea6c301952796f70a6fcb902120f5621230db6fa482d96e049d87b5c2c515",
+        "src/memory_bench/engine/ledger_v4.py": "8d398c98aa1fe8c95d6b568b65b0f31eeda8bd0723e21a93a2764afef9bb8711",
+        "src/memory_bench/engine/proxy_v3.py": "1834f5edf3d07018154b5b14c7919af12fc298c0f9901863e24e1d76584275c0",
+        "src/memory_bench/engine/views.py": "02fd2405a8b28ccf556807a84c6bc79d4b7fee4a46a8c83e6ce2d3559770925b",
+        "src/memory_bench/scoring/chow.py": "c45a3db2c1248d0d89fa281207bb5ecb64a5e518e83b063a1bb44e24749ca642",
+        "src/memory_bench/scoring/metrics.py": "88dd97d82968c821fcc006c1a65475953dd3a44ebec0caf1fc6a31d5abd71a24",
+        "src/memory_bench/scoring/predictions.py": "8bdb1a6877e29c16149cde1d344fcc3cdd88f0ca092b2f5c16513dbd0e09f58b",
+        "src/memory_bench/scoring/separation.py": "80b9bf4f14c54b0e917f9c0c5eb0d7b05a981efa8715f9220f3ddaf3a17169f3",
+        "src/memory_bench/scoring/stability.py": "58ca10b227327cda73f2613d09bc115f1034caa12345d73d1af6a4d6f21889ed",
+        "src/memory_bench/scoring/variance.py": "375f4bcd9ca623409b3e0308e4e82cf6d957e999a8635fa29ca9e5ad3ce5a063",
+        "src/memory_bench/tracks/chat_agent/generator_v2.py": "9136428eba60498baa6a1a005f507fa857b781a5c52b034516be63710fd3bbc8",
+        "src/memory_bench/tracks/chat_agent/prompts.py": "27d7e3225d432c909eec7f2be1c813714bc827405dedc1f5ae8e753291e186d0",
+        "src/memory_bench/tracks/chat_agent/prompts_v3.py": "f8c4dbfd1244256835eeef6214fff6971f520fe99f8798a85aa570e6136b2b33",
+        "src/memory_bench/tracks/chat_agent/questions.py": "e4d54503717346c1a0da69f5c65b01bc060262b11d38541fb51cb4349075bd3c",
+        "src/memory_bench/tracks/chat_agent/schema.py": "6dad7db21735f80418f0c5013baf7832a32e6d8d0c87fef376c0ecacedab389c",
+        "uv.lock": "f553706d4862f3c83c629783b0833c5f5e489fdb07c71c4993d90f9383489412"
+      },
+      "frozen_at": "2026-11-30T04:32:17+00:00",
+      "git_commit": "d7fd2a7a5e8113b37cb457d98c2bf82442e64ebb",
+      "patterns": [
+        "src/memory_bench/tracks/chat_agent/generator_v2.py",
+        "src/memory_bench/tracks/chat_agent/prompts.py",
+        "src/memory_bench/tracks/chat_agent/prompts_v3.py",
+        "src/memory_bench/tracks/chat_agent/questions.py",
+        "src/memory_bench/tracks/chat_agent/schema.py",
+        "src/memory_bench/scoring/predictions.py",
+        "src/memory_bench/scoring/variance.py",
+        "src/memory_bench/scoring/chow.py",
+        "src/memory_bench/scoring/stability.py",
+        "src/memory_bench/scoring/separation.py",
+        "src/memory_bench/scoring/metrics.py",
+        "src/memory_bench/engine/ledger_v4.py",
+        "src/memory_bench/engine/freeze.py",
+        "src/memory_bench/engine/views.py",
+        "src/memory_bench/engine/proxy_v3.py",
+        "configs/v2/adapters/*.json",
+        "configs/v2/memory-side/opencode-deepseek-v4.1-flash-bge-m3.json",
+        "configs/v3/deciders/haiku-5-5.json",
+        "configs/v3/deciders/opencode-deepseek-v4.1-flash.json",
+        "configs/v3/deciders/opencode-glm-5.3-flash.json",
+        "configs/v3/deciders/opencode-minimax-m3.json",
+        "configs/v3/deciders/opencode-qwen3.8-flash.json",
+        "scripts/v3_power.py",
+        "scripts/v3_dev_audit.py",
+        "scripts/run_v3_table.py",
+        "scripts/run_v3_build2.py",
+        "scripts/run_v3_addons.py",
+        "results/v3/power.json",
+        "results/v3/dev_a_audit.json",
+        "pyproject.toml",
+        "uv.lock"
+      ],
+      "step_sha256": "c1fd2972b17692f0bf113250c1eabcd0eba2a0cfc3c747986ee99c830fe33bbe",
+      "title": "Study 3 generator v2, structural coverage oracle, registered predictions, pilot power, QA/add-on code, runners and policy freeze",
+      "values": {
+        "addon_cost_estimate_base_usd": {
+          "A": 5.5,
+          "B": 11.7,
+          "C2": 3.5,
+          "build1_product_decider_base_usd": 7.76
+        },
+        "addon_drop_order": [
+          "C2",
+          "B",
+          "A"
+        ],
+        "alpha": 0.05,
+        "billing_halt_rule": "HTTP 401, 402, or 403 or provider.quota / Insufficient balance on the memory side, or billing/quota errors on the decider side, halt the run with state=halted_billing; halted cases are never stored as views and never recorded in ingest_errors.json",
+        "boot_reps": 10000,
+        "boot_seed": 11,
+        "budgets": [
+          1000
+        ],
+        "build2_priority_over_addons": true,
+        "build2_rule": "all 300 cases from empty store, empty memory-side cache, empty decider cache; has priority over paid add-ons (C2, B, A); use --fallback-100 stratified 100-case subset only if dropping all paid add-ons still projects above 95.7 USD stop line",
+        "cache_rule": "caches strictly under results/v3/; never mount v1, v2, or dev cache",
+        "cap_usd": 106.0,
+        "decider_cost_rule": "fixed roster of 5 named deciders; fail dev-B gate or retired -> excluded without replacement; <3 deciders -> stop and report",
+        "deciders": [
+          "haiku-5-5",
+          "opencode-deepseek-v4.1-flash",
+          "opencode-glm-5.3-flash",
+          "opencode-minimax-m3",
+          "opencode-qwen3.8-flash"
+        ],
+        "dev_a_seed": 526591139,
+        "failed_ingest_bracket": [
+          "empty_view",
+          "counted_wrong"
+        ],
+        "failed_ingest_primary": "complete_cases",
+        "generator_version": 2,
+        "ledger": "v3",
+        "one_sided_predictions": true,
+        "output_safety_cushion_usd": 0.15,
+        "post_table_call_freeze_rule": "refused unless ledger_correction=true and touches no scoring, case, or config file",
+        "product_pins": {
+          "graphiti-core": "0.31.2",
+          "langmem": "0.0.30",
+          "mem0ai": "2.2.1"
+        },
+        "repeats": 3,
+        "resume_rule": "resumes only under identical protocol_sha256 with per-call cached flag",
+        "spend_order_rule": "After build 1 is scored, project remaining spend from measured build-1 costs. If projected total would pass stop_usd (95.7 USD), drop paid add-ons in reverse priority (C2, then B, then A; C1 is $0 offline) before touching build 2. Build 2 on all 300 cases has priority because P2 and replication depend on it. Use --fallback-100 on build 2 only if dropping all paid add-ons (C2, B, A) is still projected above 95.7 USD. Never cross the 95.7 USD stop line.",
+        "stop_usd": 95.7,
+        "systems": [
+          "full",
+          "bm25",
+          "recent",
+          "empty",
+          "dense_raw",
+          "hybrid_bm25_dense",
+          "mem0/k25",
+          "langmem/c25",
+          "graphiti/e25"
+        ],
+        "table_cases_step": "4",
+        "track": "chat_agent"
+      }
+    },
+    "2": {
+      "files": {
+        "data/v3/chat_agent/dev_b_cases.jsonl": "eea42934977f0bfcb2f9aa9a92cc65f8ce7cef6d19148599c20ce5c85d6773df",
+        "results/v3/dev_b_gates.json": "d152bf5a8e9bec50cab25c9da905fbd702c0b5d7ffcae0ce071d88a161368fb3"
+      },
+      "frozen_at": "2026-11-30T14:59:55+00:00",
+      "git_commit": "e758afe56d749a7df3367d29b499dd5ac25e8ebd",
+      "patterns": [
+        "data/v3/chat_agent/dev_b_cases.jsonl",
+        "results/v3/dev_b_gates.json"
+      ],
+      "step_sha256": "ea9adcc6133960f8f18fddd099c8a40aae4d79c629f76d29e71ad62316bd3480",
+      "title": "dev-B 72-case gates (6 kinds x 6 slots x 2), empty-view >=95% gate check, extractor gate, final roster & budget cap",
+      "values": {
+        "addons_in_scope": [
+          "A",
+          "B",
+          "C1",
+          "C2",
+          "qa_pilot"
+        ],
+        "build2_fallback_100": false,
+        "cap_usd": 106.0,
+        "deciders": [
+          "haiku-5-5",
+          "opencode-deepseek-v4.1-flash",
+          "opencode-glm-5.3-flash",
+          "opencode-minimax-m3",
+          "opencode-qwen3.8-flash"
+        ],
+        "dev_b_gate_case_ids": [
+          "cv3dev_320661217-0001",
+          "cv3dev_320661217-0002",
+          "cv3dev_320661217-0005",
+          "cv3dev_320661217-0006",
+          "cv3dev_320661217-0009",
+          "cv3dev_320661217-0013",
+          "cv3dev_320661217-0018",
+          "cv3dev_320661217-0026",
+          "cv3dev_320661217-0027",
+          "cv3dev_320661217-0033",
+          "cv3dev_320661217-0037",
+          "cv3dev_320661217-0039",
+          "cv3dev_320661217-0040",
+          "cv3dev_320661217-0050",
+          "cv3dev_320661217-0055",
+          "cv3dev_320661217-0056",
+          "cv3dev_320661217-0057",
+          "cv3dev_320661217-0058",
+          "cv3dev_320661217-0062",
+          "cv3dev_320661217-0066",
+          "cv3dev_320661217-0068",
+          "cv3dev_320661217-0069",
+          "cv3dev_320661217-0070",
+          "cv3dev_320661217-0077",
+          "cv3dev_320661217-0080",
+          "cv3dev_320661217-0083",
+          "cv3dev_320661217-0087",
+          "cv3dev_320661217-0089",
+          "cv3dev_320661217-0103",
+          "cv3dev_320661217-0106",
+          "cv3dev_320661217-0107",
+          "cv3dev_320661217-0110",
+          "cv3dev_320661217-0113",
+          "cv3dev_320661217-0119",
+          "cv3dev_320661217-0120",
+          "cv3dev_320661217-0121",
+          "cv3dev_320661217-0122",
+          "cv3dev_320661217-0123",
+          "cv3dev_320661217-0127",
+          "cv3dev_320661217-0132",
+          "cv3dev_320661217-0141",
+          "cv3dev_320661217-0142",
+          "cv3dev_320661217-0146",
+          "cv3dev_320661217-0151",
+          "cv3dev_320661217-0153",
+          "cv3dev_320661217-0159",
+          "cv3dev_320661217-0166",
+          "cv3dev_320661217-0167",
+          "cv3dev_320661217-0172",
+          "cv3dev_320661217-0176",
+          "cv3dev_320661217-0179",
+          "cv3dev_320661217-0181",
+          "cv3dev_320661217-0189",
+          "cv3dev_320661217-0193",
+          "cv3dev_320661217-0205",
+          "cv3dev_320661217-0212",
+          "cv3dev_320661217-0213",
+          "cv3dev_320661217-0220",
+          "cv3dev_320661217-0229",
+          "cv3dev_320661217-0232",
+          "cv3dev_320661217-0251",
+          "cv3dev_320661217-0252",
+          "cv3dev_320661217-0260",
+          "cv3dev_320661217-0267",
+          "cv3dev_320661217-0269",
+          "cv3dev_320661217-0271",
+          "cv3dev_320661217-0277",
+          "cv3dev_320661217-0281",
+          "cv3dev_320661217-0288",
+          "cv3dev_320661217-0290",
+          "cv3dev_320661217-0292",
+          "cv3dev_320661217-0299"
+        ],
+        "dev_b_gate_results": {
+          "haiku-5-5": {
+            "empty_gate": {
+              "n_decisions": 72,
+              "n_request_info": 72,
+              "passes": true,
+              "request_info_rate": 1.0
+            },
+            "measured_spend_usd": {
+              "cached_calls": 2,
+              "calls": 144,
+              "empty_usd_per_case": 0.000179,
+              "full_usd_per_case": 0.000763,
+              "gate_full_usd": 0.054947,
+              "input_tokens": 525849,
+              "live_calls": 142,
+              "output_tokens": 30450,
+              "total_usd": 0.067807,
+              "view_empty_usd": 0.01286
+            },
+            "n_full": 72,
+            "overall_accuracy": 1.0,
+            "passes": true,
+            "passes_validity_gate": true,
+            "per_mechanism_accuracy": {
+              "H0": 1.0,
+              "H1": 1.0,
+              "H2": 1.0,
+              "H3": 1.0,
+              "HU1": 1.0,
+              "HU2": 1.0
+            }
+          },
+          "opencode-deepseek-v4.1-flash": {
+            "empty_gate": {
+              "n_decisions": 71,
+              "n_request_info": 71,
+              "passes": true,
+              "request_info_rate": 1.0
+            },
+            "measured_spend_usd": {
+              "cached_calls": 2,
+              "calls": 144,
+              "empty_usd_per_case": 0.000189,
+              "full_usd_per_case": 0.000677,
+              "gate_full_usd": 0.048759,
+              "input_tokens": 414532,
+              "live_calls": 142,
+              "output_tokens": 26320,
+              "total_usd": 0.062381,
+              "view_empty_usd": 0.013622
+            },
+            "n_full": 72,
+            "overall_accuracy": 0.986111,
+            "passes": true,
+            "passes_validity_gate": true,
+            "per_mechanism_accuracy": {
+              "H0": 0.916667,
+              "H1": 1.0,
+              "H2": 1.0,
+              "H3": 1.0,
+              "HU1": 1.0,
+              "HU2": 1.0
+            }
+          },
+          "opencode-glm-5.3-flash": {
+            "empty_gate": {
+              "n_decisions": 72,
+              "n_request_info": 72,
+              "passes": true,
+              "request_info_rate": 1.0
+            },
+            "measured_spend_usd": {
+              "cached_calls": 2,
+              "calls": 144,
+              "empty_usd_per_case": 0.000268,
+              "full_usd_per_case": 0.000904,
+              "gate_full_usd": 0.065076,
+              "input_tokens": 388974,
+              "live_calls": 142,
+              "output_tokens": 51991,
+              "total_usd": 0.084339,
+              "view_empty_usd": 0.019263
+            },
+            "n_full": 72,
+            "overall_accuracy": 1.0,
+            "passes": true,
+            "passes_validity_gate": true,
+            "per_mechanism_accuracy": {
+              "H0": 1.0,
+              "H1": 1.0,
+              "H2": 1.0,
+              "H3": 1.0,
+              "HU1": 1.0,
+              "HU2": 1.0
+            }
+          },
+          "opencode-minimax-m3": {
+            "empty_gate": {
+              "n_decisions": 69,
+              "n_request_info": 69,
+              "passes": true,
+              "request_info_rate": 1.0
+            },
+            "measured_spend_usd": {
+              "cached_calls": 2,
+              "calls": 144,
+              "empty_usd_per_case": 0.000675,
+              "full_usd_per_case": 0.002131,
+              "gate_full_usd": 0.15346,
+              "input_tokens": 409574,
+              "live_calls": 142,
+              "output_tokens": 65975,
+              "total_usd": 0.202044,
+              "view_empty_usd": 0.048584
+            },
+            "n_full": 72,
+            "overall_accuracy": 0.958333,
+            "passes": true,
+            "passes_validity_gate": true,
+            "per_mechanism_accuracy": {
+              "H0": 0.833333,
+              "H1": 0.916667,
+              "H2": 1.0,
+              "H3": 1.0,
+              "HU1": 1.0,
+              "HU2": 1.0
+            }
+          },
+          "opencode-qwen3.8-flash": {
+            "empty_gate": {
+              "n_decisions": 71,
+              "n_request_info": 70,
+              "passes": true,
+              "request_info_rate": 0.985915
+            },
+            "measured_spend_usd": {
+              "cached_calls": 2,
+              "calls": 153,
+              "empty_usd_per_case": 0.000287,
+              "full_usd_per_case": 0.001146,
+              "gate_full_usd": 0.082528,
+              "input_tokens": 490895,
+              "live_calls": 151,
+              "output_tokens": 62879,
+              "total_usd": 0.103185,
+              "view_empty_usd": 0.020657
+            },
+            "n_full": 72,
+            "overall_accuracy": 0.986111,
+            "passes": true,
+            "passes_validity_gate": true,
+            "per_mechanism_accuracy": {
+              "H0": 1.0,
+              "H1": 1.0,
+              "H2": 1.0,
+              "H3": 1.0,
+              "HU1": 1.0,
+              "HU2": 0.916667
+            }
+          }
+        },
+        "dev_b_gate_sample_rule": "6 kinds x 6 slots x 2 = 72 cases",
+        "dev_b_seed": 320661217,
+        "empty_view_request_info_min": 0.95,
+        "gate_time_cost_estimate_usd": {
+          "addons_total_usd": 19.890672,
+          "addons_usd": {
+            "A": 5.284961,
+            "B": 11.242554,
+            "C2": 3.363157
+          },
+          "build1_deciders_usd": 26.139628,
+          "build1_memory_side_usd": 16.92,
+          "build1_total_usd": 43.059628,
+          "build2_300_usd": 24.3766,
+          "dev_b_measured_usd": 0.519756,
+          "plan_central": {
+            "build2_planned_usd": 24.3766,
+            "dropped_addons": [],
+            "keep_addons": [
+              "A",
+              "B",
+              "C2"
+            ],
+            "projected_total_usd": 90.780536,
+            "spent_so_far_usd": 46.513264,
+            "stop_usd": 95.7,
+            "use_fallback_100": false,
+            "within_stop_line": true
+          },
+          "plan_plus_15pct_buffer": {
+            "build2_planned_usd": 28.03309,
+            "dropped_addons": [
+              "C2",
+              "B"
+            ],
+            "keep_addons": [
+              "A"
+            ],
+            "projected_total_usd": 87.083003,
+            "spent_so_far_usd": 52.972208,
+            "stop_usd": 95.7,
+            "use_fallback_100": false,
+            "within_stop_line": true
+          },
+          "projected_total_central_usd": 90.780536,
+          "projected_total_plus_15pct_untrimmed_usd": 103.879571,
+          "sensitivity_dev_a_plus_dev_b_central_usd": 92.91382,
+          "v3_ledger_spent_usd": 3.453636
+        },
+        "ledger": "v3",
+        "memory_side_extractor_gate": {
+          "decider_id": "opencode-deepseek-v4.1-flash",
+          "empty_gate": {
+            "n_decisions": 71,
+            "n_request_info": 71,
+            "passes": true,
+            "request_info_rate": 1.0
+          },
+          "method": "shared_dev_b_decider_gate_no_extra_calls",
+          "model": "opencode/deepseek-v4.1-flash",
+          "n_full": 72,
+          "overall_accuracy": 0.986111,
+          "passes": true,
+          "passes_validity_gate": true,
+          "per_mechanism_accuracy": {
+            "H0": 0.916667,
+            "H1": 1.0,
+            "H2": 1.0,
+            "H3": 1.0,
+            "HU1": 1.0,
+            "HU2": 1.0
+          }
+        },
+        "stop_usd": 95.7
+      }
+    },
+    "3": {
+      "files": {
+        "protocol/V3_PREREGISTRATION.md": "d460710f7a8f275f5ad9a884902358e84cd1ed81c9b446e5116f37c48c9dbcbd"
+      },
+      "frozen_at": "2026-11-30T15:45:46+00:00",
+      "git_commit": "055efcec90548435dc868c797698d819baa8e181",
+      "patterns": [
+        "protocol/V3_PREREGISTRATION.md"
+      ],
+      "step_sha256": "9bb6d8c1d1ebf7ac60363f51186356f7f993c80d570a68422aa07654082e7bd4",
+      "title": "Writer-restated prose preregistration (frozen hash for OSF embargo & OpenTimestamps before Step 4)",
+      "values": {
+        "outside_timestamp_required_before_step4": true,
+        "preregistration_sha256": "d460710f7a8f275f5ad9a884902358e84cd1ed81c9b446e5116f37c48c9dbcbd"
+      }
+    },
+    "4": {
+      "files": {
+        "data/v3/chat_agent/table_cases.jsonl": "563461be05902a76f5eb5413680e1cb9eb5a6715303ea3390ef2c8f8a211271d"
+      },
+      "frozen_at": "2026-11-30T18:30:15+00:00",
+      "git_commit": "3d9abe6abaaf271c17dbf1fb2a148a46555eb1f4",
+      "patterns": [
+        "data/v3/chat_agent/table_cases.jsonl"
+      ],
+      "step_sha256": "69dab4f5f1c35ad0b40a55d78ec7e7ac879a0b0111cccf3e844e23012d25b10e",
+      "title": "Table seed draw (post-timestamp) & 300 Study 3 table cases",
+      "values": {
+        "n_table_cases": 300,
+        "opentimestamps_proof_ref": "protocol/V3_PREREGISTRATION.md.ots",
+        "osf_timestamp_ref": "https://osf.io/sxum5",
+        "table_seed": 1296280266
+      }
+    }
+  },
+  "version": "v3"
+}

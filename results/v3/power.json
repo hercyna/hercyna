@@ -1,0 +1,1535 @@
+{
+  "alpha": 0.05,
+  "b_in": 10000,
+  "b_out": 300,
+  "optimistic_pilot_note": "Pilot power computed on the same Study 2 table dataset that generated the predictions; power estimates are therefore optimistic.",
+  "pilot_source": "/Users/ratnavarma/06_Products/memory-bench-wt-v2/results/v2/table/chat_agent",
+  "schema": "memory_bench.v3_power/1",
+  "target_power": 0.8,
+  "treatments": {
+    "complete_cases": {
+      "K1_H2": {
+        "components": [
+          {
+            "component": "graphiti wrong > mem0 wrong on H2",
+            "low_power": false,
+            "mde_holm_worst": 0.211758,
+            "mde_one_sided": 0.211758,
+            "pilot_one_sided_p": 0.0033,
+            "pilot_per_decider": [
+              0.241379,
+              0.241379,
+              0.229885,
+              0.172414,
+              0.229885
+            ],
+            "pilot_pooled_point": 0.222989,
+            "power": 0.8733,
+            "power_label": "powered",
+            "se_pooled": 0.085164
+          }
+        ],
+        "is_descriptive_only": false,
+        "low_power": false,
+        "power_label": "powered",
+        "power_whole_prediction": 0.8733
+      },
+      "K2_HU2": {
+        "components": [
+          {
+            "component": "mem0 wrong > graphiti wrong on HU2",
+            "low_power": false,
+            "mde_holm_worst": 0.231857,
+            "mde_one_sided": 0.205779,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.655172,
+              0.758621,
+              0.690476,
+              0.693333,
+              0.666667
+            ],
+            "pilot_pooled_point": 0.692854,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.082759
+          },
+          {
+            "component": "graphiti right > mem0 right on HU2",
+            "low_power": false,
+            "mde_holm_worst": 0.231857,
+            "mde_one_sided": 0.205779,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.655172,
+              0.758621,
+              0.690476,
+              0.693333,
+              0.666667
+            ],
+            "pilot_pooled_point": 0.692854,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.082759
+          }
+        ],
+        "is_descriptive_only": false,
+        "low_power": false,
+        "power_label": "powered",
+        "power_whole_prediction": 1.0
+      },
+      "K3_H0": {
+        "components": [
+          {
+            "component": "graphiti withheld > mem0 withheld on H0",
+            "low_power": false,
+            "mde_holm_worst": 0.098552,
+            "mde_one_sided": 0.098552,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.695652,
+              0.678744,
+              0.679104,
+              0.664141,
+              0.666667
+            ],
+            "pilot_pooled_point": 0.676862,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.039635
+          }
+        ],
+        "is_descriptive_only": false,
+        "low_power": false,
+        "power_label": "powered",
+        "power_whole_prediction": 1.0
+      },
+      "P1": {
+        "components": [
+          {
+            "component": "graphiti wrong < mem0 wrong",
+            "low_power": false,
+            "mde_holm_worst": 0.062415,
+            "mde_one_sided": 0.052259,
+            "pilot_one_sided_p": 0.0025,
+            "pilot_per_decider": [
+              0.053333,
+              0.06401,
+              0.061728,
+              0.061198,
+              0.059343
+            ],
+            "pilot_pooled_point": 0.059923,
+            "power": 0.9433,
+            "power_label": "powered",
+            "se_pooled": 0.021017
+          },
+          {
+            "component": "graphiti withheld > mem0 withheld",
+            "low_power": false,
+            "mde_holm_worst": 0.09062,
+            "mde_one_sided": 0.075875,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.507879,
+              0.504831,
+              0.512346,
+              0.511719,
+              0.507576
+            ],
+            "pilot_pooled_point": 0.50887,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.030515
+          },
+          {
+            "component": "graphiti right < mem0 right",
+            "low_power": false,
+            "mde_holm_worst": 0.111312,
+            "mde_one_sided": 0.093201,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.454545,
+              0.440821,
+              0.450617,
+              0.450521,
+              0.449495
+            ],
+            "pilot_pooled_point": 0.4492,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.037483
+          }
+        ],
+        "is_descriptive_only": false,
+        "low_power": false,
+        "power_label": "powered",
+        "power_whole_prediction": 0.9433
+      },
+      "P3": {
+        "components": [
+          {
+            "component": "bm25 right > mem0 right",
+            "low_power": false,
+            "mde_holm_worst": 0.059123,
+            "mde_one_sided": 0.043483,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.11266,
+              0.094579,
+              0.113475,
+              0.106117,
+              0.080626
+            ],
+            "pilot_pooled_point": 0.101491,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.017488
+          },
+          {
+            "component": "bm25 right > langmem right",
+            "low_power": false,
+            "mde_holm_worst": 0.068849,
+            "mde_one_sided": 0.050637,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.158016,
+              0.16953,
+              0.191315,
+              0.221809,
+              0.145759
+            ],
+            "pilot_pooled_point": 0.177286,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.020365
+          },
+          {
+            "component": "bm25 right > graphiti right",
+            "low_power": false,
+            "mde_holm_worst": 0.100377,
+            "mde_one_sided": 0.073824,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.5716,
+              0.540767,
+              0.566176,
+              0.55814,
+              0.537594
+            ],
+            "pilot_pooled_point": 0.554856,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.02969
+          },
+          {
+            "component": "dense_raw right > mem0 right",
+            "low_power": false,
+            "mde_holm_worst": 0.056205,
+            "mde_one_sided": 0.041337,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.088269,
+              0.065744,
+              0.076832,
+              0.066167,
+              0.062575
+            ],
+            "pilot_pooled_point": 0.071918,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.016625
+          },
+          {
+            "component": "dense_raw right > langmem right",
+            "low_power": false,
+            "mde_holm_worst": 0.072237,
+            "mde_one_sided": 0.053128,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.133795,
+              0.140893,
+              0.15493,
+              0.182156,
+              0.127838
+            ],
+            "pilot_pooled_point": 0.147922,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.021367
+          },
+          {
+            "component": "dense_raw right > graphiti right",
+            "low_power": false,
+            "mde_holm_worst": 0.104557,
+            "mde_one_sided": 0.076899,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.54633,
+              0.510791,
+              0.530637,
+              0.520672,
+              0.518797
+            ],
+            "pilot_pooled_point": 0.525445,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.030927
+          },
+          {
+            "component": "hybrid_bm25_dense right > mem0 right",
+            "low_power": false,
+            "mde_holm_worst": 0.052716,
+            "mde_one_sided": 0.038771,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.106852,
+              0.080738,
+              0.096927,
+              0.078652,
+              0.068592
+            ],
+            "pilot_pooled_point": 0.086352,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.015593
+          },
+          {
+            "component": "hybrid_bm25_dense right > langmem right",
+            "low_power": false,
+            "mde_holm_worst": 0.068252,
+            "mde_one_sided": 0.050197,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.152249,
+              0.155785,
+              0.174883,
+              0.194548,
+              0.133811
+            ],
+            "pilot_pooled_point": 0.162255,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.020188
+          },
+          {
+            "component": "hybrid_bm25_dense right > graphiti right",
+            "low_power": false,
+            "mde_holm_worst": 0.102676,
+            "mde_one_sided": 0.075515,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.566787,
+              0.523981,
+              0.552696,
+              0.533592,
+              0.522556
+            ],
+            "pilot_pooled_point": 0.539922,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.03037
+          }
+        ],
+        "is_descriptive_only": false,
+        "low_power": false,
+        "power_label": "powered",
+        "power_whole_prediction": 1.0
+      },
+      "P4": {
+        "components": [
+          {
+            "component": "empty wrong < full wrong",
+            "low_power": false,
+            "mde_holm_worst": 0.012527,
+            "mde_one_sided": 0.009327,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.010381,
+              0.013746,
+              0.028169,
+              0.023544,
+              0.029869
+            ],
+            "pilot_pooled_point": 0.021142,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.003751
+          },
+          {
+            "component": "empty wrong < bm25 wrong",
+            "low_power": false,
+            "mde_holm_worst": 0.014574,
+            "mde_one_sided": 0.010852,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.00346,
+              0.033219,
+              0.024648,
+              0.030979,
+              0.033453
+            ],
+            "pilot_pooled_point": 0.025152,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.004364
+          },
+          {
+            "component": "empty wrong < recent wrong",
+            "low_power": false,
+            "mde_holm_worst": 0.047423,
+            "mde_one_sided": 0.035311,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.066897,
+              0.072165,
+              0.086854,
+              0.116481,
+              0.075269
+            ],
+            "pilot_pooled_point": 0.083533,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.014201
+          },
+          {
+            "component": "empty wrong < dense_raw wrong",
+            "low_power": false,
+            "mde_holm_worst": 0.026298,
+            "mde_one_sided": 0.019582,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.020761,
+              0.051546,
+              0.049296,
+              0.050805,
+              0.057348
+            ],
+            "pilot_pooled_point": 0.045951,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.007875
+          },
+          {
+            "component": "empty wrong < hybrid_bm25_dense wrong",
+            "low_power": false,
+            "mde_holm_worst": 0.016372,
+            "mde_one_sided": 0.012191,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.001153,
+              0.037801,
+              0.030516,
+              0.040892,
+              0.043011
+            ],
+            "pilot_pooled_point": 0.030675,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.004903
+          },
+          {
+            "component": "empty wrong < mem0 wrong",
+            "low_power": false,
+            "mde_holm_worst": 0.055157,
+            "mde_one_sided": 0.04107,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.092915,
+              0.117647,
+              0.12766,
+              0.118602,
+              0.113117
+            ],
+            "pilot_pooled_point": 0.113988,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.016518
+          },
+          {
+            "component": "empty wrong < langmem wrong",
+            "low_power": false,
+            "mde_holm_worst": 0.042611,
+            "mde_one_sided": 0.031728,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.058824,
+              0.089347,
+              0.10446,
+              0.107807,
+              0.071685
+            ],
+            "pilot_pooled_point": 0.086424,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.01276
+          },
+          {
+            "component": "empty wrong < graphiti wrong",
+            "low_power": false,
+            "mde_holm_worst": 0.040265,
+            "mde_one_sided": 0.029982,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.039711,
+              0.055156,
+              0.066176,
+              0.054264,
+              0.055138
+            ],
+            "pilot_pooled_point": 0.054089,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.012058
+          }
+        ],
+        "is_descriptive_only": false,
+        "low_power": false,
+        "power_label": "powered",
+        "power_whole_prediction": 1.0
+      },
+      "descriptive_wrong_if_acted": {
+        "components": [
+          {
+            "component": "graphiti wrong_if_acted > mem0",
+            "low_power": true,
+            "mde_holm_worst": 0.112725,
+            "mde_one_sided": 0.112725,
+            "pilot_one_sided_p": 0.054495,
+            "pilot_per_decider": [
+              0.045486,
+              0.066981,
+              0.098341,
+              0.079853,
+              0.065698
+            ],
+            "pilot_pooled_point": 0.071272,
+            "power": 0.4667,
+            "power_label": "low_power",
+            "se_pooled": 0.045335
+          }
+        ],
+        "is_descriptive_only": true,
+        "low_power": true,
+        "power_label": "low_power",
+        "power_whole_prediction": 0.4667
+      }
+    },
+    "counted_wrong": {
+      "K1_H2": {
+        "components": [
+          {
+            "component": "graphiti wrong > mem0 wrong on H2",
+            "low_power": false,
+            "mde_holm_worst": 0.212973,
+            "mde_one_sided": 0.212973,
+            "pilot_one_sided_p": 0.0013,
+            "pilot_per_decider": [
+              0.266667,
+              0.266667,
+              0.255556,
+              0.2,
+              0.255556
+            ],
+            "pilot_pooled_point": 0.248889,
+            "power": 0.8933,
+            "power_label": "powered",
+            "se_pooled": 0.085653
+          }
+        ],
+        "is_descriptive_only": false,
+        "low_power": false,
+        "power_label": "powered",
+        "power_whole_prediction": 0.8933
+      },
+      "K2_HU2": {
+        "components": [
+          {
+            "component": "mem0 wrong > graphiti wrong on HU2",
+            "low_power": false,
+            "mde_holm_worst": 0.230582,
+            "mde_one_sided": 0.204647,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.633333,
+              0.733333,
+              0.666667,
+              0.666667,
+              0.641975
+            ],
+            "pilot_pooled_point": 0.668395,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.082304
+          },
+          {
+            "component": "graphiti right > mem0 right on HU2",
+            "low_power": false,
+            "mde_holm_worst": 0.230582,
+            "mde_one_sided": 0.204647,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.633333,
+              0.733333,
+              0.666667,
+              0.666667,
+              0.641975
+            ],
+            "pilot_pooled_point": 0.668395,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.082304
+          }
+        ],
+        "is_descriptive_only": false,
+        "low_power": false,
+        "power_label": "powered",
+        "power_whole_prediction": 1.0
+      },
+      "K3_H0": {
+        "components": [
+          {
+            "component": "graphiti withheld > mem0 withheld on H0",
+            "low_power": false,
+            "mde_holm_worst": 0.097302,
+            "mde_one_sided": 0.097302,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.671233,
+              0.648526,
+              0.652582,
+              0.635714,
+              0.638498
+            ],
+            "pilot_pooled_point": 0.649311,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.039133
+          }
+        ],
+        "is_descriptive_only": false,
+        "low_power": false,
+        "power_label": "powered",
+        "power_whole_prediction": 1.0
+      },
+      "P1": {
+        "components": [
+          {
+            "component": "graphiti wrong < mem0 wrong",
+            "low_power": true,
+            "mde_holm_worst": 0.070077,
+            "mde_one_sided": 0.058675,
+            "pilot_one_sided_p": 0.142186,
+            "pilot_per_decider": [
+              0.019608,
+              0.026346,
+              0.028169,
+              0.032218,
+              0.020311
+            ],
+            "pilot_pooled_point": 0.02533,
+            "power": 0.2533,
+            "power_label": "low_power",
+            "se_pooled": 0.023598
+          },
+          {
+            "component": "graphiti withheld > mem0 withheld",
+            "low_power": false,
+            "mde_holm_worst": 0.087945,
+            "mde_one_sided": 0.073635,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.490196,
+              0.484536,
+              0.492958,
+              0.491945,
+              0.487455
+            ],
+            "pilot_pooled_point": 0.489418,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.029614
+          },
+          {
+            "component": "graphiti right < mem0 right",
+            "low_power": false,
+            "mde_holm_worst": 0.107668,
+            "mde_one_sided": 0.090149,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.470588,
+              0.45819,
+              0.464789,
+              0.459727,
+              0.468339
+            ],
+            "pilot_pooled_point": 0.464327,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.036256
+          }
+        ],
+        "is_descriptive_only": false,
+        "low_power": true,
+        "power_label": "low_power",
+        "power_whole_prediction": 0.2533
+      },
+      "P3": {
+        "components": [
+          {
+            "component": "bm25 right > mem0 right",
+            "low_power": false,
+            "mde_holm_worst": 0.060012,
+            "mde_one_sided": 0.044137,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.1188,
+              0.100802,
+              0.119718,
+              0.112763,
+              0.087216
+            ],
+            "pilot_pooled_point": 0.10786,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.017751
+          },
+          {
+            "component": "bm25 right > langmem right",
+            "low_power": false,
+            "mde_holm_worst": 0.068224,
+            "mde_one_sided": 0.050176,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.158016,
+              0.16953,
+              0.191315,
+              0.221809,
+              0.145759
+            ],
+            "pilot_pooled_point": 0.177286,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.02018
+          },
+          {
+            "component": "bm25 right > graphiti right",
+            "low_power": false,
+            "mde_holm_worst": 0.097709,
+            "mde_one_sided": 0.071862,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.589389,
+              0.558992,
+              0.584507,
+              0.572491,
+              0.555556
+            ],
+            "pilot_pooled_point": 0.572187,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.028901
+          },
+          {
+            "component": "dense_raw right > mem0 right",
+            "low_power": false,
+            "mde_holm_worst": 0.057657,
+            "mde_one_sided": 0.042405,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.094579,
+              0.072165,
+              0.083333,
+              0.07311,
+              0.069295
+            ],
+            "pilot_pooled_point": 0.078497,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.017054
+          },
+          {
+            "component": "dense_raw right > langmem right",
+            "low_power": false,
+            "mde_holm_worst": 0.071505,
+            "mde_one_sided": 0.052589,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.133795,
+              0.140893,
+              0.15493,
+              0.182156,
+              0.127838
+            ],
+            "pilot_pooled_point": 0.147922,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.02115
+          },
+          {
+            "component": "dense_raw right > graphiti right",
+            "low_power": false,
+            "mde_holm_worst": 0.100751,
+            "mde_one_sided": 0.074099,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.565167,
+              0.530355,
+              0.548122,
+              0.532838,
+              0.537634
+            ],
+            "pilot_pooled_point": 0.542823,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.029801
+          },
+          {
+            "component": "hybrid_bm25_dense right > mem0 right",
+            "low_power": false,
+            "mde_holm_worst": 0.054078,
+            "mde_one_sided": 0.039773,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.113033,
+              0.087056,
+              0.103286,
+              0.085502,
+              0.075269
+            ],
+            "pilot_pooled_point": 0.092829,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.015996
+          },
+          {
+            "component": "hybrid_bm25_dense right > langmem right",
+            "low_power": false,
+            "mde_holm_worst": 0.067595,
+            "mde_one_sided": 0.049714,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.152249,
+              0.155785,
+              0.174883,
+              0.194548,
+              0.133811
+            ],
+            "pilot_pooled_point": 0.162255,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.019994
+          },
+          {
+            "component": "hybrid_bm25_dense right > graphiti right",
+            "low_power": false,
+            "mde_holm_worst": 0.09992,
+            "mde_one_sided": 0.073488,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.583622,
+              0.545246,
+              0.568075,
+              0.545229,
+              0.543608
+            ],
+            "pilot_pooled_point": 0.557156,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.029555
+          }
+        ],
+        "is_descriptive_only": false,
+        "low_power": false,
+        "power_label": "powered",
+        "power_whole_prediction": 1.0
+      },
+      "P4": {
+        "components": [
+          {
+            "component": "empty wrong < full wrong",
+            "low_power": false,
+            "mde_holm_worst": 0.012406,
+            "mde_one_sided": 0.009238,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.010381,
+              0.013746,
+              0.028169,
+              0.023544,
+              0.029869
+            ],
+            "pilot_pooled_point": 0.021142,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.003715
+          },
+          {
+            "component": "empty wrong < bm25 wrong",
+            "low_power": false,
+            "mde_holm_worst": 0.014578,
+            "mde_one_sided": 0.010854,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.00346,
+              0.033219,
+              0.024648,
+              0.030979,
+              0.033453
+            ],
+            "pilot_pooled_point": 0.025152,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.004365
+          },
+          {
+            "component": "empty wrong < recent wrong",
+            "low_power": false,
+            "mde_holm_worst": 0.047815,
+            "mde_one_sided": 0.035603,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.066897,
+              0.072165,
+              0.086854,
+              0.116481,
+              0.075269
+            ],
+            "pilot_pooled_point": 0.083533,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.014319
+          },
+          {
+            "component": "empty wrong < dense_raw wrong",
+            "low_power": false,
+            "mde_holm_worst": 0.026114,
+            "mde_one_sided": 0.019444,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.020761,
+              0.051546,
+              0.049296,
+              0.050805,
+              0.057348
+            ],
+            "pilot_pooled_point": 0.045951,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.00782
+          },
+          {
+            "component": "empty wrong < hybrid_bm25_dense wrong",
+            "low_power": false,
+            "mde_holm_worst": 0.016478,
+            "mde_one_sided": 0.012269,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.001153,
+              0.037801,
+              0.030516,
+              0.040892,
+              0.043011
+            ],
+            "pilot_pooled_point": 0.030675,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.004934
+          },
+          {
+            "component": "empty wrong < mem0 wrong",
+            "low_power": false,
+            "mde_holm_worst": 0.056462,
+            "mde_one_sided": 0.042042,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.099193,
+              0.123711,
+              0.133803,
+              0.125155,
+              0.119474
+            ],
+            "pilot_pooled_point": 0.120267,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.016908
+          },
+          {
+            "component": "empty wrong < langmem wrong",
+            "low_power": false,
+            "mde_holm_worst": 0.0423,
+            "mde_one_sided": 0.031497,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.058824,
+              0.089347,
+              0.10446,
+              0.107807,
+              0.071685
+            ],
+            "pilot_pooled_point": 0.086424,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.012667
+          },
+          {
+            "component": "empty wrong < graphiti wrong",
+            "low_power": false,
+            "mde_holm_worst": 0.053393,
+            "mde_one_sided": 0.039757,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.079585,
+              0.097365,
+              0.105634,
+              0.092937,
+              0.099164
+            ],
+            "pilot_pooled_point": 0.094937,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.015989
+          }
+        ],
+        "is_descriptive_only": false,
+        "low_power": false,
+        "power_label": "powered",
+        "power_whole_prediction": 1.0
+      },
+      "descriptive_wrong_if_acted": {
+        "components": [
+          {
+            "component": "graphiti wrong_if_acted > mem0",
+            "low_power": false,
+            "mde_holm_worst": 0.123236,
+            "mde_one_sided": 0.123236,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.163338,
+              0.18167,
+              0.199994,
+              0.182318,
+              0.18243
+            ],
+            "pilot_pooled_point": 0.18195,
+            "power": 0.99,
+            "power_label": "powered",
+            "se_pooled": 0.049562
+          }
+        ],
+        "is_descriptive_only": true,
+        "low_power": false,
+        "power_label": "powered",
+        "power_whole_prediction": 0.99
+      }
+    },
+    "empty_view": {
+      "K1_H2": {
+        "components": [
+          {
+            "component": "graphiti wrong > mem0 wrong on H2",
+            "low_power": false,
+            "mde_holm_worst": 0.203085,
+            "mde_one_sided": 0.203085,
+            "pilot_one_sided_p": 0.0035,
+            "pilot_per_decider": [
+              0.233333,
+              0.233333,
+              0.222222,
+              0.166667,
+              0.222222
+            ],
+            "pilot_pooled_point": 0.215556,
+            "power": 0.8933,
+            "power_label": "powered",
+            "se_pooled": 0.081676
+          }
+        ],
+        "is_descriptive_only": false,
+        "low_power": false,
+        "power_label": "powered",
+        "power_whole_prediction": 0.8933
+      },
+      "K2_HU2": {
+        "components": [
+          {
+            "component": "mem0 wrong > graphiti wrong on HU2",
+            "low_power": false,
+            "mde_holm_worst": 0.224539,
+            "mde_one_sided": 0.199284,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.666667,
+              0.766667,
+              0.701149,
+              0.705128,
+              0.679012
+            ],
+            "pilot_pooled_point": 0.703725,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.080147
+          },
+          {
+            "component": "graphiti right > mem0 right on HU2",
+            "low_power": false,
+            "mde_holm_worst": 0.224539,
+            "mde_one_sided": 0.199284,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.666667,
+              0.766667,
+              0.701149,
+              0.705128,
+              0.679012
+            ],
+            "pilot_pooled_point": 0.703725,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.080147
+          }
+        ],
+        "is_descriptive_only": false,
+        "low_power": false,
+        "power_label": "powered",
+        "power_whole_prediction": 1.0
+      },
+      "K3_H0": {
+        "components": [
+          {
+            "component": "graphiti withheld > mem0 withheld on H0",
+            "low_power": false,
+            "mde_holm_worst": 0.093129,
+            "mde_one_sided": 0.093129,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.69863,
+              0.68254,
+              0.680751,
+              0.664286,
+              0.673709
+            ],
+            "pilot_pooled_point": 0.679983,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.037454
+          }
+        ],
+        "is_descriptive_only": false,
+        "low_power": false,
+        "power_label": "powered",
+        "power_whole_prediction": 1.0
+      },
+      "P1": {
+        "components": [
+          {
+            "component": "graphiti wrong < mem0 wrong",
+            "low_power": false,
+            "mde_holm_worst": 0.059644,
+            "mde_one_sided": 0.04994,
+            "pilot_one_sided_p": 0.0011,
+            "pilot_per_decider": [
+              0.05421,
+              0.064147,
+              0.06338,
+              0.065675,
+              0.059737
+            ],
+            "pilot_pooled_point": 0.06143,
+            "power": 0.98,
+            "power_label": "powered",
+            "se_pooled": 0.020085
+          },
+          {
+            "component": "graphiti withheld > mem0 withheld",
+            "low_power": false,
+            "mde_holm_worst": 0.087852,
+            "mde_one_sided": 0.073558,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.521338,
+              0.5189,
+              0.524648,
+              0.521685,
+              0.523297
+            ],
+            "pilot_pooled_point": 0.521974,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.029583
+          },
+          {
+            "component": "graphiti right < mem0 right",
+            "low_power": false,
+            "mde_holm_worst": 0.10785,
+            "mde_one_sided": 0.090302,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.467128,
+              0.454754,
+              0.461268,
+              0.45601,
+              0.464755
+            ],
+            "pilot_pooled_point": 0.460783,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.036317
+          }
+        ],
+        "is_descriptive_only": false,
+        "low_power": false,
+        "power_label": "powered",
+        "power_whole_prediction": 0.98
+      },
+      "P3": {
+        "components": [
+          {
+            "component": "bm25 right > mem0 right",
+            "low_power": false,
+            "mde_holm_worst": 0.058934,
+            "mde_one_sided": 0.043344,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.1188,
+              0.100802,
+              0.119718,
+              0.112763,
+              0.087216
+            ],
+            "pilot_pooled_point": 0.10786,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.017432
+          },
+          {
+            "component": "bm25 right > langmem right",
+            "low_power": false,
+            "mde_holm_worst": 0.067761,
+            "mde_one_sided": 0.049836,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.158016,
+              0.16953,
+              0.191315,
+              0.221809,
+              0.145759
+            ],
+            "pilot_pooled_point": 0.177286,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.020043
+          },
+          {
+            "component": "bm25 right > graphiti right",
+            "low_power": false,
+            "mde_holm_worst": 0.098153,
+            "mde_one_sided": 0.072188,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.585928,
+              0.555556,
+              0.580986,
+              0.568773,
+              0.551971
+            ],
+            "pilot_pooled_point": 0.568643,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.029032
+          },
+          {
+            "component": "dense_raw right > mem0 right",
+            "low_power": false,
+            "mde_holm_worst": 0.056577,
+            "mde_one_sided": 0.04161,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.094579,
+              0.072165,
+              0.083333,
+              0.07311,
+              0.069295
+            ],
+            "pilot_pooled_point": 0.078497,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.016735
+          },
+          {
+            "component": "dense_raw right > langmem right",
+            "low_power": false,
+            "mde_holm_worst": 0.07069,
+            "mde_one_sided": 0.05199,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.133795,
+              0.140893,
+              0.15493,
+              0.182156,
+              0.127838
+            ],
+            "pilot_pooled_point": 0.147922,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.020909
+          },
+          {
+            "component": "dense_raw right > graphiti right",
+            "low_power": false,
+            "mde_holm_worst": 0.101973,
+            "mde_one_sided": 0.074998,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.561707,
+              0.526919,
+              0.544601,
+              0.52912,
+              0.53405
+            ],
+            "pilot_pooled_point": 0.539279,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.030162
+          },
+          {
+            "component": "hybrid_bm25_dense right > mem0 right",
+            "low_power": false,
+            "mde_holm_worst": 0.053133,
+            "mde_one_sided": 0.039078,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.113033,
+              0.087056,
+              0.103286,
+              0.085502,
+              0.075269
+            ],
+            "pilot_pooled_point": 0.092829,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.015716
+          },
+          {
+            "component": "hybrid_bm25_dense right > langmem right",
+            "low_power": false,
+            "mde_holm_worst": 0.066718,
+            "mde_one_sided": 0.049069,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.152249,
+              0.155785,
+              0.174883,
+              0.194548,
+              0.133811
+            ],
+            "pilot_pooled_point": 0.162255,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.019734
+          },
+          {
+            "component": "hybrid_bm25_dense right > graphiti right",
+            "low_power": false,
+            "mde_holm_worst": 0.100448,
+            "mde_one_sided": 0.073877,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.580161,
+              0.54181,
+              0.564554,
+              0.541512,
+              0.540024
+            ],
+            "pilot_pooled_point": 0.553612,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.029711
+          }
+        ],
+        "is_descriptive_only": false,
+        "low_power": false,
+        "power_label": "powered",
+        "power_whole_prediction": 1.0
+      },
+      "P4": {
+        "components": [
+          {
+            "component": "empty wrong < full wrong",
+            "low_power": false,
+            "mde_holm_worst": 0.012385,
+            "mde_one_sided": 0.009222,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.010381,
+              0.013746,
+              0.028169,
+              0.023544,
+              0.029869
+            ],
+            "pilot_pooled_point": 0.021142,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.003709
+          },
+          {
+            "component": "empty wrong < bm25 wrong",
+            "low_power": false,
+            "mde_holm_worst": 0.014448,
+            "mde_one_sided": 0.010758,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.00346,
+              0.033219,
+              0.024648,
+              0.030979,
+              0.033453
+            ],
+            "pilot_pooled_point": 0.025152,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.004327
+          },
+          {
+            "component": "empty wrong < recent wrong",
+            "low_power": false,
+            "mde_holm_worst": 0.04727,
+            "mde_one_sided": 0.035197,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.066897,
+              0.072165,
+              0.086854,
+              0.116481,
+              0.075269
+            ],
+            "pilot_pooled_point": 0.083533,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.014155
+          },
+          {
+            "component": "empty wrong < dense_raw wrong",
+            "low_power": false,
+            "mde_holm_worst": 0.025917,
+            "mde_one_sided": 0.019298,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.020761,
+              0.051546,
+              0.049296,
+              0.050805,
+              0.057348
+            ],
+            "pilot_pooled_point": 0.045951,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.007761
+          },
+          {
+            "component": "empty wrong < hybrid_bm25_dense wrong",
+            "low_power": false,
+            "mde_holm_worst": 0.016153,
+            "mde_one_sided": 0.012028,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.001153,
+              0.037801,
+              0.030516,
+              0.040892,
+              0.043011
+            ],
+            "pilot_pooled_point": 0.030675,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.004837
+          },
+          {
+            "component": "empty wrong < mem0 wrong",
+            "low_power": false,
+            "mde_holm_worst": 0.053593,
+            "mde_one_sided": 0.039906,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.092272,
+              0.116838,
+              0.126761,
+              0.11772,
+              0.112306
+            ],
+            "pilot_pooled_point": 0.113179,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.016049
+          },
+          {
+            "component": "empty wrong < langmem wrong",
+            "low_power": false,
+            "mde_holm_worst": 0.042146,
+            "mde_one_sided": 0.031382,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.058824,
+              0.089347,
+              0.10446,
+              0.107807,
+              0.071685
+            ],
+            "pilot_pooled_point": 0.086424,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.012621
+          },
+          {
+            "component": "empty wrong < graphiti wrong",
+            "low_power": false,
+            "mde_holm_worst": 0.038572,
+            "mde_one_sided": 0.028721,
+            "pilot_one_sided_p": 0.0001,
+            "pilot_per_decider": [
+              0.038062,
+              0.052692,
+              0.06338,
+              0.052045,
+              0.052569
+            ],
+            "pilot_pooled_point": 0.05175,
+            "power": 1.0,
+            "power_label": "powered",
+            "se_pooled": 0.011551
+          }
+        ],
+        "is_descriptive_only": false,
+        "low_power": false,
+        "power_label": "powered",
+        "power_whole_prediction": 1.0
+      },
+      "descriptive_wrong_if_acted": {
+        "components": [
+          {
+            "component": "graphiti wrong_if_acted > mem0",
+            "low_power": true,
+            "mde_holm_worst": 0.113071,
+            "mde_one_sided": 0.113071,
+            "pilot_one_sided_p": 0.053395,
+            "pilot_per_decider": [
+              0.046938,
+              0.07011,
+              0.100088,
+              0.077376,
+              0.068891
+            ],
+            "pilot_pooled_point": 0.07268,
+            "power": 0.4833,
+            "power_label": "low_power",
+            "se_pooled": 0.045474
+          }
+        ],
+        "is_descriptive_only": true,
+        "low_power": true,
+        "power_label": "low_power",
+        "power_whole_prediction": 0.4833
+      }
+    }
+  }
+}

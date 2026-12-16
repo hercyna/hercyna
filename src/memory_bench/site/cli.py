@@ -125,8 +125,26 @@ class _QuietHandler(SimpleHTTPRequestHandler):
             self.wfile.write(gz)
         return True
 
+    def _clean_route(self) -> bool:
+        """Serve the clean Study 3 route as the Caddyfile does: `/study3` is rewritten to `/study3.html` and
+        `/study3/` redirects to `/study3` (the page uses relative links, so a trailing slash would break them).
+        Returns True when a redirect was sent."""
+        path_only, sep, query = self.path.partition("?")
+        path_only = path_only.split("#", 1)[0]
+        if path_only == "/study3/":
+            self.send_response(HTTPStatus.MOVED_PERMANENTLY)
+            self.send_header("Location", "/study3" + (sep + query if query else ""))
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return True
+        if path_only == "/study3":
+            self.path = "/study3.html" + (sep + query if query else "")
+        return False
+
     def do_HEAD(self) -> None:  # noqa: N802 - stdlib name
         if self._send_healthz(send_body=False):
+            return
+        if self._clean_route():
             return
         if self._maybe_send_gzip(send_body=False):
             return
@@ -134,6 +152,8 @@ class _QuietHandler(SimpleHTTPRequestHandler):
 
     def do_GET(self) -> None:  # noqa: N802 - stdlib name
         if self._send_healthz(send_body=True):
+            return
+        if self._clean_route():
             return
         if self._maybe_send_gzip(send_body=True):
             return

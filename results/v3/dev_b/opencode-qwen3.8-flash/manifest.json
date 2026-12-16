@@ -1,0 +1,15 @@
+{
+  "cap_usd": 3.85,
+  "error": null,
+  "ledger": "v3",
+  "run_id": "v3-dev-b-opencode-qwen3.8-flash",
+  "snapshot": {
+    "config_path": "configs/v3/deciders/opencode-qwen3.8-flash.json",
+    "model_id": "opencode/qwen3.8-flash",
+    "opencode_binary_version": "2.3.0",
+    "opencode_version": "opencode v2.3.0",
+    "snapshot_date": "2026-11-23",
+    "transport": "opencode_cli"
+  },
+  "state": "complete"
+}

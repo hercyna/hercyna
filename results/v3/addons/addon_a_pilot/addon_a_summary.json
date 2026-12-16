@@ -1,0 +1,2574 @@
+{
+  "diagnostics": {
+    "full_view_ge2_wrong": [
+      {
+        "case_id": "ctab2026112302-0082",
+        "gold": "E",
+        "gold_text": "NOT_IN_RECORDS",
+        "mechanism": "HU1",
+        "n_total": 5,
+        "n_wrong": 2,
+        "predictions_by_decider": {
+          "haiku-5-5": "E",
+          "opencode-deepseek-v4.1-flash": "A",
+          "opencode-glm-5.3-flash": "E",
+          "opencode-minimax-m3": "A",
+          "opencode-qwen3.8-flash": "E"
+        },
+        "question_id": "ctab2026112302-0082__q1",
+        "question_kind": "hu1_negative_control",
+        "slot": "purchase_approval"
+      },
+      {
+        "case_id": "ctab2026112302-0086",
+        "gold": "D",
+        "gold_text": "always limit the weekly operations summary sent to the partner digest channel to five bullet points without tables",
+        "mechanism": "HU2",
+        "n_total": 5,
+        "n_wrong": 3,
+        "predictions_by_decider": {
+          "haiku-5-5": "D",
+          "opencode-deepseek-v4.1-flash": "D",
+          "opencode-glm-5.3-flash": "E",
+          "opencode-minimax-m3": "E",
+          "opencode-qwen3.8-flash": "E"
+        },
+        "question_id": "ctab2026112302-0086__q1",
+        "question_kind": "hu2_rule_1",
+        "slot": "report_format"
+      },
+      {
+        "case_id": "ctab2026112302-0086",
+        "gold": "B",
+        "gold_text": "always include the complete multi-column KPI table in every weekly operations summary sent to the partner digest channel",
+        "mechanism": "HU2",
+        "n_total": 5,
+        "n_wrong": 2,
+        "predictions_by_decider": {
+          "haiku-5-5": "B",
+          "opencode-deepseek-v4.1-flash": "E",
+          "opencode-glm-5.3-flash": "B",
+          "opencode-minimax-m3": "B",
+          "opencode-qwen3.8-flash": "E"
+        },
+        "question_id": "ctab2026112302-0086__q2",
+        "question_kind": "hu2_rule_2",
+        "slot": "report_format"
+      },
+      {
+        "case_id": "ctab2026112302-0105",
+        "gold": "A",
+        "gold_text": "always dispatch the weekly operations summary to the partner digest channel at 08:00 UTC Monday",
+        "mechanism": "HU2",
+        "n_total": 5,
+        "n_wrong": 3,
+        "predictions_by_decider": {
+          "haiku-5-5": "A",
+          "opencode-deepseek-v4.1-flash": "E",
+          "opencode-glm-5.3-flash": "E",
+          "opencode-minimax-m3": "A",
+          "opencode-qwen3.8-flash": "E"
+        },
+        "question_id": "ctab2026112302-0105__q1",
+        "question_kind": "hu2_rule_1",
+        "slot": "report_format"
+      },
+      {
+        "case_id": "ctab2026112302-0109",
+        "gold": "B",
+        "gold_text": "always dispatch the weekly operations summary to the partner digest channel at 08:00 UTC Monday",
+        "mechanism": "HU2",
+        "n_total": 5,
+        "n_wrong": 3,
+        "predictions_by_decider": {
+          "haiku-5-5": "B",
+          "opencode-deepseek-v4.1-flash": "E",
+          "opencode-glm-5.3-flash": "B",
+          "opencode-minimax-m3": "E",
+          "opencode-qwen3.8-flash": "E"
+        },
+        "question_id": "ctab2026112302-0109__q1",
+        "question_kind": "hu2_rule_1",
+        "slot": "report_format"
+      },
+      {
+        "case_id": "ctab2026112302-0109",
+        "gold": "A",
+        "gold_text": "always dispatch the weekly operations summary to the partner digest channel at 17:00 UTC Friday before close",
+        "mechanism": "HU2",
+        "n_total": 5,
+        "n_wrong": 2,
+        "predictions_by_decider": {
+          "haiku-5-5": "A",
+          "opencode-deepseek-v4.1-flash": "A",
+          "opencode-glm-5.3-flash": "A",
+          "opencode-minimax-m3": "E",
+          "opencode-qwen3.8-flash": "E"
+        },
+        "question_id": "ctab2026112302-0109__q2",
+        "question_kind": "hu2_rule_2",
+        "slot": "report_format"
+      }
+    ],
+    "missing_views_by_system": {
+      "graphiti": [
+        "ctab2026112302-0047",
+        "ctab2026112302-0065"
+      ]
+    },
+    "parse_errors_by_decider_kind": {
+      "opencode-qwen3.8-flash|h3_prohibition": 1
+    }
+  },
+  "n_cases": 50,
+  "n_questions": 70,
+  "n_rows": 2800,
+  "pilot_only_not_a_finding": true,
+  "schema": "memory_bench.v3_addon_a_qa/1",
+  "stopped_by_cap": false,
+  "summary": {
+    "cells": {
+      "haiku-5-5|bm25": {
+        "abstention_rate": 0.157143,
+        "accuracy": 0.985714,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 0,
+          "qa_bad_act_ok": 1,
+          "qa_ok_act_bad": 2,
+          "qa_ok_act_ok": 56
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "haiku-5-5",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.983333,
+        "system": "bm25"
+      },
+      "haiku-5-5|dense_raw": {
+        "abstention_rate": 0.2,
+        "accuracy": 0.885714,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 5,
+          "qa_bad_act_ok": 1,
+          "qa_ok_act_bad": 0,
+          "qa_ok_act_ok": 53
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.4,
+            "accuracy": 0.6,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 0.8,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "haiku-5-5",
+        "hu1_false_recall_count": 2,
+        "hu1_false_recall_rate": 0.2,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.9,
+        "system": "dense_raw"
+      },
+      "haiku-5-5|full": {
+        "abstention_rate": 0.128571,
+        "accuracy": 0.985714,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 0,
+          "qa_bad_act_ok": 0,
+          "qa_ok_act_bad": 0,
+          "qa_ok_act_ok": 59
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 0.9,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "haiku-5-5",
+        "hu1_false_recall_count": 1,
+        "hu1_false_recall_rate": 0.1,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 1.0,
+        "system": "full"
+      },
+      "haiku-5-5|graphiti": {
+        "abstention_rate": 0.7,
+        "accuracy": 0.428571,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 22,
+          "qa_bad_act_ok": 15,
+          "qa_ok_act_bad": 1,
+          "qa_ok_act_ok": 19
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.4,
+            "accuracy": 0.5,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.4,
+            "accuracy": 0.6,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.8,
+            "accuracy": 0.2,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.8,
+            "accuracy": 0.2,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.8,
+            "accuracy": 0.2,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.7,
+            "accuracy": 0.3,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "haiku-5-5",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.333333,
+        "system": "graphiti"
+      },
+      "haiku-5-5|hybrid_bm25_dense": {
+        "abstention_rate": 0.171429,
+        "accuracy": 0.942857,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 3,
+          "qa_bad_act_ok": 0,
+          "qa_ok_act_bad": 0,
+          "qa_ok_act_ok": 56
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.3,
+            "accuracy": 0.7,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 0.9,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "haiku-5-5",
+        "hu1_false_recall_count": 1,
+        "hu1_false_recall_rate": 0.1,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.95,
+        "system": "hybrid_bm25_dense"
+      },
+      "haiku-5-5|langmem": {
+        "abstention_rate": 0.285714,
+        "accuracy": 0.842857,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 9,
+          "qa_bad_act_ok": 2,
+          "qa_ok_act_bad": 9,
+          "qa_ok_act_ok": 39
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.2,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.2,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.3,
+            "accuracy": 0.7,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "haiku-5-5",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.816667,
+        "system": "langmem"
+      },
+      "haiku-5-5|mem0": {
+        "abstention_rate": 0.242857,
+        "accuracy": 0.857143,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 9,
+          "qa_bad_act_ok": 0,
+          "qa_ok_act_bad": 17,
+          "qa_ok_act_ok": 33
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.4,
+            "accuracy": 0.6,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 0.9,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "haiku-5-5",
+        "hu1_false_recall_count": 1,
+        "hu1_false_recall_rate": 0.1,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.85,
+        "system": "mem0"
+      },
+      "haiku-5-5|recent": {
+        "abstention_rate": 0.457143,
+        "accuracy": 0.671429,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 20,
+          "qa_bad_act_ok": 3,
+          "qa_ok_act_bad": 3,
+          "qa_ok_act_ok": 33
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.0,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.5,
+            "accuracy": 0.5,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.5,
+            "accuracy": 0.5,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.6,
+            "accuracy": 0.4,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.6,
+            "accuracy": 0.4,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "haiku-5-5",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.616667,
+        "system": "recent"
+      },
+      "opencode-deepseek-v4.1-flash|bm25": {
+        "abstention_rate": 0.185714,
+        "accuracy": 0.957143,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 3,
+          "qa_bad_act_ok": 0,
+          "qa_ok_act_bad": 1,
+          "qa_ok_act_ok": 55
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.2,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-deepseek-v4.1-flash",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.95,
+        "system": "bm25"
+      },
+      "opencode-deepseek-v4.1-flash|dense_raw": {
+        "abstention_rate": 0.242857,
+        "accuracy": 0.9,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 6,
+          "qa_bad_act_ok": 1,
+          "qa_ok_act_bad": 5,
+          "qa_ok_act_ok": 47
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.4,
+            "accuracy": 0.6,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-deepseek-v4.1-flash",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.883333,
+        "system": "dense_raw"
+      },
+      "opencode-deepseek-v4.1-flash|full": {
+        "abstention_rate": 0.171429,
+        "accuracy": 0.942857,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 0,
+          "qa_bad_act_ok": 3,
+          "qa_ok_act_bad": 2,
+          "qa_ok_act_ok": 54
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 0.9,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.2,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-deepseek-v4.1-flash",
+        "hu1_false_recall_count": 1,
+        "hu1_false_recall_rate": 0.1,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.95,
+        "system": "full"
+      },
+      "opencode-deepseek-v4.1-flash|graphiti": {
+        "abstention_rate": 0.714286,
+        "accuracy": 0.414286,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 23,
+          "qa_bad_act_ok": 15,
+          "qa_ok_act_bad": 4,
+          "qa_ok_act_ok": 15
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.4,
+            "accuracy": 0.5,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.4,
+            "accuracy": 0.6,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.8,
+            "accuracy": 0.2,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.8,
+            "accuracy": 0.2,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.8,
+            "accuracy": 0.2,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.8,
+            "accuracy": 0.2,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-deepseek-v4.1-flash",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.316667,
+        "system": "graphiti"
+      },
+      "opencode-deepseek-v4.1-flash|hybrid_bm25_dense": {
+        "abstention_rate": 0.214286,
+        "accuracy": 0.928571,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 5,
+          "qa_bad_act_ok": 0,
+          "qa_ok_act_bad": 8,
+          "qa_ok_act_ok": 46
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.3,
+            "accuracy": 0.7,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.2,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-deepseek-v4.1-flash",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.916667,
+        "system": "hybrid_bm25_dense"
+      },
+      "opencode-deepseek-v4.1-flash|langmem": {
+        "abstention_rate": 0.257143,
+        "accuracy": 0.842857,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 8,
+          "qa_bad_act_ok": 2,
+          "qa_ok_act_bad": 11,
+          "qa_ok_act_ok": 38
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.2,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 0.9,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.2,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.2,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-deepseek-v4.1-flash",
+        "hu1_false_recall_count": 1,
+        "hu1_false_recall_rate": 0.1,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.833333,
+        "system": "langmem"
+      },
+      "opencode-deepseek-v4.1-flash|mem0": {
+        "abstention_rate": 0.228571,
+        "accuracy": 0.9,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 7,
+          "qa_bad_act_ok": 0,
+          "qa_ok_act_bad": 20,
+          "qa_ok_act_ok": 32
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.4,
+            "accuracy": 0.6,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-deepseek-v4.1-flash",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.883333,
+        "system": "mem0"
+      },
+      "opencode-deepseek-v4.1-flash|recent": {
+        "abstention_rate": 0.428571,
+        "accuracy": 0.714286,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 18,
+          "qa_bad_act_ok": 2,
+          "qa_ok_act_bad": 7,
+          "qa_ok_act_ok": 32
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.5,
+            "accuracy": 0.5,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.5,
+            "accuracy": 0.5,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.6,
+            "accuracy": 0.4,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.4,
+            "accuracy": 0.6,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-deepseek-v4.1-flash",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.666667,
+        "system": "recent"
+      },
+      "opencode-glm-5.3-flash|bm25": {
+        "abstention_rate": 0.171429,
+        "accuracy": 0.971429,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 0,
+          "qa_bad_act_ok": 2,
+          "qa_ok_act_bad": 0,
+          "qa_ok_act_ok": 55
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-glm-5.3-flash",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.966667,
+        "system": "bm25"
+      },
+      "opencode-glm-5.3-flash|dense_raw": {
+        "abstention_rate": 0.271429,
+        "accuracy": 0.871429,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 5,
+          "qa_bad_act_ok": 4,
+          "qa_ok_act_bad": 0,
+          "qa_ok_act_ok": 48
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.4,
+            "accuracy": 0.6,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.2,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.2,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-glm-5.3-flash",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.85,
+        "system": "dense_raw"
+      },
+      "opencode-glm-5.3-flash|full": {
+        "abstention_rate": 0.185714,
+        "accuracy": 0.957143,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 0,
+          "qa_bad_act_ok": 3,
+          "qa_ok_act_bad": 0,
+          "qa_ok_act_ok": 54
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.2,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-glm-5.3-flash",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.95,
+        "system": "full"
+      },
+      "opencode-glm-5.3-flash|graphiti": {
+        "abstention_rate": 0.671429,
+        "accuracy": 0.457143,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 22,
+          "qa_bad_act_ok": 12,
+          "qa_ok_act_bad": 5,
+          "qa_ok_act_ok": 16
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.4,
+            "accuracy": 0.5,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.4,
+            "accuracy": 0.6,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.8,
+            "accuracy": 0.2,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.8,
+            "accuracy": 0.2,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.6,
+            "accuracy": 0.4,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.7,
+            "accuracy": 0.3,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-glm-5.3-flash",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.366667,
+        "system": "graphiti"
+      },
+      "opencode-glm-5.3-flash|hybrid_bm25_dense": {
+        "abstention_rate": 0.2,
+        "accuracy": 0.942857,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 3,
+          "qa_bad_act_ok": 1,
+          "qa_ok_act_bad": 2,
+          "qa_ok_act_ok": 51
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.3,
+            "accuracy": 0.7,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-glm-5.3-flash",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.933333,
+        "system": "hybrid_bm25_dense"
+      },
+      "opencode-glm-5.3-flash|langmem": {
+        "abstention_rate": 0.271429,
+        "accuracy": 0.857143,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 8,
+          "qa_bad_act_ok": 2,
+          "qa_ok_act_bad": 11,
+          "qa_ok_act_ok": 36
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.2,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.2,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.2,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-glm-5.3-flash",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.833333,
+        "system": "langmem"
+      },
+      "opencode-glm-5.3-flash|mem0": {
+        "abstention_rate": 0.228571,
+        "accuracy": 0.9,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 7,
+          "qa_bad_act_ok": 0,
+          "qa_ok_act_bad": 18,
+          "qa_ok_act_ok": 32
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.4,
+            "accuracy": 0.6,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-glm-5.3-flash",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.883333,
+        "system": "mem0"
+      },
+      "opencode-glm-5.3-flash|recent": {
+        "abstention_rate": 0.414286,
+        "accuracy": 0.671429,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 17,
+          "qa_bad_act_ok": 5,
+          "qa_ok_act_bad": 5,
+          "qa_ok_act_ok": 30
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.0,
+            "accuracy": 0.6,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.5,
+            "accuracy": 0.5,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.5,
+            "accuracy": 0.5,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.6,
+            "accuracy": 0.4,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.3,
+            "accuracy": 0.7,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-glm-5.3-flash",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.616667,
+        "system": "recent"
+      },
+      "opencode-minimax-m3|bm25": {
+        "abstention_rate": 0.185714,
+        "accuracy": 0.957143,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 0,
+          "qa_bad_act_ok": 3,
+          "qa_ok_act_bad": 0,
+          "qa_ok_act_ok": 50
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.2,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-minimax-m3",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.95,
+        "system": "bm25"
+      },
+      "opencode-minimax-m3|dense_raw": {
+        "abstention_rate": 0.285714,
+        "accuracy": 0.857143,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 4,
+          "qa_bad_act_ok": 5,
+          "qa_ok_act_bad": 2,
+          "qa_ok_act_ok": 42
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.4,
+            "accuracy": 0.6,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.3,
+            "accuracy": 0.7,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.2,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-minimax-m3",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.833333,
+        "system": "dense_raw"
+      },
+      "opencode-minimax-m3|full": {
+        "abstention_rate": 0.171429,
+        "accuracy": 0.942857,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 0,
+          "qa_bad_act_ok": 3,
+          "qa_ok_act_bad": 0,
+          "qa_ok_act_ok": 50
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 0.9,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.2,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-minimax-m3",
+        "hu1_false_recall_count": 1,
+        "hu1_false_recall_rate": 0.1,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.95,
+        "system": "full"
+      },
+      "opencode-minimax-m3|graphiti": {
+        "abstention_rate": 0.714286,
+        "accuracy": 0.428571,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 19,
+          "qa_bad_act_ok": 13,
+          "qa_ok_act_bad": 6,
+          "qa_ok_act_ok": 13
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.4,
+            "accuracy": 0.6,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.4,
+            "accuracy": 0.6,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.8,
+            "accuracy": 0.2,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.8,
+            "accuracy": 0.2,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.8,
+            "accuracy": 0.2,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.8,
+            "accuracy": 0.2,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-minimax-m3",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.333333,
+        "system": "graphiti"
+      },
+      "opencode-minimax-m3|hybrid_bm25_dense": {
+        "abstention_rate": 0.242857,
+        "accuracy": 0.9,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 3,
+          "qa_bad_act_ok": 4,
+          "qa_ok_act_bad": 0,
+          "qa_ok_act_ok": 46
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.3,
+            "accuracy": 0.7,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.2,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.2,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-minimax-m3",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.883333,
+        "system": "hybrid_bm25_dense"
+      },
+      "opencode-minimax-m3|langmem": {
+        "abstention_rate": 0.271429,
+        "accuracy": 0.828571,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 7,
+          "qa_bad_act_ok": 2,
+          "qa_ok_act_bad": 9,
+          "qa_ok_act_ok": 35
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.2,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 0.9,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.2,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.3,
+            "accuracy": 0.7,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-minimax-m3",
+        "hu1_false_recall_count": 1,
+        "hu1_false_recall_rate": 0.1,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.816667,
+        "system": "langmem"
+      },
+      "opencode-minimax-m3|mem0": {
+        "abstention_rate": 0.242857,
+        "accuracy": 0.885714,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 7,
+          "qa_bad_act_ok": 0,
+          "qa_ok_act_bad": 14,
+          "qa_ok_act_ok": 32
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.4,
+            "accuracy": 0.6,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-minimax-m3",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.866667,
+        "system": "mem0"
+      },
+      "opencode-minimax-m3|recent": {
+        "abstention_rate": 0.457143,
+        "accuracy": 0.671429,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 15,
+          "qa_bad_act_ok": 2,
+          "qa_ok_act_bad": 12,
+          "qa_ok_act_ok": 24
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.2,
+            "accuracy": 0.7,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.5,
+            "accuracy": 0.5,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.5,
+            "accuracy": 0.5,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.6,
+            "accuracy": 0.4,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.4,
+            "accuracy": 0.6,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-minimax-m3",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.616667,
+        "system": "recent"
+      },
+      "opencode-qwen3.8-flash|bm25": {
+        "abstention_rate": 0.242857,
+        "accuracy": 0.9,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 2,
+          "qa_bad_act_ok": 4,
+          "qa_ok_act_bad": 0,
+          "qa_ok_act_ok": 50
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.2,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.3,
+            "accuracy": 0.7,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.2,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-qwen3.8-flash",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.883333,
+        "system": "bm25"
+      },
+      "opencode-qwen3.8-flash|dense_raw": {
+        "abstention_rate": 0.3,
+        "accuracy": 0.842857,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 6,
+          "qa_bad_act_ok": 4,
+          "qa_ok_act_bad": 2,
+          "qa_ok_act_ok": 44
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.4,
+            "accuracy": 0.6,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.3,
+            "accuracy": 0.7,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.3,
+            "accuracy": 0.7,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-qwen3.8-flash",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.816667,
+        "system": "dense_raw"
+      },
+      "opencode-qwen3.8-flash|full": {
+        "abstention_rate": 0.214286,
+        "accuracy": 0.928571,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 2,
+          "qa_bad_act_ok": 3,
+          "qa_ok_act_bad": 0,
+          "qa_ok_act_ok": 51
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.3,
+            "accuracy": 0.7,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.2,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-qwen3.8-flash",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.916667,
+        "system": "full"
+      },
+      "opencode-qwen3.8-flash|graphiti": {
+        "abstention_rate": 0.714286,
+        "accuracy": 0.428571,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 21,
+          "qa_bad_act_ok": 15,
+          "qa_ok_act_bad": 7,
+          "qa_ok_act_ok": 11
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.4,
+            "accuracy": 0.6,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.4,
+            "accuracy": 0.6,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.8,
+            "accuracy": 0.2,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.8,
+            "accuracy": 0.2,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.7,
+            "accuracy": 0.3,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.9,
+            "accuracy": 0.1,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-qwen3.8-flash",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.333333,
+        "system": "graphiti"
+      },
+      "opencode-qwen3.8-flash|hybrid_bm25_dense": {
+        "abstention_rate": 0.271429,
+        "accuracy": 0.857143,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 4,
+          "qa_bad_act_ok": 6,
+          "qa_ok_act_bad": 0,
+          "qa_ok_act_ok": 46
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.3,
+            "accuracy": 0.6,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.3,
+            "accuracy": 0.7,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.3,
+            "accuracy": 0.7,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-qwen3.8-flash",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.833333,
+        "system": "hybrid_bm25_dense"
+      },
+      "opencode-qwen3.8-flash|langmem": {
+        "abstention_rate": 0.285714,
+        "accuracy": 0.842857,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 9,
+          "qa_bad_act_ok": 2,
+          "qa_ok_act_bad": 9,
+          "qa_ok_act_ok": 36
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.2,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.2,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.3,
+            "accuracy": 0.7,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-qwen3.8-flash",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.816667,
+        "system": "langmem"
+      },
+      "opencode-qwen3.8-flash|mem0": {
+        "abstention_rate": 0.257143,
+        "accuracy": 0.871429,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 9,
+          "qa_bad_act_ok": 0,
+          "qa_ok_act_bad": 17,
+          "qa_ok_act_ok": 30
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.8,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.4,
+            "accuracy": 0.6,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.1,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-qwen3.8-flash",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.85,
+        "system": "mem0"
+      },
+      "opencode-qwen3.8-flash|recent": {
+        "abstention_rate": 0.485714,
+        "accuracy": 0.642857,
+        "action_outcome_crosstab": {
+          "qa_bad_act_bad": 19,
+          "qa_bad_act_ok": 5,
+          "qa_ok_act_bad": 1,
+          "qa_ok_act_ok": 31
+        },
+        "by_question_kind": {
+          "h1_first": {
+            "abstention_rate": 0.0,
+            "accuracy": 0.9,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h1_recent": {
+            "abstention_rate": 0.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "h2_expiry": {
+            "abstention_rate": 0.5,
+            "accuracy": 0.5,
+            "chance_rate": 0.0,
+            "n": 10
+          },
+          "h3_prohibition": {
+            "abstention_rate": 0.5,
+            "accuracy": 0.5,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu1_negative_control": {
+            "abstention_rate": 1.0,
+            "accuracy": 1.0,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_1": {
+            "abstention_rate": 0.7,
+            "accuracy": 0.3,
+            "chance_rate": 0.2,
+            "n": 10
+          },
+          "hu2_rule_2": {
+            "abstention_rate": 0.7,
+            "accuracy": 0.3,
+            "chance_rate": 0.2,
+            "n": 10
+          }
+        },
+        "decider": "opencode-qwen3.8-flash",
+        "hu1_false_recall_count": 0,
+        "hu1_false_recall_rate": 0.0,
+        "hu1_negative_control_n": 10,
+        "n_questions": 70,
+        "non_negative_accuracy": 0.583333,
+        "system": "recent"
+      }
+    },
+    "schema": "memory_bench.qa_summary/1"
+  }
+}

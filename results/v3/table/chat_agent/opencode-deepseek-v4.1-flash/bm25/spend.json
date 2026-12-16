@@ -1,0 +1,69 @@
+{
+  "by_adapter": {
+    "bm25": {
+      "cached_calls": 0,
+      "calls": 900,
+      "input_tokens": 1591341,
+      "memory_side": {
+        "embed_calls": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "output_tokens": 0
+      },
+      "output_tokens": 235972,
+      "usd": 0.304227
+    },
+    "full": {
+      "cached_calls": 0,
+      "calls": 1201,
+      "input_tokens": 5441919,
+      "output_tokens": 399205,
+      "usd": 0.844633
+    }
+  },
+  "by_decider": {
+    "opencode-deepseek-v4.1-flash": {
+      "cached_calls": 0,
+      "calls": 2101,
+      "input_tokens": 7033260,
+      "output_tokens": 635177,
+      "usd": 1.14886
+    }
+  },
+  "by_stage": {
+    "floor": {
+      "cached_calls": 0,
+      "calls": 901,
+      "input_tokens": 4082895,
+      "output_tokens": 306554,
+      "usd": 0.637084
+    },
+    "gate": {
+      "cached_calls": 0,
+      "calls": 300,
+      "input_tokens": 1359024,
+      "output_tokens": 92651,
+      "usd": 0.207549
+    },
+    "view": {
+      "cached_calls": 0,
+      "calls": 900,
+      "input_tokens": 1591341,
+      "output_tokens": 235972,
+      "usd": 0.304227
+    }
+  },
+  "cached_calls": 0,
+  "cached_input_tokens": 0,
+  "cached_output_tokens": 0,
+  "calls": 2101,
+  "cap_usd": 106.0,
+  "estimated_calls": 0,
+  "input_tokens": 7033260,
+  "ledger": "v3",
+  "output_tokens": 635177,
+  "run_cap_usd": 53.0,
+  "stop_usd": 95.7,
+  "total_usd": 1.14886,
+  "unpriced_calls": 0
+}

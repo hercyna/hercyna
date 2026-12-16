@@ -326,7 +326,7 @@ def test_r9_a3_release_artifacts_and_zero_ai_or_em_dash_on_built_site(tmp_path):
     out = tmp_path / "site"
     build_site(REPO_ROOT, out, built_at="2026-11-25T12:00:00+00:00")
     pages = sorted(out.glob("*.html"))
-    assert len(pages) == 22
+    assert len(pages) in (22, 23)
     assert {
         "index.html",
         "v1.html",

@@ -1,0 +1,22 @@
+{
+  "by_adapter": {
+    "graphiti": {
+      "cached_calls": 1694,
+      "calls": 14114,
+      "embed_calls": 5795,
+      "input_tokens": 21972351,
+      "output_tokens": 13882093,
+      "usd": 9.258574
+    }
+  },
+  "cached_calls": 1694,
+  "calls": 14114,
+  "cap_usd": 106.0,
+  "decider_usd": 0.0,
+  "ledger": "v3",
+  "memory_side_usd": 9.258574,
+  "run_cap_usd": 35.61565,
+  "schema": "memory_bench.spend/1",
+  "stop_usd": 95.7,
+  "total_usd": 9.258574
+}

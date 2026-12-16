@@ -160,6 +160,34 @@ def _dirty(root: Path, files: list[str]) -> list[str]:
     return sorted(bad)
 
 
+_FORBIDDEN_LEDGER_CORRECTION_PREFIXES = (
+    "src/memory_bench/scoring/",
+    "src/memory_bench/tracks/",
+    "src/memory_bench/cases/",
+    "data/",
+    "configs/",
+)
+
+
+def _table_calls_exist(root: Path, version: str) -> bool:
+    """Return True when any table or build-2 call log exists under `results/` for `version`."""
+    if not version:
+        return False
+    roots = [
+        root / "results" / version / "table",
+        root / "results" / version / "build2",
+        root / "results" / "table" / version,
+    ]
+    for base in roots:
+        if not base.is_dir():
+            continue
+        for fname in ("calls.jsonl", "memory_calls.jsonl"):
+            for p in base.rglob(fname):
+                if p.is_file() and p.stat().st_size > 0:
+                    return True
+    return False
+
+
 def freeze_step(step: int, spec_path: str | Path = DEFAULT_SPEC, out_path: str | Path = DEFAULT_PROTOCOL,
                 now: str | None = None) -> dict:
     """Freeze one step into the protocol file. Returns the written protocol."""
@@ -182,10 +210,25 @@ def freeze_step(step: int, spec_path: str | Path = DEFAULT_SPEC, out_path: str |
         raise FreezeError(f"step {int(key) - 1} is not frozen in {out_path}; freeze it first")
     s = spec["steps"][key]
     values = s.get("values", {})
+    version_str = str(spec.get("version") or "")
+    table_calls_active = _table_calls_exist(root, version_str)
+    is_ledger_correction = bool(s.get("ledger_correction") or (isinstance(values, Mapping) and values.get("ledger_correction")))
+    if table_calls_active and not is_ledger_correction:
+        raise FreezeError(
+            f"step {key} refused: table calls already exist for {version_str}; "
+            "only a step marked ledger_correction may be frozen after the first table call"
+        )
     nulls = _nulls(values)
     if nulls:
         raise FreezeError(f"step {key} has null values: {', '.join(nulls)}")
     files = expand(root, s.get("files", []))
+    if table_calls_active and is_ledger_correction:
+        disallowed = [f for f in files if f.startswith(_FORBIDDEN_LEDGER_CORRECTION_PREFIXES)]
+        if disallowed:
+            raise FreezeError(
+                f"ledger_correction step {key} must touch no scoring, case, or config file: "
+                f"{', '.join(disallowed)}"
+            )
     dirty = _dirty(root, files)
     if dirty:
         raise FreezeError(f"uncommitted changes in matched files: {', '.join(dirty)}")
@@ -375,16 +418,17 @@ def check_run(protocol_path: str | Path, *, decider_id: str, adapters: Sequence[
 
     # check 4: table cases. The run's cases are hashed as canonical cases.jsonl bytes (engine.files.cases_sha256),
     # which equal the file's bytes for a file written by cases.schema.write_jsonl, and also catch a cut (--n).
+    cases_step = str(v.get("table_cases_step") or ("4" if proto.get("version") == "v3" else "2"))
     entry: dict[str, Any] = {"path": str(path), "version": proto.get("version"),
                              "protocol_sha256": proto.get("protocol_sha256"), "steps": sorted(steps, key=int)}
     if budgets_not_run:
         entry["budgets_registered_not_run"] = budgets_not_run
-    if "2" in steps:
-        s2_files = steps["2"].get("files", {})
-        if TABLE_CASES in s2_files:
-            want_name, want = TABLE_CASES, s2_files[TABLE_CASES]
+    if cases_step in steps:
+        s_files = steps[cases_step].get("files", {})
+        if TABLE_CASES in s_files:
+            want_name, want = TABLE_CASES, s_files[TABLE_CASES]
         else:
-            jsonl_hits = [(k, h) for k, h in s2_files.items() if k.endswith(".jsonl")]
+            jsonl_hits = [(k, h) for k, h in s_files.items() if k.endswith(".jsonl")]
             want_name, want = jsonl_hits[0] if len(jsonl_hits) == 1 else (TABLE_CASES, None)
             if len(jsonl_hits) > 1:
                 match = next(((k, h) for k, h in jsonl_hits if h == cases_sha256), None)
@@ -394,7 +438,7 @@ def check_run(protocol_path: str | Path, *, decider_id: str, adapters: Sequence[
             raise ProtocolError(f"check 4 (table cases): the run's cases sha256 {cases_sha256} differs from the "
                                 f"frozen {want_name} {want}")
         return {"grade": "table", "protocol": entry}
-    entry["exploratory_reason"] = "step 2 (table cases and table seed) is not frozen"
+    entry["exploratory_reason"] = f"step {cases_step} (table cases and table seed) is not frozen"
     return {"grade": "exploratory", "protocol": entry}
 
 

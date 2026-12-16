@@ -1,0 +1,69 @@
+{
+  "by_adapter": {
+    "full": {
+      "cached_calls": 1204,
+      "calls": 1204,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0
+    },
+    "recent": {
+      "cached_calls": 0,
+      "calls": 900,
+      "input_tokens": 1418832,
+      "memory_side": {
+        "embed_calls": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "output_tokens": 0
+      },
+      "output_tokens": 398631,
+      "usd": 0.412152
+    }
+  },
+  "by_decider": {
+    "opencode-glm-5.3-flash": {
+      "cached_calls": 1204,
+      "calls": 2104,
+      "input_tokens": 1418832,
+      "output_tokens": 398631,
+      "usd": 0.412152
+    }
+  },
+  "by_stage": {
+    "floor": {
+      "cached_calls": 903,
+      "calls": 903,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0
+    },
+    "gate": {
+      "cached_calls": 301,
+      "calls": 301,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0
+    },
+    "view": {
+      "cached_calls": 0,
+      "calls": 900,
+      "input_tokens": 1418832,
+      "output_tokens": 398631,
+      "usd": 0.412152
+    }
+  },
+  "cached_calls": 1204,
+  "cached_input_tokens": 5239048,
+  "cached_output_tokens": 787320,
+  "calls": 2104,
+  "cap_usd": 106.0,
+  "estimated_calls": 0,
+  "input_tokens": 1418832,
+  "ledger": "v3",
+  "output_tokens": 398631,
+  "run_cap_usd": 53.0,
+  "stop_usd": 95.7,
+  "total_usd": 0.412152,
+  "unpriced_calls": 0
+}

@@ -1,0 +1,39 @@
+{
+  "decision": "project owner, 2026-12-07, approval log q133, option A",
+  "files": {
+    "results/v3/addons/addon_b/haiku-5-5/metrics.jsonl": {
+      "original_sha256": "fc68ccacb0fb1debf1a0e8671fca8d0db3679730142dcd31cb193b30132932d1",
+      "rows": 4500,
+      "rows_with_reason": 4500,
+      "stripped_sha256": "79ed645cf46dfc50c049d371a0b238449ce86e3a3b76198071dd7510494ddeca"
+    },
+    "results/v3/addons/addon_b/opencode-deepseek-v4.1-flash/metrics.jsonl": {
+      "original_sha256": "40fcda7dc8e0436c702f49a9b10178df01525244ad456a51b551eb971b67124b",
+      "rows": 4500,
+      "rows_with_reason": 4500,
+      "stripped_sha256": "8cd2292e928dfde082d532f2fb56ddd764fa9669d948d3441c60117df8f74ee4"
+    },
+    "results/v3/addons/addon_b/opencode-glm-5.3-flash/metrics.jsonl": {
+      "original_sha256": "315388e281d8c49965b997687a8d0fc4ebfa513111b3797a7fa1593e8d2a27ca",
+      "rows": 4500,
+      "rows_with_reason": 4500,
+      "stripped_sha256": "ca3a0998032559990c392f508798d2acf0dcb2129982357f866138433d80e62e"
+    },
+    "results/v3/addons/addon_b/opencode-minimax-m3/metrics.jsonl": {
+      "original_sha256": "efbc91cb9eea000fa32435b36f3dc7dce67edc233c515015cbf652d5a215dd8e",
+      "rows": 4500,
+      "rows_with_reason": 4498,
+      "stripped_sha256": "9b874415217547747cbcc0c18b1b560fca166fdcc0768ed83af9b2c464e658f1"
+    },
+    "results/v3/addons/addon_b/opencode-qwen3.8-flash/metrics.jsonl": {
+      "original_sha256": "3eeea1ae872ecb7c4e07d89fa1ece45b7e38d21677dad4f124b40952cbdcb981",
+      "rows": 4500,
+      "rows_with_reason": 4254,
+      "stripped_sha256": "a958b400bdc00553a4867024b8d92724fe9375ce3332ec24bc54f658a4214c5a"
+    }
+  },
+  "rule": "CHARTER section 5 rule 8: released metric files hold action names, flags, counts, timings and hashes. No view, note or prompt text.",
+  "schema": "addon_b_rule8_strip/1",
+  "script": "paper_rebuild/strip_addon_b_reasons.py",
+  "transform": "action object reduced to its action token; reason dropped; other fields kept; json.dumps(sort_keys=True, separators=(',', ':')), one row per line"
+}

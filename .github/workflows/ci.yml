@@ -29,6 +29,9 @@ jobs:
       - name: Check frozen v2 protocol hashes
         run: uv run --frozen bench freeze --check --protocol protocol/v2.json --accept-terms
 
+      - name: Check frozen v3 protocol hashes (narrowed, see docs/freeze.md)
+        run: uv run --frozen python scripts/check_v3_freeze.py
+
       - name: Run unit and integration tests
         run: uv run --frozen pytest -q
 

@@ -1,0 +1,149 @@
+{
+  "adapters": [
+    {
+      "config_label": "default",
+      "config_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "name": "full",
+      "product_version": "builtin"
+    },
+    {
+      "config_label": "e25",
+      "config_sha256": "5f518ec0dec05fa92eb4b2bc78c44fffed9285209756b43cf016e795e0c69dbc",
+      "name": "graphiti",
+      "product_version": "0.31.2"
+    }
+  ],
+  "attempts": 1,
+  "bootstrap": {
+    "reps": 10000,
+    "seed": 11
+  },
+  "budgets": [
+    1000
+  ],
+  "cap_usd": 29.198302,
+  "cases": {
+    "n": 300,
+    "path": "data/v3/chat_agent/table_cases.jsonl",
+    "sha256": "563461be05902a76f5eb5413680e1cb9eb5a6715303ea3390ef2c8f8a211271d"
+  },
+  "code": {
+    "git_commit": "08a554c31f1a2a1322a9cb52c4092c8a9bb0760f",
+    "version": "0.0.1"
+  },
+  "created": "2026-12-01T23:34:44+00:00",
+  "deciders": [
+    {
+      "id": "haiku-5-5",
+      "key_source": null,
+      "meter_step": 5,
+      "model": "claude-haiku-5-5",
+      "params": {
+        "effort": "high",
+        "max_tokens": 6000
+      },
+      "price": {
+        "as_of": "2026-10-16",
+        "input_per_m": 0.1,
+        "output_per_m": 0.5,
+        "source": "live price taken as twice the Haiku 5.5 batch price (0.05 and 0.25) recorded 2026-10-16"
+      },
+      "prompt_version": "v1",
+      "snapshot_date": "2026-11-23",
+      "transport": "anthropic_command"
+    }
+  ],
+  "environment": {
+    "ledger": "v3",
+    "ledger_module": "ledger_v4",
+    "packages": {
+      "graphiti-core": "0.31.2",
+      "langmem": "not_installed",
+      "mem0ai": "not_installed"
+    },
+    "protocol_step": 2,
+    "python_version": "3.12.13",
+    "table_runner": "scripts/run_v3_table.py",
+    "table_runner_sha256": "c51cde20f5c98d2b867d2e17e09f593ec49fecf3905150aaf50588b2b615f742",
+    "venv_name": "venv-graphiti"
+  },
+  "error": null,
+  "files": {
+    "calls.jsonl": "624bd82183128cb8bb8ee0bc8a47392b36bdc32a33c80796c23559e8daf3b364",
+    "health.json": "0f6754da7139331846b31ded26023f1bfdce5bfcfb95e9b28c31f6210e4be977",
+    "memory_calls.jsonl": "ab1c0f4f15089776bd9998180feb6b89bb49c30e3880e9efd3a33bf5c8f4035e",
+    "metrics.jsonl": "28cc392be0a219eda5baa1d3a77d9675d1d6da7b43134274e2542b60a34da6f3",
+    "spend.json": "43f54fc33234e3f446878c2a25ef3cd78d6465d6679c1a99d91b4ff16199e136",
+    "summary.json": "bdfc0672057360dc6cbd941d17e8b355a5f65b71de81cb45045b19b81d992021",
+    "timings.jsonl": "a5b9d28fd88f679f074dc3ac2718ff8890bb8f0ca2999a6182e9f85353318bba",
+    "view-audit.json": "5f40c942524ba745bde87b42784c366f2bed17efc8fb66752b19616055ca79e5"
+  },
+  "finished": "2026-12-01T23:48:42+00:00",
+  "grade": "table",
+  "incomplete_cells": [
+    {
+      "cell": "graphiti/e25@1000",
+      "missing_cases": [
+        "cv3tabl1296280266-0016",
+        "cv3tabl1296280266-0023",
+        "cv3tabl1296280266-0102",
+        "cv3tabl1296280266-0104",
+        "cv3tabl1296280266-0180",
+        "cv3tabl1296280266-0196",
+        "cv3tabl1296280266-0207",
+        "cv3tabl1296280266-0208",
+        "cv3tabl1296280266-0209",
+        "cv3tabl1296280266-0221",
+        "cv3tabl1296280266-0234",
+        "cv3tabl1296280266-0246",
+        "cv3tabl1296280266-0258"
+      ]
+    }
+  ],
+  "ledger": "v3",
+  "memory_side": {
+    "chat_model": "deepseek-v4.1-flash",
+    "config_sha256": "6b010a180ff94079b07dc08670e67a8e84f46d1cd75f725f1a48c00561f8b4b4",
+    "embeddings_model": "bge-m3",
+    "id": "opencode-deepseek-v4.1-flash-bge-m3"
+  },
+  "meter_step": 5,
+  "parallel": 8,
+  "protocol": {
+    "path": "protocol/v3.json",
+    "protocol_sha256": "e6e6627c61eddf930296b8b3ff799f46aa45dac4e10022ebba01f46d4cb0f24c",
+    "steps": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "version": "v3"
+  },
+  "repeats": 3,
+  "run_id": "v3-b1-haiku-5-5-graphiti",
+  "snapshots": {
+    "deciders": {
+      "haiku-5-5": {
+        "model_id": "claude-haiku-5-5",
+        "opencode_version": null,
+        "snapshot_date": "2026-11-23",
+        "transport": "anthropic_command"
+      }
+    },
+    "memory_side": {
+      "chat_model": "deepseek-v4.1-flash",
+      "chat_snapshot_date": "2026-11-23",
+      "embeddings_model": "bge-m3",
+      "embeddings_snapshot_date": "2026-11-23",
+      "id": "opencode-deepseek-v4.1-flash-bge-m3",
+      "opencode_version": "opencode v2.3.0"
+    },
+    "recorded_at_utc": "2026-12-01T23:48:42+00:00"
+  },
+  "started": "2026-12-01T23:34:44+00:00",
+  "state": "complete",
+  "track": "chat_agent",
+  "v3_cap_usd": 106.0,
+  "v3_stop_usd": 95.7
+}

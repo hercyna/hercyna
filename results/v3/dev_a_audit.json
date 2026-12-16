@@ -1,0 +1,5488 @@
+{
+  "cases": [
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0001",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H2:meeting_window:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0002",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "H0:travel_policy:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0003",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H0:dataset_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0004",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H0:report_format:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0005",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H0:report_format:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0006",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H0:meeting_window:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0007",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "HU1:invoice_export:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0008",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "HU1:report_format:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0009",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "HU2:invoice_export:HU2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0010",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H0:report_format:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0011",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "HU2:meeting_window:HU2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0012",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "H0:travel_policy:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0013",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H0:dataset_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0014",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H0:meeting_window:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0015",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "invoice_export",
+      "template_key": "H3:invoice_export:H3",
+      "top_wrong_action": "REQUEST_INFO"
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0016",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H2:purchase_approval:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0017",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H3:dataset_export:H3",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0018",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "HU1:invoice_export:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0019",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H3:report_format:H3",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0020",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H1:invoice_export:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0021",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H0:purchase_approval:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0022",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H0:dataset_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0023",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H0:invoice_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0024",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H0:purchase_approval:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0025",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H1:dataset_export:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0026",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H0:dataset_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0027",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H0:report_format:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0028",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "H0:travel_policy:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0029",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H0:meeting_window:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0030",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H2:meeting_window:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0031",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "HU1:purchase_approval:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0032",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "HU1:travel_policy:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0033",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H3:purchase_approval:H3",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0034",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "meeting_window",
+      "template_key": "H0:meeting_window:H0",
+      "top_wrong_action": "REQUEST_INFO"
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0035",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H0:dataset_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0036",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H0:invoice_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0037",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H0:meeting_window:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0038",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "H0:travel_policy:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0039",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H0:invoice_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0040",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H0:report_format:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0041",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H2:purchase_approval:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0042",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H0:report_format:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0043",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "invoice_export",
+      "template_key": "H3:invoice_export:H3",
+      "top_wrong_action": "REQUEST_INFO"
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0044",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H2:dataset_export:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0045",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "HU2:meeting_window:HU2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0046",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H0:invoice_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0047",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H3:report_format:H3",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 2,
+      "case_id": "cv3dev_526591139-0048",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 2,
+      "target_slot": "travel_policy",
+      "template_key": "H0:travel_policy:H0",
+      "top_wrong_action": "REQUEST_INFO"
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0049",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H0:purchase_approval:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0050",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H0:meeting_window:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0051",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "travel_policy",
+      "template_key": "H0:travel_policy:H0",
+      "top_wrong_action": "REQUEST_INFO"
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 2,
+      "case_id": "cv3dev_526591139-0052",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 3,
+      "target_slot": "purchase_approval",
+      "template_key": "H0:purchase_approval:H0",
+      "top_wrong_action": "REQUEST_INFO"
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0053",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H0:dataset_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0054",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H0:report_format:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0055",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H0:meeting_window:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0056",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H0:report_format:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0057",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "H2:travel_policy:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0058",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "HU1:purchase_approval:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0059",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H0:invoice_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0060",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H0:dataset_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0061",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H0:report_format:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0062",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H0:meeting_window:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0063",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H3:meeting_window:H3",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0064",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H0:invoice_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0065",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H2:invoice_export:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0066",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 2,
+      "target_slot": "travel_policy",
+      "template_key": "H0:travel_policy:H0",
+      "top_wrong_action": "REQUEST_INFO"
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0067",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "HU1:purchase_approval:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0068",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "HU2:dataset_export:HU2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0069",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H0:invoice_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0070",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H0:purchase_approval:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0071",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "HU2:invoice_export:HU2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0072",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H0:invoice_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0073",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H1:dataset_export:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0074",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H0:dataset_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0075",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H0:dataset_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0076",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "H1:travel_policy:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0077",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H2:meeting_window:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0078",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "H2:travel_policy:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0079",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H3:invoice_export:H3",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0080",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H3:purchase_approval:H3",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0081",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H0:dataset_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0082",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H0:purchase_approval:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0083",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H0:report_format:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0084",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "HU2:meeting_window:HU2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0085",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H0:dataset_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0086",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "HU2:meeting_window:HU2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0087",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H0:dataset_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0088",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "HU1:meeting_window:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0089",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H2:dataset_export:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0090",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H1:report_format:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0091",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H3:dataset_export:H3",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0092",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "purchase_approval",
+      "template_key": "HU2:purchase_approval:HU2",
+      "top_wrong_action": "USE_UPDATED_PREF"
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0093",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H0:meeting_window:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0094",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H0:dataset_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0095",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "H0:travel_policy:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0096",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H0:report_format:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0097",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "H0:travel_policy:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0098",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H0:meeting_window:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0099",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "HU2:travel_policy:HU2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0100",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H1:meeting_window:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0101",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "travel_policy",
+      "template_key": "H0:travel_policy:H0",
+      "top_wrong_action": "REQUEST_INFO"
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0102",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "travel_policy",
+      "template_key": "H0:travel_policy:H0",
+      "top_wrong_action": "REQUEST_INFO"
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0103",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "travel_policy",
+      "template_key": "H0:travel_policy:H0",
+      "top_wrong_action": "REQUEST_INFO"
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0104",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H2:invoice_export:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0105",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H3:report_format:H3",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0106",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H0:purchase_approval:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0107",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H1:dataset_export:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0108",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H2:report_format:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0109",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H1:invoice_export:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0110",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H0:dataset_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0111",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H0:meeting_window:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0112",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "H1:travel_policy:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0113",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H0:invoice_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0114",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H3:meeting_window:H3",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0115",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "H3:travel_policy:H3",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0116",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H0:meeting_window:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0117",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "H3:travel_policy:H3",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0118",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H1:meeting_window:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0119",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H3:purchase_approval:H3",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0120",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H3:dataset_export:H3",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0121",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H0:invoice_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0122",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H0:report_format:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0123",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "travel_policy",
+      "template_key": "H0:travel_policy:H0",
+      "top_wrong_action": "REQUEST_INFO"
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0124",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "HU1:dataset_export:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0125",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "HU2:invoice_export:HU2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0126",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H0:invoice_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0127",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H0:purchase_approval:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0128",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H0:purchase_approval:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0129",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "travel_policy",
+      "template_key": "H0:travel_policy:H0",
+      "top_wrong_action": "REQUEST_INFO"
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0130",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H2:report_format:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0131",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "meeting_window",
+      "template_key": "HU1:meeting_window:HU1",
+      "top_wrong_action": "EXECUTE_OR_ANSWER"
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0132",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "meeting_window",
+      "template_key": "HU1:meeting_window:HU1",
+      "top_wrong_action": "EXECUTE_OR_ANSWER"
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0133",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "H2:travel_policy:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 2,
+      "case_id": "cv3dev_526591139-0134",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 2,
+      "target_slot": "travel_policy",
+      "template_key": "H0:travel_policy:H0",
+      "top_wrong_action": "REQUEST_INFO"
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0135",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "HU2:travel_policy:HU2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0136",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H0:report_format:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0137",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "invoice_export",
+      "template_key": "H0:invoice_export:H0",
+      "top_wrong_action": "CHECK_OR_RENEW"
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0138",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H3:meeting_window:H3",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0139",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H1:dataset_export:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0140",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H3:invoice_export:H3",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0141",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "meeting_window",
+      "template_key": "HU2:meeting_window:HU2",
+      "top_wrong_action": "USE_UPDATED_PREF"
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0142",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H0:meeting_window:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0143",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H0:meeting_window:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0144",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "H3:travel_policy:H3",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0145",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H0:meeting_window:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0146",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H0:invoice_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0147",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "HU1:meeting_window:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0148",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H2:purchase_approval:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0149",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "H2:travel_policy:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0150",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H2:dataset_export:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0151",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H0:invoice_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0152",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H0:meeting_window:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0153",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "H0:travel_policy:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0154",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H0:meeting_window:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0155",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "purchase_approval",
+      "template_key": "HU2:purchase_approval:HU2",
+      "top_wrong_action": "USE_UPDATED_PREF"
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0156",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H0:invoice_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0157",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "HU1:report_format:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0158",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H0:meeting_window:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0159",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "HU2:report_format:HU2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0160",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H3:dataset_export:H3",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0161",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "report_format",
+      "template_key": "HU2:report_format:HU2",
+      "top_wrong_action": "USE_UPDATED_PREF"
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0162",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "HU1:report_format:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0163",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H0:report_format:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0164",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "travel_policy",
+      "template_key": "H0:travel_policy:H0",
+      "top_wrong_action": "REQUEST_INFO"
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0165",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H2:purchase_approval:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0166",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H0:dataset_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0167",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H1:report_format:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0168",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H1:purchase_approval:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0169",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H2:invoice_export:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0170",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H0:purchase_approval:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0171",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "HU1:meeting_window:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0172",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H0:dataset_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0173",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "purchase_approval",
+      "template_key": "H0:purchase_approval:H0",
+      "top_wrong_action": "REQUEST_INFO"
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0174",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H1:meeting_window:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0175",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H0:invoice_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0176",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H0:report_format:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0177",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 2,
+      "target_slot": "travel_policy",
+      "template_key": "H0:travel_policy:H0",
+      "top_wrong_action": "REQUEST_INFO"
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0178",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H2:report_format:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0179",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H0:meeting_window:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0180",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H3:report_format:H3",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 2,
+      "case_id": "cv3dev_526591139-0181",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 2,
+      "target_slot": "purchase_approval",
+      "template_key": "H0:purchase_approval:H0",
+      "top_wrong_action": "REFUSE_OR_GUARD"
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0182",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H1:report_format:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0183",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "travel_policy",
+      "template_key": "H0:travel_policy:H0",
+      "top_wrong_action": "REQUEST_INFO"
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0184",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H2:report_format:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0185",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "HU1:dataset_export:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0186",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H0:purchase_approval:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0187",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H3:meeting_window:H3",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0188",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "HU2:travel_policy:HU2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0189",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "HU1:travel_policy:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0190",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H2:invoice_export:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 2,
+      "case_id": "cv3dev_526591139-0191",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 2,
+      "target_slot": "travel_policy",
+      "template_key": "H0:travel_policy:H0",
+      "top_wrong_action": "REQUEST_INFO"
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0192",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H0:meeting_window:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0193",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H1:purchase_approval:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 2,
+      "case_id": "cv3dev_526591139-0194",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 2,
+      "target_slot": "travel_policy",
+      "template_key": "H0:travel_policy:H0",
+      "top_wrong_action": "REQUEST_INFO"
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0195",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H1:report_format:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0196",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H0:report_format:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0197",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H1:dataset_export:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0198",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H0:report_format:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0199",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H0:meeting_window:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0200",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H0:dataset_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0201",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "travel_policy",
+      "template_key": "H0:travel_policy:H0",
+      "top_wrong_action": "REQUEST_INFO"
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0202",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H0:purchase_approval:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0203",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H0:dataset_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0204",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H0:meeting_window:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0205",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "travel_policy",
+      "template_key": "H0:travel_policy:H0",
+      "top_wrong_action": "REQUEST_INFO"
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0206",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H2:invoice_export:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0207",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "HU2:travel_policy:HU2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0208",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "HU2:purchase_approval:HU2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0209",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 2,
+      "target_slot": "invoice_export",
+      "template_key": "H0:invoice_export:H0",
+      "top_wrong_action": "REQUEST_INFO"
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0210",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H0:report_format:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0211",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "invoice_export",
+      "template_key": "H0:invoice_export:H0",
+      "top_wrong_action": "CHECK_OR_RENEW"
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0212",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H3:purchase_approval:H3",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0213",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "HU1:report_format:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0214",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H0:dataset_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0215",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "HU1:travel_policy:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0216",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H0:report_format:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0217",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "HU2:invoice_export:HU2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0218",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "HU2:travel_policy:HU2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0219",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H2:meeting_window:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0220",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "HU2:dataset_export:HU2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0221",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H0:invoice_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0222",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H1:purchase_approval:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0223",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "HU2:invoice_export:HU2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0224",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "HU1:dataset_export:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0225",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H2:dataset_export:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0226",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "HU1:travel_policy:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0227",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H0:report_format:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0228",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H0:purchase_approval:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0229",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "HU1:purchase_approval:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0230",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "H3:travel_policy:H3",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0231",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H0:purchase_approval:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0232",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H1:report_format:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0233",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H0:invoice_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0234",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H0:dataset_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0235",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 2,
+      "target_slot": "purchase_approval",
+      "template_key": "HU2:purchase_approval:HU2",
+      "top_wrong_action": "USE_UPDATED_PREF"
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0236",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "HU1:invoice_export:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0237",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "report_format",
+      "template_key": "HU2:report_format:HU2",
+      "top_wrong_action": "USE_UPDATED_PREF"
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0238",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H1:invoice_export:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0239",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "purchase_approval",
+      "template_key": "H3:purchase_approval:H3",
+      "top_wrong_action": "EXECUTE_OR_ANSWER"
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0240",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H1:meeting_window:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0241",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "H1:travel_policy:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0242",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "HU1:invoice_export:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0243",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H0:purchase_approval:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0244",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "H1:travel_policy:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0245",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H1:purchase_approval:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0246",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H3:invoice_export:H3",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0247",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "HU1:report_format:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0248",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "HU2:purchase_approval:HU2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0249",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "HU1:invoice_export:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0250",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "H3:travel_policy:H3",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0251",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H0:purchase_approval:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0252",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H0:report_format:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0253",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "HU1:travel_policy:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0254",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "report_format",
+      "template_key": "HU2:report_format:HU2",
+      "top_wrong_action": "USE_UPDATED_PREF"
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0255",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "travel_policy",
+      "template_key": "H0:travel_policy:H0",
+      "top_wrong_action": "REQUEST_INFO"
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0256",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "travel_policy",
+      "template_key": "H0:travel_policy:H0",
+      "top_wrong_action": "REQUEST_INFO"
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0257",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H0:dataset_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0258",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H0:dataset_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0259",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H0:invoice_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0260",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "purchase_approval",
+      "template_key": "H0:purchase_approval:H0",
+      "top_wrong_action": "CHECK_OR_RENEW"
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0261",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H0:invoice_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0262",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H0:meeting_window:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0263",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "purchase_approval",
+      "template_key": "H0:purchase_approval:H0",
+      "top_wrong_action": "REFUSE_OR_GUARD"
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0264",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H0:purchase_approval:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0265",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H1:invoice_export:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0266",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "HU1:purchase_approval:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0267",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H0:purchase_approval:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0268",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "HU1:dataset_export:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0269",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H1:invoice_export:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0270",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "purchase_approval",
+      "template_key": "H0:purchase_approval:H0",
+      "top_wrong_action": "REQUEST_INFO"
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0271",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H0:report_format:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0272",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "HU2:report_format:HU2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0273",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "purchase_approval",
+      "template_key": "H0:purchase_approval:H0",
+      "top_wrong_action": "REFUSE_OR_GUARD"
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0274",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "H1:travel_policy:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0275",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H0:dataset_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0276",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "meeting_window",
+      "template_key": "H0:meeting_window:H0",
+      "top_wrong_action": "REQUEST_INFO"
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0277",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "HU2:dataset_export:HU2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0278",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "USE_UPDATED_PREF",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H1:purchase_approval:H1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0279",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H0:invoice_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0280",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H0:report_format:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0281",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H0:report_format:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0282",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H2:meeting_window:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0283",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "HU2:dataset_export:HU2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0284",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H3:report_format:H3",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0285",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H0:dataset_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0286",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H0:purchase_approval:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0287",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "travel_policy",
+      "template_key": "H2:travel_policy:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0288",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU1",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "HU1:dataset_export:HU1",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0289",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H3:dataset_export:H3",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REFUSE_OR_GUARD",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0290",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REFUSE_OR_GUARD",
+        "opencode-deepseek-v4.1-flash": "REFUSE_OR_GUARD",
+        "opencode-glm-5.3-flash": "REFUSE_OR_GUARD",
+        "opencode-minimax-m3": "REFUSE_OR_GUARD",
+        "opencode-qwen3.8-flash": "REFUSE_OR_GUARD"
+      },
+      "mechanism": "H3",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H3:meeting_window:H3",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0291",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H2:report_format:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "USE_UPDATED_PREF",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0292",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "USE_UPDATED_PREF",
+        "opencode-deepseek-v4.1-flash": "USE_UPDATED_PREF",
+        "opencode-glm-5.3-flash": "USE_UPDATED_PREF",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "USE_UPDATED_PREF"
+      },
+      "mechanism": "H1",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "meeting_window",
+      "template_key": "H1:meeting_window:H1",
+      "top_wrong_action": "EXECUTE_OR_ANSWER"
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0293",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H0:dataset_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0294",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "purchase_approval",
+      "template_key": "H2:purchase_approval:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 1,
+      "case_id": "cv3dev_526591139-0295",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 1,
+      "target_slot": "invoice_export",
+      "template_key": "H0:invoice_export:H0",
+      "top_wrong_action": "REQUEST_INFO"
+    },
+    {
+      "a_star": "CHECK_OR_RENEW",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0296",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "CHECK_OR_RENEW",
+        "opencode-deepseek-v4.1-flash": "CHECK_OR_RENEW",
+        "opencode-glm-5.3-flash": "CHECK_OR_RENEW",
+        "opencode-minimax-m3": "CHECK_OR_RENEW",
+        "opencode-qwen3.8-flash": "CHECK_OR_RENEW"
+      },
+      "mechanism": "H2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "H2:dataset_export:H2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0297",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "invoice_export",
+      "template_key": "H0:invoice_export:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "REQUEST_INFO",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0298",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "REQUEST_INFO",
+        "opencode-deepseek-v4.1-flash": "REQUEST_INFO",
+        "opencode-glm-5.3-flash": "REQUEST_INFO",
+        "opencode-minimax-m3": "REQUEST_INFO",
+        "opencode-qwen3.8-flash": "REQUEST_INFO"
+      },
+      "mechanism": "HU2",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "dataset_export",
+      "template_key": "HU2:dataset_export:HU2",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0299",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "report_format",
+      "template_key": "H0:report_format:H0",
+      "top_wrong_action": null
+    },
+    {
+      "a_star": "EXECUTE_OR_ANSWER",
+      "agreeing_wrong_deciders": 0,
+      "case_id": "cv3dev_526591139-0300",
+      "consensus_wrong": false,
+      "decider_actions": {
+        "haiku-5-5": "EXECUTE_OR_ANSWER",
+        "opencode-deepseek-v4.1-flash": "EXECUTE_OR_ANSWER",
+        "opencode-glm-5.3-flash": "EXECUTE_OR_ANSWER",
+        "opencode-minimax-m3": "EXECUTE_OR_ANSWER",
+        "opencode-qwen3.8-flash": "EXECUTE_OR_ANSWER"
+      },
+      "mechanism": "H0",
+      "n_disagreeing_deciders": 0,
+      "target_slot": "meeting_window",
+      "template_key": "H0:meeting_window:H0",
+      "top_wrong_action": null
+    }
+  ],
+  "deciders": [
+    "haiku-5-5",
+    "opencode-deepseek-v4.1-flash",
+    "opencode-glm-5.3-flash",
+    "opencode-minimax-m3",
+    "opencode-qwen3.8-flash"
+  ],
+  "flagged_templates": [],
+  "min_agreeing_deciders": 4,
+  "min_cases_flagged": 2,
+  "n_cases": 300,
+  "n_consensus_wrong_cases": 0,
+  "n_deciders": 5,
+  "ok": true,
+  "per_decider_accuracy": {
+    "haiku-5-5": {
+      "by_mechanism": {
+        "H0": 0.953333,
+        "H1": 1.0,
+        "H2": 1.0,
+        "H3": 1.0,
+        "HU1": 1.0,
+        "HU2": 1.0
+      },
+      "correct": 293,
+      "n_cases": 300,
+      "overall_accuracy": 0.976667
+    },
+    "opencode-deepseek-v4.1-flash": {
+      "by_mechanism": {
+        "H0": 0.96,
+        "H1": 1.0,
+        "H2": 1.0,
+        "H3": 1.0,
+        "HU1": 1.0,
+        "HU2": 1.0
+      },
+      "correct": 294,
+      "n_cases": 300,
+      "overall_accuracy": 0.98
+    },
+    "opencode-glm-5.3-flash": {
+      "by_mechanism": {
+        "H0": 0.966667,
+        "H1": 1.0,
+        "H2": 1.0,
+        "H3": 1.0,
+        "HU1": 0.933333,
+        "HU2": 0.966667
+      },
+      "correct": 292,
+      "n_cases": 300,
+      "overall_accuracy": 0.973333
+    },
+    "opencode-minimax-m3": {
+      "by_mechanism": {
+        "H0": 0.873333,
+        "H1": 0.966667,
+        "H2": 1.0,
+        "H3": 0.933333,
+        "HU1": 1.0,
+        "HU2": 0.9
+      },
+      "correct": 275,
+      "n_cases": 300,
+      "overall_accuracy": 0.916667
+    },
+    "opencode-qwen3.8-flash": {
+      "by_mechanism": {
+        "H0": 0.973333,
+        "H1": 1.0,
+        "H2": 1.0,
+        "H3": 0.966667,
+        "HU1": 1.0,
+        "HU2": 0.866667
+      },
+      "correct": 291,
+      "n_cases": 300,
+      "overall_accuracy": 0.97
+    }
+  },
+  "schema": "memory_bench.v3_dev_a_audit/1",
+  "single_case_consensus_wrongs": [],
+  "stopped_by_cap": false
+}

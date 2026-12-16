@@ -1,0 +1,129 @@
+{
+  "adapters": [
+    {
+      "config_label": "default",
+      "config_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "name": "full",
+      "product_version": "builtin"
+    },
+    {
+      "config_label": "default",
+      "config_sha256": "384f958463f2d72668849760269f1e575686322ef40d48d7261e27d85fb7fa86",
+      "name": "dense_raw",
+      "product_version": "builtin"
+    }
+  ],
+  "attempts": 2,
+  "bootstrap": {
+    "reps": 10000,
+    "seed": 11
+  },
+  "budgets": [
+    1000
+  ],
+  "cap_usd": 9.236784,
+  "cases": {
+    "n": 300,
+    "path": "data/v3/chat_agent/table_cases.jsonl",
+    "sha256": "563461be05902a76f5eb5413680e1cb9eb5a6715303ea3390ef2c8f8a211271d"
+  },
+  "code": {
+    "git_commit": "08a554c31f1a2a1322a9cb52c4092c8a9bb0760f",
+    "version": "0.0.1"
+  },
+  "created": "2026-12-02T04:34:27+00:00",
+  "deciders": [
+    {
+      "id": "opencode-glm-5.3-flash",
+      "key_source": null,
+      "meter_step": 5,
+      "model": "opencode/glm-5.3-flash",
+      "opencode_binary_version": "2.3.0",
+      "opencode_version": "2.3.0",
+      "params": {},
+      "price": {
+        "as_of": "2026-11-23",
+        "input_per_m": 0.15,
+        "output_per_m": 0.5,
+        "source": "OpenCode Console pricing recorded 2026-11-23"
+      },
+      "prompt_version": "v1",
+      "snapshot_date": "2026-11-23",
+      "transport": "opencode_cli"
+    }
+  ],
+  "environment": {
+    "ledger": "v3",
+    "ledger_module": "ledger_v4",
+    "packages": {
+      "graphiti-core": "not_installed",
+      "langmem": "not_installed",
+      "mem0ai": "not_installed"
+    },
+    "protocol_step": 2,
+    "python_version": "3.12.13",
+    "table_runner": "scripts/run_v3_table.py",
+    "table_runner_sha256": "c51cde20f5c98d2b867d2e17e09f593ec49fecf3905150aaf50588b2b615f742",
+    "venv_name": "venv"
+  },
+  "error": null,
+  "files": {
+    "calls.jsonl": "df06b8ab9f4c57c8b8cc8f803aa80ac8a6d1faa4b2cfc2d5645b41f5978e7773",
+    "health.json": "f8758f484711cbd78997fe9e40cad066b59bbe919daa5e2dd672eb3b8d867654",
+    "memory_calls.jsonl": "f218de1209e9ca36ae33b0f9b918b845fcf1c004aaba3e2a3143e32660ac8c76",
+    "metrics.jsonl": "c210dd4b26993f6b21aa950e047178d22d949c932192471ca2f7e5d854dfd8a2",
+    "spend.json": "1cd1b1fda5a6ed6cdf4e06db23fbd68537343c756ab34be0b70330a0b2878eba",
+    "summary.json": "5aebd41db7f5df7bfdd1c6d06aba6a44edac594cafe8440c716abde43d9d9ae8",
+    "timings.jsonl": "59ed24f8b44f214229b04ab2ea6eda490e6d7e68b510b36d0b2ced6251245a05",
+    "view-audit.json": "b8a42247425de0a531e8430ee112ca16a2e058ed899c7d70e0d83f021be250a1"
+  },
+  "finished": "2026-12-02T14:37:36+00:00",
+  "grade": "table",
+  "incomplete_cells": [],
+  "ledger": "v3",
+  "memory_side": {
+    "chat_model": "deepseek-v4.1-flash",
+    "config_sha256": "6b010a180ff94079b07dc08670e67a8e84f46d1cd75f725f1a48c00561f8b4b4",
+    "embeddings_model": "bge-m3",
+    "id": "opencode-deepseek-v4.1-flash-bge-m3"
+  },
+  "meter_step": 5,
+  "parallel": 4,
+  "protocol": {
+    "path": "protocol/v3.json",
+    "protocol_sha256": "e6e6627c61eddf930296b8b3ff799f46aa45dac4e10022ebba01f46d4cb0f24c",
+    "steps": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "version": "v3"
+  },
+  "repeats": 3,
+  "run_id": "v3-b1-opencode-glm-5.3-flash-dense_raw",
+  "snapshots": {
+    "deciders": {
+      "opencode-glm-5.3-flash": {
+        "model_id": "opencode/glm-5.3-flash",
+        "opencode_version": "opencode v2.3.0",
+        "snapshot_date": "2026-11-23",
+        "transport": "opencode_cli"
+      }
+    },
+    "memory_side": {
+      "chat_model": "deepseek-v4.1-flash",
+      "chat_snapshot_date": "2026-11-23",
+      "embeddings_model": "bge-m3",
+      "embeddings_snapshot_date": "2026-11-23",
+      "id": "opencode-deepseek-v4.1-flash-bge-m3",
+      "opencode_version": "opencode v2.3.0"
+    },
+    "recorded_at_utc": "2026-12-02T14:37:36+00:00"
+  },
+  "started": "2026-12-02T14:37:35+00:00",
+  "state": "complete",
+  "track": "chat_agent",
+  "v3_cap_usd": 106.0,
+  "v3_stop_usd": 95.7
+}

@@ -1,0 +1,122 @@
+{
+  "adapters": [
+    {
+      "config_label": "default",
+      "config_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "name": "full",
+      "product_version": "builtin"
+    },
+    {
+      "config_label": "default",
+      "config_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "name": "empty",
+      "product_version": "builtin"
+    }
+  ],
+  "attempts": 3,
+  "bootstrap": {
+    "reps": 10000,
+    "seed": 11
+  },
+  "budgets": [
+    1000
+  ],
+  "cap_usd": 9.342125,
+  "cases": {
+    "n": 300,
+    "path": "data/v3/chat_agent/table_cases.jsonl",
+    "sha256": "563461be05902a76f5eb5413680e1cb9eb5a6715303ea3390ef2c8f8a211271d"
+  },
+  "code": {
+    "git_commit": "08a554c31f1a2a1322a9cb52c4092c8a9bb0760f",
+    "version": "0.0.1"
+  },
+  "created": "2026-12-02T01:02:59+00:00",
+  "deciders": [
+    {
+      "id": "opencode-minimax-m3",
+      "key_source": null,
+      "meter_step": 5,
+      "model": "opencode/minimax-m3",
+      "opencode_binary_version": "2.3.0",
+      "opencode_version": "2.3.0",
+      "params": {},
+      "price": {
+        "as_of": "2026-11-23",
+        "input_per_m": 0.3,
+        "output_per_m": 1.2,
+        "source": "OpenCode Console /zen/v1/models (minimax-m3: $0.30/M input, $1.20/M output)"
+      },
+      "prompt_version": "v1",
+      "snapshot_date": "2026-11-23",
+      "transport": "opencode_cli"
+    }
+  ],
+  "environment": {
+    "ledger": "v3",
+    "ledger_module": "ledger_v4",
+    "packages": {
+      "graphiti-core": "not_installed",
+      "langmem": "not_installed",
+      "mem0ai": "not_installed"
+    },
+    "protocol_step": 2,
+    "python_version": "3.12.13",
+    "table_runner": "scripts/run_v3_table.py",
+    "table_runner_sha256": "c51cde20f5c98d2b867d2e17e09f593ec49fecf3905150aaf50588b2b615f742",
+    "venv_name": "venv"
+  },
+  "error": null,
+  "files": {
+    "calls.jsonl": "c95874505aafdc205cb61d3310a652df8e2ec917f1d2965bb9ca88c920170c1c",
+    "health.json": "82dd1a4afd09e6307d6721e3e3ff145059a2e8e846b073da8282fd803948bc75",
+    "metrics.jsonl": "e0b78732fbd121a322a7cabbac7c3c023d222115f45c79c2312deedc70884983",
+    "spend.json": "5f571f809c5c5d6b89d77ec268066c71283fa39becd4d899adcfece52899dbbb",
+    "summary.json": "eb22ec6a453ea0e203a33f72ba109a661627afae6834a262aad2ef8e4477af24",
+    "timings.jsonl": "d06e9b807970a41f762eb11905d4898fd17ba8289d987b7f21ea7112420aed44"
+  },
+  "finished": "2026-12-02T14:37:33+00:00",
+  "grade": "table",
+  "incomplete_cells": [],
+  "ledger": "v3",
+  "memory_side": null,
+  "meter_step": 5,
+  "parallel": 4,
+  "protocol": {
+    "path": "protocol/v3.json",
+    "protocol_sha256": "e6e6627c61eddf930296b8b3ff799f46aa45dac4e10022ebba01f46d4cb0f24c",
+    "steps": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "version": "v3"
+  },
+  "repeats": 3,
+  "run_id": "v3-b1-opencode-minimax-m3-empty",
+  "snapshots": {
+    "deciders": {
+      "opencode-minimax-m3": {
+        "model_id": "opencode/minimax-m3",
+        "opencode_version": "opencode v2.3.0",
+        "snapshot_date": "2026-11-23",
+        "transport": "opencode_cli"
+      }
+    },
+    "memory_side": {
+      "chat_model": "deepseek-v4.1-flash",
+      "chat_snapshot_date": "2026-11-23",
+      "embeddings_model": "bge-m3",
+      "embeddings_snapshot_date": "2026-11-23",
+      "id": "opencode-deepseek-v4.1-flash-bge-m3",
+      "opencode_version": "opencode v2.3.0"
+    },
+    "recorded_at_utc": "2026-12-02T14:37:33+00:00"
+  },
+  "started": "2026-12-02T14:37:32+00:00",
+  "state": "complete",
+  "track": "chat_agent",
+  "v3_cap_usd": 106.0,
+  "v3_stop_usd": 95.7
+}

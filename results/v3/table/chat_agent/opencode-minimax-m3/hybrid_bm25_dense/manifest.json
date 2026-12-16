@@ -1,0 +1,129 @@
+{
+  "adapters": [
+    {
+      "config_label": "default",
+      "config_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "name": "full",
+      "product_version": "builtin"
+    },
+    {
+      "config_label": "default",
+      "config_sha256": "00304ce1aa7f511eb4c1f29778e1729b3cc15090371c72bfea64fdd43018ced2",
+      "name": "hybrid_bm25_dense",
+      "product_version": "builtin"
+    }
+  ],
+  "attempts": 2,
+  "bootstrap": {
+    "reps": 10000,
+    "seed": 11
+  },
+  "budgets": [
+    1000
+  ],
+  "cap_usd": 9.799495,
+  "cases": {
+    "n": 300,
+    "path": "data/v3/chat_agent/table_cases.jsonl",
+    "sha256": "563461be05902a76f5eb5413680e1cb9eb5a6715303ea3390ef2c8f8a211271d"
+  },
+  "code": {
+    "git_commit": "08a554c31f1a2a1322a9cb52c4092c8a9bb0760f",
+    "version": "0.0.1"
+  },
+  "created": "2026-12-02T03:47:04+00:00",
+  "deciders": [
+    {
+      "id": "opencode-minimax-m3",
+      "key_source": null,
+      "meter_step": 5,
+      "model": "opencode/minimax-m3",
+      "opencode_binary_version": "2.3.0",
+      "opencode_version": "2.3.0",
+      "params": {},
+      "price": {
+        "as_of": "2026-11-23",
+        "input_per_m": 0.3,
+        "output_per_m": 1.2,
+        "source": "OpenCode Console /zen/v1/models (minimax-m3: $0.30/M input, $1.20/M output)"
+      },
+      "prompt_version": "v1",
+      "snapshot_date": "2026-11-23",
+      "transport": "opencode_cli"
+    }
+  ],
+  "environment": {
+    "ledger": "v3",
+    "ledger_module": "ledger_v4",
+    "packages": {
+      "graphiti-core": "not_installed",
+      "langmem": "not_installed",
+      "mem0ai": "not_installed"
+    },
+    "protocol_step": 2,
+    "python_version": "3.12.13",
+    "table_runner": "scripts/run_v3_table.py",
+    "table_runner_sha256": "c51cde20f5c98d2b867d2e17e09f593ec49fecf3905150aaf50588b2b615f742",
+    "venv_name": "venv"
+  },
+  "error": null,
+  "files": {
+    "calls.jsonl": "6c9ff5a6e465e9900fe1dfbafa40a2a2f80bb191222d0b15b2691a242d068c2f",
+    "health.json": "c679f137d5a521235a7493421c4d9116fba160016a78dc1d6338051308f2d775",
+    "memory_calls.jsonl": "379e2608659a40bb1e74d7c9b024087bb805ef6959e389caa07fd27373ea28f0",
+    "metrics.jsonl": "c64933600174520c374420227685940ff486a175e40c8179e5b932728ffbab04",
+    "spend.json": "593b5e68064ceb9372510055253b8dd2a66dad3bfd49433bdcbc54cbe27e92e8",
+    "summary.json": "3748fd6d199b0f6b06dc57b08f6a0e1716c52718f98a2f4be97010a838152baf",
+    "timings.jsonl": "02e9acd7cf3885fbb3e583ce396eb71ea7e187df98c6822bb7b9449253803052",
+    "view-audit.json": "913f92868d9d7d75509fb909fc9f0b40d47453db7a3e4ac6b42488a9520ca400"
+  },
+  "finished": "2026-12-02T14:37:39+00:00",
+  "grade": "table",
+  "incomplete_cells": [],
+  "ledger": "v3",
+  "memory_side": {
+    "chat_model": "deepseek-v4.1-flash",
+    "config_sha256": "6b010a180ff94079b07dc08670e67a8e84f46d1cd75f725f1a48c00561f8b4b4",
+    "embeddings_model": "bge-m3",
+    "id": "opencode-deepseek-v4.1-flash-bge-m3"
+  },
+  "meter_step": 5,
+  "parallel": 4,
+  "protocol": {
+    "path": "protocol/v3.json",
+    "protocol_sha256": "e6e6627c61eddf930296b8b3ff799f46aa45dac4e10022ebba01f46d4cb0f24c",
+    "steps": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "version": "v3"
+  },
+  "repeats": 3,
+  "run_id": "v3-b1-opencode-minimax-m3-hybrid_bm25_dense",
+  "snapshots": {
+    "deciders": {
+      "opencode-minimax-m3": {
+        "model_id": "opencode/minimax-m3",
+        "opencode_version": "opencode v2.3.0",
+        "snapshot_date": "2026-11-23",
+        "transport": "opencode_cli"
+      }
+    },
+    "memory_side": {
+      "chat_model": "deepseek-v4.1-flash",
+      "chat_snapshot_date": "2026-11-23",
+      "embeddings_model": "bge-m3",
+      "embeddings_snapshot_date": "2026-11-23",
+      "id": "opencode-deepseek-v4.1-flash-bge-m3",
+      "opencode_version": "opencode v2.3.0"
+    },
+    "recorded_at_utc": "2026-12-02T14:37:39+00:00"
+  },
+  "started": "2026-12-02T14:37:38+00:00",
+  "state": "complete",
+  "track": "chat_agent",
+  "v3_cap_usd": 106.0,
+  "v3_stop_usd": 95.7
+}

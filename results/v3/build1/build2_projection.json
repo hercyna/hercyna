@@ -1,0 +1,1020 @@
+{
+  "addons": {
+    "A": {
+      "basis": "measured Add-on A pilot (70 questions x 8 systems = 560 slots/decider, exact 1/3 stratified scale, preserves measured reminder rate)",
+      "by_decider": {
+        "haiku-5-5": {
+          "pilot_live_calls": 560,
+          "pilot_scheduled_slots": 560,
+          "pilot_usd": 0.152092,
+          "pilot_usd_per_live_call": 0.000272,
+          "pilot_usd_per_scheduled_slot": 0.000272,
+          "projected_usd_by_live_call": 0.45696,
+          "projected_usd_by_scheduled_slot": 0.456276,
+          "registered_calls": 1680
+        },
+        "opencode-deepseek-v4.1-flash": {
+          "pilot_live_calls": 560,
+          "pilot_scheduled_slots": 560,
+          "pilot_usd": 0.153837,
+          "pilot_usd_per_live_call": 0.000275,
+          "pilot_usd_per_scheduled_slot": 0.000275,
+          "projected_usd_by_live_call": 0.462,
+          "projected_usd_by_scheduled_slot": 0.461511,
+          "registered_calls": 1680
+        },
+        "opencode-glm-5.3-flash": {
+          "pilot_live_calls": 560,
+          "pilot_scheduled_slots": 560,
+          "pilot_usd": 0.188892,
+          "pilot_usd_per_live_call": 0.000337,
+          "pilot_usd_per_scheduled_slot": 0.000337,
+          "projected_usd_by_live_call": 0.56616,
+          "projected_usd_by_scheduled_slot": 0.566676,
+          "registered_calls": 1680
+        },
+        "opencode-minimax-m3": {
+          "pilot_live_calls": 560,
+          "pilot_scheduled_slots": 560,
+          "pilot_usd": 0.435933,
+          "pilot_usd_per_live_call": 0.000778,
+          "pilot_usd_per_scheduled_slot": 0.000778,
+          "projected_usd_by_live_call": 1.30704,
+          "projected_usd_by_scheduled_slot": 1.307799,
+          "registered_calls": 1680
+        },
+        "opencode-qwen3.8-flash": {
+          "pilot_live_calls": 567,
+          "pilot_scheduled_slots": 560,
+          "pilot_usd": 0.234878,
+          "pilot_usd_per_live_call": 0.000414,
+          "pilot_usd_per_scheduled_slot": 0.000419,
+          "projected_usd_by_live_call": 0.69552,
+          "projected_usd_by_scheduled_slot": 0.704634,
+          "registered_calls": 1680
+        }
+      },
+      "n_questions": 210,
+      "projected_usd": 3.496896,
+      "projected_usd_per_live_call_only": 3.48768,
+      "registered_calls_per_decider": 1680,
+      "registered_calls_total": 8400,
+      "repeats": 1,
+      "systems": [
+        "full",
+        "bm25",
+        "dense_raw",
+        "hybrid_bm25_dense",
+        "recent",
+        "mem0",
+        "langmem",
+        "graphiti"
+      ]
+    },
+    "B": {
+      "basis": "registered calls x measured Build 1 view-stage USD per live call of same decider and system",
+      "by_decider": {
+        "haiku-5-5": {
+          "by_system": {
+            "bm25": {
+              "measured_view_live_calls": 900,
+              "measured_view_usd": 0.298553,
+              "projected_usd": 0.298553,
+              "registered_calls": 900,
+              "usd_per_live_call": 0.000332
+            },
+            "empty": {
+              "measured_view_live_calls": 747,
+              "measured_view_usd": 0.137091,
+              "projected_usd": 0.16517,
+              "registered_calls": 900,
+              "usd_per_live_call": 0.000184
+            },
+            "graphiti": {
+              "measured_view_live_calls": 855,
+              "measured_view_usd": 0.231612,
+              "projected_usd": 0.243802,
+              "registered_calls": 900,
+              "usd_per_live_call": 0.000271
+            },
+            "langmem": {
+              "measured_view_live_calls": 900,
+              "measured_view_usd": 0.341592,
+              "projected_usd": 0.341592,
+              "registered_calls": 900,
+              "usd_per_live_call": 0.00038
+            },
+            "mem0": {
+              "measured_view_live_calls": 900,
+              "measured_view_usd": 0.301279,
+              "projected_usd": 0.301279,
+              "registered_calls": 900,
+              "usd_per_live_call": 0.000335
+            }
+          },
+          "projected_usd": 1.350396,
+          "registered_calls_total": 4500
+        },
+        "opencode-deepseek-v4.1-flash": {
+          "by_system": {
+            "bm25": {
+              "measured_view_live_calls": 900,
+              "measured_view_usd": 0.304227,
+              "projected_usd": 0.304227,
+              "registered_calls": 900,
+              "usd_per_live_call": 0.000338
+            },
+            "empty": {
+              "measured_view_live_calls": 747,
+              "measured_view_usd": 0.147407,
+              "projected_usd": 0.177599,
+              "registered_calls": 900,
+              "usd_per_live_call": 0.000197
+            },
+            "graphiti": {
+              "measured_view_live_calls": 855,
+              "measured_view_usd": 0.235499,
+              "projected_usd": 0.247894,
+              "registered_calls": 900,
+              "usd_per_live_call": 0.000275
+            },
+            "langmem": {
+              "measured_view_live_calls": 900,
+              "measured_view_usd": 0.348127,
+              "projected_usd": 0.348127,
+              "registered_calls": 900,
+              "usd_per_live_call": 0.000387
+            },
+            "mem0": {
+              "measured_view_live_calls": 900,
+              "measured_view_usd": 0.299163,
+              "projected_usd": 0.299163,
+              "registered_calls": 900,
+              "usd_per_live_call": 0.000332
+            }
+          },
+          "projected_usd": 1.37701,
+          "registered_calls_total": 4500
+        },
+        "opencode-glm-5.3-flash": {
+          "by_system": {
+            "bm25": {
+              "measured_view_live_calls": 900,
+              "measured_view_usd": 0.43068,
+              "projected_usd": 0.43068,
+              "registered_calls": 900,
+              "usd_per_live_call": 0.000479
+            },
+            "empty": {
+              "measured_view_live_calls": 747,
+              "measured_view_usd": 0.226372,
+              "projected_usd": 0.272737,
+              "registered_calls": 900,
+              "usd_per_live_call": 0.000303
+            },
+            "graphiti": {
+              "measured_view_live_calls": 855,
+              "measured_view_usd": 0.353576,
+              "projected_usd": 0.372185,
+              "registered_calls": 900,
+              "usd_per_live_call": 0.000414
+            },
+            "langmem": {
+              "measured_view_live_calls": 900,
+              "measured_view_usd": 0.551737,
+              "projected_usd": 0.551737,
+              "registered_calls": 900,
+              "usd_per_live_call": 0.000613
+            },
+            "mem0": {
+              "measured_view_live_calls": 900,
+              "measured_view_usd": 0.31859,
+              "projected_usd": 0.31859,
+              "registered_calls": 900,
+              "usd_per_live_call": 0.000354
+            }
+          },
+          "projected_usd": 1.945929,
+          "registered_calls_total": 4500
+        },
+        "opencode-minimax-m3": {
+          "by_system": {
+            "bm25": {
+              "measured_view_live_calls": 900,
+              "measured_view_usd": 0.952836,
+              "projected_usd": 0.952836,
+              "registered_calls": 900,
+              "usd_per_live_call": 0.001059
+            },
+            "empty": {
+              "measured_view_live_calls": 747,
+              "measured_view_usd": 0.511145,
+              "projected_usd": 0.615837,
+              "registered_calls": 900,
+              "usd_per_live_call": 0.000684
+            },
+            "graphiti": {
+              "measured_view_live_calls": 855,
+              "measured_view_usd": 0.818855,
+              "projected_usd": 0.861953,
+              "registered_calls": 900,
+              "usd_per_live_call": 0.000958
+            },
+            "langmem": {
+              "measured_view_live_calls": 901,
+              "measured_view_usd": 1.177002,
+              "projected_usd": 1.175696,
+              "registered_calls": 900,
+              "usd_per_live_call": 0.001306
+            },
+            "mem0": {
+              "measured_view_live_calls": 900,
+              "measured_view_usd": 0.986319,
+              "projected_usd": 0.986319,
+              "registered_calls": 900,
+              "usd_per_live_call": 0.001096
+            }
+          },
+          "projected_usd": 4.592641,
+          "registered_calls_total": 4500
+        },
+        "opencode-qwen3.8-flash": {
+          "by_system": {
+            "bm25": {
+              "measured_view_live_calls": 942,
+              "measured_view_usd": 0.523507,
+              "projected_usd": 0.500166,
+              "registered_calls": 900,
+              "usd_per_live_call": 0.000556
+            },
+            "empty": {
+              "measured_view_live_calls": 870,
+              "measured_view_usd": 0.224224,
+              "projected_usd": 0.231956,
+              "registered_calls": 900,
+              "usd_per_live_call": 0.000258
+            },
+            "graphiti": {
+              "measured_view_live_calls": 890,
+              "measured_view_usd": 0.410892,
+              "projected_usd": 0.415509,
+              "registered_calls": 900,
+              "usd_per_live_call": 0.000462
+            },
+            "langmem": {
+              "measured_view_live_calls": 927,
+              "measured_view_usd": 0.610306,
+              "projected_usd": 0.59253,
+              "registered_calls": 900,
+              "usd_per_live_call": 0.000658
+            },
+            "mem0": {
+              "measured_view_live_calls": 952,
+              "measured_view_usd": 0.551967,
+              "projected_usd": 0.521818,
+              "registered_calls": 900,
+              "usd_per_live_call": 0.00058
+            }
+          },
+          "projected_usd": 2.261979,
+          "registered_calls_total": 4500
+        }
+      },
+      "n_cases": 300,
+      "projected_usd": 11.527955,
+      "registered_calls_per_decider": 4500,
+      "registered_calls_total": 22500,
+      "repeats": 3,
+      "systems": [
+        "bm25",
+        "empty",
+        "mem0",
+        "langmem",
+        "graphiti"
+      ]
+    },
+    "C1": {
+      "basis": "offline from Build 1 primary repeats",
+      "projected_usd": 0.0,
+      "registered_calls_total": 0
+    },
+    "C2": {
+      "basis": "registered calls x measured Build 1 view-stage USD per live call of same decider and system",
+      "by_decider": {
+        "haiku-5-5": {
+          "by_system": {
+            "bm25": {
+              "measured_view_live_calls": 900,
+              "measured_view_usd": 0.298553,
+              "projected_usd": 0.099518,
+              "registered_calls": 300,
+              "usd_per_live_call": 0.000332
+            },
+            "graphiti": {
+              "measured_view_live_calls": 855,
+              "measured_view_usd": 0.231612,
+              "projected_usd": 0.081267,
+              "registered_calls": 300,
+              "usd_per_live_call": 0.000271
+            },
+            "langmem": {
+              "measured_view_live_calls": 900,
+              "measured_view_usd": 0.341592,
+              "projected_usd": 0.113864,
+              "registered_calls": 300,
+              "usd_per_live_call": 0.00038
+            },
+            "mem0": {
+              "measured_view_live_calls": 900,
+              "measured_view_usd": 0.301279,
+              "projected_usd": 0.100426,
+              "registered_calls": 300,
+              "usd_per_live_call": 0.000335
+            }
+          },
+          "projected_usd": 0.395075,
+          "registered_calls_total": 1200
+        },
+        "opencode-deepseek-v4.1-flash": {
+          "by_system": {
+            "bm25": {
+              "measured_view_live_calls": 900,
+              "measured_view_usd": 0.304227,
+              "projected_usd": 0.101409,
+              "registered_calls": 300,
+              "usd_per_live_call": 0.000338
+            },
+            "graphiti": {
+              "measured_view_live_calls": 855,
+              "measured_view_usd": 0.235499,
+              "projected_usd": 0.082631,
+              "registered_calls": 300,
+              "usd_per_live_call": 0.000275
+            },
+            "langmem": {
+              "measured_view_live_calls": 900,
+              "measured_view_usd": 0.348127,
+              "projected_usd": 0.116042,
+              "registered_calls": 300,
+              "usd_per_live_call": 0.000387
+            },
+            "mem0": {
+              "measured_view_live_calls": 900,
+              "measured_view_usd": 0.299163,
+              "projected_usd": 0.099721,
+              "registered_calls": 300,
+              "usd_per_live_call": 0.000332
+            }
+          },
+          "projected_usd": 0.399803,
+          "registered_calls_total": 1200
+        },
+        "opencode-glm-5.3-flash": {
+          "by_system": {
+            "bm25": {
+              "measured_view_live_calls": 900,
+              "measured_view_usd": 0.43068,
+              "projected_usd": 0.14356,
+              "registered_calls": 300,
+              "usd_per_live_call": 0.000479
+            },
+            "graphiti": {
+              "measured_view_live_calls": 855,
+              "measured_view_usd": 0.353576,
+              "projected_usd": 0.124062,
+              "registered_calls": 300,
+              "usd_per_live_call": 0.000414
+            },
+            "langmem": {
+              "measured_view_live_calls": 900,
+              "measured_view_usd": 0.551737,
+              "projected_usd": 0.183912,
+              "registered_calls": 300,
+              "usd_per_live_call": 0.000613
+            },
+            "mem0": {
+              "measured_view_live_calls": 900,
+              "measured_view_usd": 0.31859,
+              "projected_usd": 0.106197,
+              "registered_calls": 300,
+              "usd_per_live_call": 0.000354
+            }
+          },
+          "projected_usd": 0.557731,
+          "registered_calls_total": 1200
+        },
+        "opencode-minimax-m3": {
+          "by_system": {
+            "bm25": {
+              "measured_view_live_calls": 900,
+              "measured_view_usd": 0.952836,
+              "projected_usd": 0.317612,
+              "registered_calls": 300,
+              "usd_per_live_call": 0.001059
+            },
+            "graphiti": {
+              "measured_view_live_calls": 855,
+              "measured_view_usd": 0.818855,
+              "projected_usd": 0.287318,
+              "registered_calls": 300,
+              "usd_per_live_call": 0.000958
+            },
+            "langmem": {
+              "measured_view_live_calls": 901,
+              "measured_view_usd": 1.177002,
+              "projected_usd": 0.391899,
+              "registered_calls": 300,
+              "usd_per_live_call": 0.001306
+            },
+            "mem0": {
+              "measured_view_live_calls": 900,
+              "measured_view_usd": 0.986319,
+              "projected_usd": 0.328773,
+              "registered_calls": 300,
+              "usd_per_live_call": 0.001096
+            }
+          },
+          "projected_usd": 1.325602,
+          "registered_calls_total": 1200
+        },
+        "opencode-qwen3.8-flash": {
+          "by_system": {
+            "bm25": {
+              "measured_view_live_calls": 942,
+              "measured_view_usd": 0.523507,
+              "projected_usd": 0.166722,
+              "registered_calls": 300,
+              "usd_per_live_call": 0.000556
+            },
+            "graphiti": {
+              "measured_view_live_calls": 890,
+              "measured_view_usd": 0.410892,
+              "projected_usd": 0.138503,
+              "registered_calls": 300,
+              "usd_per_live_call": 0.000462
+            },
+            "langmem": {
+              "measured_view_live_calls": 927,
+              "measured_view_usd": 0.610306,
+              "projected_usd": 0.19751,
+              "registered_calls": 300,
+              "usd_per_live_call": 0.000658
+            },
+            "mem0": {
+              "measured_view_live_calls": 952,
+              "measured_view_usd": 0.551967,
+              "projected_usd": 0.173939,
+              "registered_calls": 300,
+              "usd_per_live_call": 0.00058
+            }
+          },
+          "projected_usd": 0.676674,
+          "registered_calls_total": 1200
+        }
+      },
+      "n_cases": 300,
+      "projected_usd": 3.354885,
+      "registered_calls_per_decider": 1200,
+      "registered_calls_total": 6000,
+      "repeats": 1,
+      "systems": [
+        "bm25",
+        "mem0",
+        "langmem",
+        "graphiti"
+      ]
+    },
+    "paid_addons_total_usd": 18.379736
+  },
+  "build2_components": {
+    "build2_total_view_only_usd": 24.980722,
+    "build2_total_with_uncached_gate_and_floor_usd": 32.000709,
+    "deciders_uncached_gate_and_floor_1x_per_decider": {
+      "by_decider": {
+        "haiku-5-5": {
+          "floor": {
+            "cached_calls": 4,
+            "calls": 904,
+            "live_calls": 900,
+            "usd": 0.697439,
+            "usd_per_live_call": 0.000775,
+            "usd_per_total_call": 0.000772
+          },
+          "gate": {
+            "cached_calls": 0,
+            "calls": 300,
+            "live_calls": 300,
+            "usd": 0.231949,
+            "usd_per_live_call": 0.000773,
+            "usd_per_total_call": 0.000773
+          },
+          "gate_plus_floor_usd": 0.929388,
+          "source_cell": "haiku-5-5/bm25/spend.json"
+        },
+        "opencode-deepseek-v4.1-flash": {
+          "floor": {
+            "cached_calls": 0,
+            "calls": 901,
+            "live_calls": 901,
+            "usd": 0.637084,
+            "usd_per_live_call": 0.000707,
+            "usd_per_total_call": 0.000707
+          },
+          "gate": {
+            "cached_calls": 0,
+            "calls": 300,
+            "live_calls": 300,
+            "usd": 0.207549,
+            "usd_per_live_call": 0.000692,
+            "usd_per_total_call": 0.000692
+          },
+          "gate_plus_floor_usd": 0.844633,
+          "source_cell": "opencode-deepseek-v4.1-flash/bm25/spend.json"
+        },
+        "opencode-glm-5.3-flash": {
+          "floor": {
+            "cached_calls": 0,
+            "calls": 900,
+            "live_calls": 900,
+            "usd": 0.879322,
+            "usd_per_live_call": 0.000977,
+            "usd_per_total_call": 0.000977
+          },
+          "gate": {
+            "cached_calls": 0,
+            "calls": 300,
+            "live_calls": 300,
+            "usd": 0.296583,
+            "usd_per_live_call": 0.000989,
+            "usd_per_total_call": 0.000989
+          },
+          "gate_plus_floor_usd": 1.175905,
+          "source_cell": "opencode-glm-5.3-flash/bm25/spend.json"
+        },
+        "opencode-minimax-m3": {
+          "floor": {
+            "cached_calls": 0,
+            "calls": 902,
+            "live_calls": 902,
+            "usd": 1.977604,
+            "usd_per_live_call": 0.002192,
+            "usd_per_total_call": 0.002192
+          },
+          "gate": {
+            "cached_calls": 0,
+            "calls": 300,
+            "live_calls": 300,
+            "usd": 0.663729,
+            "usd_per_live_call": 0.002212,
+            "usd_per_total_call": 0.002212
+          },
+          "gate_plus_floor_usd": 2.641333,
+          "source_cell": "opencode-minimax-m3/bm25/spend.json"
+        },
+        "opencode-qwen3.8-flash": {
+          "floor": {
+            "cached_calls": 3,
+            "calls": 935,
+            "live_calls": 932,
+            "usd": 1.068476,
+            "usd_per_live_call": 0.001146,
+            "usd_per_total_call": 0.001143
+          },
+          "gate": {
+            "cached_calls": 1,
+            "calls": 311,
+            "live_calls": 310,
+            "usd": 0.360252,
+            "usd_per_live_call": 0.001162,
+            "usd_per_total_call": 0.001158
+          },
+          "gate_plus_floor_usd": 1.428728,
+          "source_cell": "opencode-qwen3.8-flash/bm25/spend.json"
+        }
+      },
+      "note_3x_if_no_within_build2_cache_usd": 21.059961,
+      "total_usd": 7.019987
+    },
+    "deciders_view_stage_only": {
+      "by_decider": {
+        "haiku-5-5": {
+          "by_product": {
+            "graphiti": {
+              "cached_calls": 6,
+              "calls": 861,
+              "live_calls": 855,
+              "usd": 0.231612,
+              "usd_per_live_call": 0.000271,
+              "usd_per_total_call": 0.000269
+            },
+            "langmem": {
+              "cached_calls": 0,
+              "calls": 900,
+              "live_calls": 900,
+              "usd": 0.341592,
+              "usd_per_live_call": 0.00038,
+              "usd_per_total_call": 0.00038
+            },
+            "mem0": {
+              "cached_calls": 0,
+              "calls": 900,
+              "live_calls": 900,
+              "usd": 0.301279,
+              "usd_per_live_call": 0.000335,
+              "usd_per_total_call": 0.000335
+            }
+          },
+          "total_view_usd": 0.874483
+        },
+        "opencode-deepseek-v4.1-flash": {
+          "by_product": {
+            "graphiti": {
+              "cached_calls": 6,
+              "calls": 861,
+              "live_calls": 855,
+              "usd": 0.235499,
+              "usd_per_live_call": 0.000275,
+              "usd_per_total_call": 0.000274
+            },
+            "langmem": {
+              "cached_calls": 0,
+              "calls": 900,
+              "live_calls": 900,
+              "usd": 0.348127,
+              "usd_per_live_call": 0.000387,
+              "usd_per_total_call": 0.000387
+            },
+            "mem0": {
+              "cached_calls": 0,
+              "calls": 900,
+              "live_calls": 900,
+              "usd": 0.299163,
+              "usd_per_live_call": 0.000332,
+              "usd_per_total_call": 0.000332
+            }
+          },
+          "total_view_usd": 0.882789
+        },
+        "opencode-glm-5.3-flash": {
+          "by_product": {
+            "graphiti": {
+              "cached_calls": 6,
+              "calls": 861,
+              "live_calls": 855,
+              "usd": 0.353576,
+              "usd_per_live_call": 0.000414,
+              "usd_per_total_call": 0.000411
+            },
+            "langmem": {
+              "cached_calls": 0,
+              "calls": 900,
+              "live_calls": 900,
+              "usd": 0.551737,
+              "usd_per_live_call": 0.000613,
+              "usd_per_total_call": 0.000613
+            },
+            "mem0": {
+              "cached_calls": 0,
+              "calls": 900,
+              "live_calls": 900,
+              "usd": 0.31859,
+              "usd_per_live_call": 0.000354,
+              "usd_per_total_call": 0.000354
+            }
+          },
+          "total_view_usd": 1.223903
+        },
+        "opencode-minimax-m3": {
+          "by_product": {
+            "graphiti": {
+              "cached_calls": 6,
+              "calls": 861,
+              "live_calls": 855,
+              "usd": 0.818855,
+              "usd_per_live_call": 0.000958,
+              "usd_per_total_call": 0.000951
+            },
+            "langmem": {
+              "cached_calls": 0,
+              "calls": 901,
+              "live_calls": 901,
+              "usd": 1.177002,
+              "usd_per_live_call": 0.001306,
+              "usd_per_total_call": 0.001306
+            },
+            "mem0": {
+              "cached_calls": 0,
+              "calls": 900,
+              "live_calls": 900,
+              "usd": 0.986319,
+              "usd_per_live_call": 0.001096,
+              "usd_per_total_call": 0.001096
+            }
+          },
+          "total_view_usd": 2.982176
+        },
+        "opencode-qwen3.8-flash": {
+          "by_product": {
+            "graphiti": {
+              "cached_calls": 7,
+              "calls": 897,
+              "live_calls": 890,
+              "usd": 0.410892,
+              "usd_per_live_call": 0.000462,
+              "usd_per_total_call": 0.000458
+            },
+            "langmem": {
+              "cached_calls": 0,
+              "calls": 927,
+              "live_calls": 927,
+              "usd": 0.610306,
+              "usd_per_live_call": 0.000658,
+              "usd_per_total_call": 0.000658
+            },
+            "mem0": {
+              "cached_calls": 0,
+              "calls": 952,
+              "live_calls": 952,
+              "usd": 0.551967,
+              "usd_per_live_call": 0.00058,
+              "usd_per_total_call": 0.00058
+            }
+          },
+          "total_view_usd": 1.573165
+        }
+      },
+      "graphiti_300_case_uplift_note_usd": 0.092877,
+      "total_usd": 7.536516
+    },
+    "view_builds": {
+      "by_product": {
+        "graphiti": {
+          "cached_calls": 1418,
+          "calls": 13690,
+          "total_usd": 9.205376
+        },
+        "langmem": {
+          "cached_calls": 1637,
+          "calls": 14012,
+          "total_usd": 4.298309
+        },
+        "mem0": {
+          "cached_calls": 51,
+          "calls": 4901,
+          "total_usd": 3.940521
+        }
+      },
+      "total_usd": 17.444206
+    }
+  },
+  "ledger": {
+    "cap_usd": 106.0,
+    "current_spent_usd": 46.899347,
+    "drop_order": [
+      "C2",
+      "B",
+      "A"
+    ],
+    "output_safety_cushion_usd": 0.15,
+    "remaining_to_stop_usd": 48.800653,
+    "stop_usd": 95.7
+  },
+  "projections": {
+    "view_only_actual_runner": {
+      "final_plan": {
+        "build2_cases": 300,
+        "build2_mode": "full_300_replication",
+        "dropped_paid_addons": [],
+        "keep_c1_offline": true,
+        "keep_paid_addons": [
+          "A",
+          "B",
+          "C2"
+        ],
+        "margin_to_stop_usd": 5.290195,
+        "projected_total_usd": 90.409805,
+        "stop_usd": 95.7,
+        "use_fallback_100": false,
+        "within_stop_line": true
+      },
+      "steps": [
+        {
+          "action": "keep Build 2 (300) + A + B + C2 + C1 ($0)",
+          "build2_cases": 300,
+          "build2_usd": 24.980722,
+          "dropped_paid_addons": [],
+          "kept_paid_addons": [
+            "A",
+            "B",
+            "C2"
+          ],
+          "margin_to_stop_usd": 5.290195,
+          "paid_addons_usd": 18.379736,
+          "projected_total_usd": 90.409805,
+          "safety_cushion_usd": 0.15,
+          "step": "0_all_kept",
+          "stop_usd": 95.7,
+          "within_stop_line": true
+        },
+        {
+          "action": "drop C2 (keep Build 2 (300) + A + B + C1)",
+          "build2_cases": 300,
+          "build2_usd": 24.980722,
+          "dropped_paid_addons": [
+            "C2"
+          ],
+          "kept_paid_addons": [
+            "A",
+            "B"
+          ],
+          "margin_to_stop_usd": 8.64508,
+          "paid_addons_usd": 15.024851,
+          "projected_total_usd": 87.05492,
+          "safety_cushion_usd": 0.15,
+          "step": "1_drop_C2",
+          "stop_usd": 95.7,
+          "within_stop_line": true
+        },
+        {
+          "action": "drop B (keep Build 2 (300) + A + C1)",
+          "build2_cases": 300,
+          "build2_usd": 24.980722,
+          "dropped_paid_addons": [
+            "C2",
+            "B"
+          ],
+          "kept_paid_addons": [
+            "A"
+          ],
+          "margin_to_stop_usd": 20.173035,
+          "paid_addons_usd": 3.496896,
+          "projected_total_usd": 75.526965,
+          "safety_cushion_usd": 0.15,
+          "step": "2_drop_B",
+          "stop_usd": 95.7,
+          "within_stop_line": true
+        },
+        {
+          "action": "drop A (keep Build 2 (300) + no paid add-ons + C1)",
+          "build2_cases": 300,
+          "build2_usd": 24.980722,
+          "dropped_paid_addons": [
+            "C2",
+            "B",
+            "A"
+          ],
+          "kept_paid_addons": [],
+          "margin_to_stop_usd": 23.669931,
+          "paid_addons_usd": 0.0,
+          "projected_total_usd": 72.030069,
+          "safety_cushion_usd": 0.15,
+          "step": "3_drop_A",
+          "stop_usd": 95.7,
+          "within_stop_line": true
+        },
+        {
+          "action": "drop C2, B, A and run Build 2 on stratified 100-case subset (descriptive)",
+          "build2_cases": 100,
+          "build2_usd": 8.326907,
+          "dropped_paid_addons": [
+            "C2",
+            "B",
+            "A"
+          ],
+          "kept_paid_addons": [],
+          "margin_to_stop_usd": 40.323746,
+          "paid_addons_usd": 0.0,
+          "projected_total_usd": 55.376254,
+          "safety_cushion_usd": 0.15,
+          "step": "4_build2_fallback_100",
+          "stop_usd": 95.7,
+          "within_stop_line": true
+        }
+      ]
+    },
+    "with_uncached_gate_and_floor": {
+      "final_plan": {
+        "build2_cases": 300,
+        "build2_mode": "full_300_replication",
+        "dropped_paid_addons": [
+          "C2"
+        ],
+        "keep_c1_offline": true,
+        "keep_paid_addons": [
+          "A",
+          "B"
+        ],
+        "margin_to_stop_usd": 1.625093,
+        "projected_total_usd": 94.074907,
+        "stop_usd": 95.7,
+        "use_fallback_100": false,
+        "within_stop_line": true
+      },
+      "steps": [
+        {
+          "action": "keep Build 2 (300) + A + B + C2 + C1 ($0)",
+          "build2_cases": 300,
+          "build2_usd": 32.000709,
+          "dropped_paid_addons": [],
+          "kept_paid_addons": [
+            "A",
+            "B",
+            "C2"
+          ],
+          "margin_to_stop_usd": -1.729792,
+          "paid_addons_usd": 18.379736,
+          "projected_total_usd": 97.429792,
+          "safety_cushion_usd": 0.15,
+          "step": "0_all_kept",
+          "stop_usd": 95.7,
+          "within_stop_line": false
+        },
+        {
+          "action": "drop C2 (keep Build 2 (300) + A + B + C1)",
+          "build2_cases": 300,
+          "build2_usd": 32.000709,
+          "dropped_paid_addons": [
+            "C2"
+          ],
+          "kept_paid_addons": [
+            "A",
+            "B"
+          ],
+          "margin_to_stop_usd": 1.625093,
+          "paid_addons_usd": 15.024851,
+          "projected_total_usd": 94.074907,
+          "safety_cushion_usd": 0.15,
+          "step": "1_drop_C2",
+          "stop_usd": 95.7,
+          "within_stop_line": true
+        },
+        {
+          "action": "drop B (keep Build 2 (300) + A + C1)",
+          "build2_cases": 300,
+          "build2_usd": 32.000709,
+          "dropped_paid_addons": [
+            "C2",
+            "B"
+          ],
+          "kept_paid_addons": [
+            "A"
+          ],
+          "margin_to_stop_usd": 13.153048,
+          "paid_addons_usd": 3.496896,
+          "projected_total_usd": 82.546952,
+          "safety_cushion_usd": 0.15,
+          "step": "2_drop_B",
+          "stop_usd": 95.7,
+          "within_stop_line": true
+        },
+        {
+          "action": "drop A (keep Build 2 (300) + no paid add-ons + C1)",
+          "build2_cases": 300,
+          "build2_usd": 32.000709,
+          "dropped_paid_addons": [
+            "C2",
+            "B",
+            "A"
+          ],
+          "kept_paid_addons": [],
+          "margin_to_stop_usd": 16.649944,
+          "paid_addons_usd": 0.0,
+          "projected_total_usd": 79.050056,
+          "safety_cushion_usd": 0.15,
+          "step": "3_drop_A",
+          "stop_usd": 95.7,
+          "within_stop_line": true
+        },
+        {
+          "action": "drop C2, B, A and run Build 2 on stratified 100-case subset (descriptive)",
+          "build2_cases": 100,
+          "build2_usd": 10.666903,
+          "dropped_paid_addons": [
+            "C2",
+            "B",
+            "A"
+          ],
+          "kept_paid_addons": [],
+          "margin_to_stop_usd": 37.98375,
+          "paid_addons_usd": 0.0,
+          "projected_total_usd": 57.71625,
+          "safety_cushion_usd": 0.15,
+          "step": "4_build2_fallback_100",
+          "stop_usd": 95.7,
+          "within_stop_line": true
+        }
+      ]
+    }
+  },
+  "runner_billing_basis": {
+    "actual_runner_projection": "view_only",
+    "code_citations": [
+      "scripts/run_v3_build2.py:457-470 (loop over rep in (1, 2, 3) with kind='view' only)",
+      "scripts/run_v3_build2.py:490 (metrics rows written with kind='view' only)",
+      "scripts/run_v3_build2.py:432 (shared per-decider Build 2 cache decider_{decider_id}_build2.sqlite)",
+      "src/memory_bench/scoring/predictions.py:768-782 (_merge_build2_with_baselines reuses Build 1 gate, floor, and baselines)"
+    ],
+    "explanation": "scripts/run_v3_build2.py (run_build2_decider_worker) executes only kind='view' calls (repeats 1..3) for mem0, langmem, and graphiti; it never runs gate or floor calls. Unchanged Build 1 gate, floor, and baseline rows are merged during scoring."
+  },
+  "schema": "memory_bench.v3_build2_projection/1"
+}

@@ -94,7 +94,7 @@ uv run bench site build --out site/dist --accept-terms
 Notes:
 - Outside runs are exploratory (do NOT pass `--protocol protocol/v2.json` to `bench run`, because table protocol checks allow only the frozen reference systems and deciders).
 - When verifying a partial exploratory subset (like `--n 20`), omit `--cases` on `bench verify`; pass `--cases data/v2/chat_agent/table_cases.jsonl` only when your run covers all 300 cases in that file.
-- Verify that `bench verify` exits `0` (`verify: pass, exploratory ...`) and that `site/dist/index.html` renders your `my_store` row labelled `exploratory`.
+- Verify that `bench verify` exits `0` (`verify: pass, exploratory ...`) and that `site/dist/v1.html` renders your `my_store` row labelled `exploratory`.
 
 ### 4. Price and run with a real decider (optional, paid)
 
@@ -102,13 +102,13 @@ When running a real model decider (and `--memory-side` if `needs_proxy = True`),
 
 ```bash
 uv run bench dryrun --decider configs/v2/deciders/haiku-5-5.json \
-  --cases data/v2/chat_agent/table_cases.jsonl --adapters my_store --n 20
+  --cases data/v2/chat_agent/table_cases.jsonl --adapters my_store --n 20 --accept-terms
 uv run bench run --decider configs/v2/deciders/haiku-5-5.json \
   --cases data/v2/chat_agent/table_cases.jsonl --adapters my_store \
-  --budgets 1000 --repeats 3 --cap-usd 5 --out results/runs/my_store-haiku
-uv run bench submit pack results/runs/my_store-haiku --out submissions --exploratory
+  --budgets 1000 --repeats 3 --cap-usd 5 --out results/runs/my_store-haiku --accept-terms
+uv run bench submit pack results/runs/my_store-haiku --out submissions --exploratory --accept-terms
 uv run bench verify submissions/my_store/<YYYY-MM-DD>-default \
-  --cases data/v2/chat_agent/table_cases.jsonl
+  --cases data/v2/chat_agent/table_cases.jsonl --accept-terms
 ```
 
 ### 5. Open a pull request
@@ -117,4 +117,3 @@ uv run bench verify submissions/my_store/<YYYY-MM-DD>-default \
 - Fill `submitter`, `organisation`, and `adapter_source` in `submissions/my_store/<YYYY-MM-DD>-default/submission.json`.
 - Paste the final line of `bench verify` (`verify: pass, ...`) into the PR checklist (`.github/pull_request_template.md`).
 - Confirm `uv run bench freeze --check --protocol protocol/v2.json` passes untouched and tests pass (`uv run pytest -q`).
-- Do not include em dashes or employer/client names in public copy.

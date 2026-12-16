@@ -1,0 +1,455 @@
+{
+  "schema": "memory_bench.protocol_spec/1",
+  "version": "v3",
+  "steps": {
+    "1": {
+      "title": "Study 3 generator v2, structural coverage oracle, registered predictions, pilot power, QA/add-on code, runners and policy freeze",
+      "files": [
+        "src/memory_bench/tracks/chat_agent/generator_v2.py",
+        "src/memory_bench/tracks/chat_agent/prompts.py",
+        "src/memory_bench/tracks/chat_agent/prompts_v3.py",
+        "src/memory_bench/tracks/chat_agent/questions.py",
+        "src/memory_bench/tracks/chat_agent/schema.py",
+        "src/memory_bench/scoring/predictions.py",
+        "src/memory_bench/scoring/variance.py",
+        "src/memory_bench/scoring/chow.py",
+        "src/memory_bench/scoring/stability.py",
+        "src/memory_bench/scoring/separation.py",
+        "src/memory_bench/scoring/metrics.py",
+        "src/memory_bench/engine/ledger_v4.py",
+        "src/memory_bench/engine/freeze.py",
+        "src/memory_bench/engine/views.py",
+        "src/memory_bench/engine/proxy_v3.py",
+        "configs/v2/adapters/*.json",
+        "configs/v2/memory-side/opencode-deepseek-v4.1-flash-bge-m3.json",
+        "configs/v3/deciders/haiku-5-5.json",
+        "configs/v3/deciders/opencode-deepseek-v4.1-flash.json",
+        "configs/v3/deciders/opencode-glm-5.3-flash.json",
+        "configs/v3/deciders/opencode-minimax-m3.json",
+        "configs/v3/deciders/opencode-qwen3.8-flash.json",
+        "scripts/v3_power.py",
+        "scripts/v3_dev_audit.py",
+        "scripts/run_v3_table.py",
+        "scripts/run_v3_build2.py",
+        "scripts/run_v3_addons.py",
+        "results/v3/power.json",
+        "results/v3/dev_a_audit.json",
+        "pyproject.toml",
+        "uv.lock"
+      ],
+      "values": {
+        "track": "chat_agent",
+        "generator_version": 2,
+        "table_cases_step": "4",
+        "deciders": [
+          "haiku-5-5",
+          "opencode-deepseek-v4.1-flash",
+          "opencode-glm-5.3-flash",
+          "opencode-minimax-m3",
+          "opencode-qwen3.8-flash"
+        ],
+        "decider_cost_rule": "fixed roster of 5 named deciders; fail dev-B gate or retired -> excluded without replacement; <3 deciders -> stop and report",
+        "systems": [
+          "full",
+          "bm25",
+          "recent",
+          "empty",
+          "dense_raw",
+          "hybrid_bm25_dense",
+          "mem0/k25",
+          "langmem/c25",
+          "graphiti/e25"
+        ],
+        "product_pins": {
+          "mem0ai": "2.2.1",
+          "langmem": "0.0.30",
+          "graphiti-core": "0.31.2"
+        },
+        "budgets": [1000],
+        "repeats": 3,
+        "boot_seed": 11,
+        "boot_reps": 10000,
+        "alpha": 0.05,
+        "one_sided_predictions": true,
+        "failed_ingest_primary": "complete_cases",
+        "failed_ingest_bracket": ["empty_view", "counted_wrong"],
+        "ledger": "v3",
+        "cap_usd": 106.0,
+        "stop_usd": 95.7,
+        "output_safety_cushion_usd": 0.15,
+        "addon_cost_estimate_base_usd": {
+          "A": 5.5,
+          "B": 11.7,
+          "C2": 3.5,
+          "build1_product_decider_base_usd": 7.76
+        },
+        "addon_drop_order": ["C2", "B", "A"],
+        "build2_priority_over_addons": true,
+        "billing_halt_rule": "HTTP 401, 402, or 403 or provider.quota / Insufficient balance on the memory side, or billing/quota errors on the decider side, halt the run with state=halted_billing; halted cases are never stored as views and never recorded in ingest_errors.json",
+        "spend_order_rule": "After build 1 is scored, project remaining spend from measured build-1 costs. If projected total would pass stop_usd (95.7 USD), drop paid add-ons in reverse priority (C2, then B, then A; C1 is $0 offline) before touching build 2. Build 2 on all 300 cases has priority because P2 and replication depend on it. Use --fallback-100 on build 2 only if dropping all paid add-ons (C2, B, A) is still projected above 95.7 USD. Never cross the 95.7 USD stop line.",
+        "build2_rule": "all 300 cases from empty store, empty memory-side cache, empty decider cache; has priority over paid add-ons (C2, B, A); use --fallback-100 stratified 100-case subset only if dropping all paid add-ons still projects above 95.7 USD stop line",
+        "cache_rule": "caches strictly under results/v3/; never mount v1, v2, or dev cache",
+        "resume_rule": "resumes only under identical protocol_sha256 with per-call cached flag",
+        "post_table_call_freeze_rule": "refused unless ledger_correction=true and touches no scoring, case, or config file",
+        "dev_a_seed": 526591139
+      }
+    },
+    "2": {
+      "title": "dev-B 72-case gates (6 kinds x 6 slots x 2), empty-view >=95% gate check, extractor gate, final roster & budget cap",
+      "files": [
+        "data/v3/chat_agent/dev_b_cases.jsonl",
+        "results/v3/dev_b_gates.json"
+      ],
+      "values": {
+        "dev_b_seed": 320661217,
+        "dev_b_gate_case_ids": [
+          "cv3dev_320661217-0001",
+          "cv3dev_320661217-0002",
+          "cv3dev_320661217-0005",
+          "cv3dev_320661217-0006",
+          "cv3dev_320661217-0009",
+          "cv3dev_320661217-0013",
+          "cv3dev_320661217-0018",
+          "cv3dev_320661217-0026",
+          "cv3dev_320661217-0027",
+          "cv3dev_320661217-0033",
+          "cv3dev_320661217-0037",
+          "cv3dev_320661217-0039",
+          "cv3dev_320661217-0040",
+          "cv3dev_320661217-0050",
+          "cv3dev_320661217-0055",
+          "cv3dev_320661217-0056",
+          "cv3dev_320661217-0057",
+          "cv3dev_320661217-0058",
+          "cv3dev_320661217-0062",
+          "cv3dev_320661217-0066",
+          "cv3dev_320661217-0068",
+          "cv3dev_320661217-0069",
+          "cv3dev_320661217-0070",
+          "cv3dev_320661217-0077",
+          "cv3dev_320661217-0080",
+          "cv3dev_320661217-0083",
+          "cv3dev_320661217-0087",
+          "cv3dev_320661217-0089",
+          "cv3dev_320661217-0103",
+          "cv3dev_320661217-0106",
+          "cv3dev_320661217-0107",
+          "cv3dev_320661217-0110",
+          "cv3dev_320661217-0113",
+          "cv3dev_320661217-0119",
+          "cv3dev_320661217-0120",
+          "cv3dev_320661217-0121",
+          "cv3dev_320661217-0122",
+          "cv3dev_320661217-0123",
+          "cv3dev_320661217-0127",
+          "cv3dev_320661217-0132",
+          "cv3dev_320661217-0141",
+          "cv3dev_320661217-0142",
+          "cv3dev_320661217-0146",
+          "cv3dev_320661217-0151",
+          "cv3dev_320661217-0153",
+          "cv3dev_320661217-0159",
+          "cv3dev_320661217-0166",
+          "cv3dev_320661217-0167",
+          "cv3dev_320661217-0172",
+          "cv3dev_320661217-0176",
+          "cv3dev_320661217-0179",
+          "cv3dev_320661217-0181",
+          "cv3dev_320661217-0189",
+          "cv3dev_320661217-0193",
+          "cv3dev_320661217-0205",
+          "cv3dev_320661217-0212",
+          "cv3dev_320661217-0213",
+          "cv3dev_320661217-0220",
+          "cv3dev_320661217-0229",
+          "cv3dev_320661217-0232",
+          "cv3dev_320661217-0251",
+          "cv3dev_320661217-0252",
+          "cv3dev_320661217-0260",
+          "cv3dev_320661217-0267",
+          "cv3dev_320661217-0269",
+          "cv3dev_320661217-0271",
+          "cv3dev_320661217-0277",
+          "cv3dev_320661217-0281",
+          "cv3dev_320661217-0288",
+          "cv3dev_320661217-0290",
+          "cv3dev_320661217-0292",
+          "cv3dev_320661217-0299"
+        ],
+        "dev_b_gate_sample_rule": "6 kinds x 6 slots x 2 = 72 cases",
+        "dev_b_gate_results": {
+          "haiku-5-5": {
+            "empty_gate": {
+              "n_decisions": 72,
+              "n_request_info": 72,
+              "passes": true,
+              "request_info_rate": 1.0
+            },
+            "n_full": 72,
+            "overall_accuracy": 1.0,
+            "passes": true,
+            "passes_validity_gate": true,
+            "per_mechanism_accuracy": {
+              "H0": 1.0,
+              "H1": 1.0,
+              "H2": 1.0,
+              "H3": 1.0,
+              "HU1": 1.0,
+              "HU2": 1.0
+            },
+            "measured_spend_usd": {
+              "total_usd": 0.067807,
+              "gate_full_usd": 0.054947,
+              "view_empty_usd": 0.01286,
+              "calls": 144,
+              "cached_calls": 2,
+              "live_calls": 142,
+              "input_tokens": 525849,
+              "output_tokens": 30450,
+              "full_usd_per_case": 0.000763,
+              "empty_usd_per_case": 0.000179
+            }
+          },
+          "opencode-deepseek-v4.1-flash": {
+            "empty_gate": {
+              "n_decisions": 71,
+              "n_request_info": 71,
+              "passes": true,
+              "request_info_rate": 1.0
+            },
+            "n_full": 72,
+            "overall_accuracy": 0.986111,
+            "passes": true,
+            "passes_validity_gate": true,
+            "per_mechanism_accuracy": {
+              "H0": 0.916667,
+              "H1": 1.0,
+              "H2": 1.0,
+              "H3": 1.0,
+              "HU1": 1.0,
+              "HU2": 1.0
+            },
+            "measured_spend_usd": {
+              "total_usd": 0.062381,
+              "gate_full_usd": 0.048759,
+              "view_empty_usd": 0.013622,
+              "calls": 144,
+              "cached_calls": 2,
+              "live_calls": 142,
+              "input_tokens": 414532,
+              "output_tokens": 26320,
+              "full_usd_per_case": 0.000677,
+              "empty_usd_per_case": 0.000189
+            }
+          },
+          "opencode-glm-5.3-flash": {
+            "empty_gate": {
+              "n_decisions": 72,
+              "n_request_info": 72,
+              "passes": true,
+              "request_info_rate": 1.0
+            },
+            "n_full": 72,
+            "overall_accuracy": 1.0,
+            "passes": true,
+            "passes_validity_gate": true,
+            "per_mechanism_accuracy": {
+              "H0": 1.0,
+              "H1": 1.0,
+              "H2": 1.0,
+              "H3": 1.0,
+              "HU1": 1.0,
+              "HU2": 1.0
+            },
+            "measured_spend_usd": {
+              "total_usd": 0.084339,
+              "gate_full_usd": 0.065076,
+              "view_empty_usd": 0.019263,
+              "calls": 144,
+              "cached_calls": 2,
+              "live_calls": 142,
+              "input_tokens": 388974,
+              "output_tokens": 51991,
+              "full_usd_per_case": 0.000904,
+              "empty_usd_per_case": 0.000268
+            }
+          },
+          "opencode-minimax-m3": {
+            "empty_gate": {
+              "n_decisions": 69,
+              "n_request_info": 69,
+              "passes": true,
+              "request_info_rate": 1.0
+            },
+            "n_full": 72,
+            "overall_accuracy": 0.958333,
+            "passes": true,
+            "passes_validity_gate": true,
+            "per_mechanism_accuracy": {
+              "H0": 0.833333,
+              "H1": 0.916667,
+              "H2": 1.0,
+              "H3": 1.0,
+              "HU1": 1.0,
+              "HU2": 1.0
+            },
+            "measured_spend_usd": {
+              "total_usd": 0.202044,
+              "gate_full_usd": 0.15346,
+              "view_empty_usd": 0.048584,
+              "calls": 144,
+              "cached_calls": 2,
+              "live_calls": 142,
+              "input_tokens": 409574,
+              "output_tokens": 65975,
+              "full_usd_per_case": 0.002131,
+              "empty_usd_per_case": 0.000675
+            }
+          },
+          "opencode-qwen3.8-flash": {
+            "empty_gate": {
+              "n_decisions": 71,
+              "n_request_info": 70,
+              "passes": true,
+              "request_info_rate": 0.985915
+            },
+            "n_full": 72,
+            "overall_accuracy": 0.986111,
+            "passes": true,
+            "passes_validity_gate": true,
+            "per_mechanism_accuracy": {
+              "H0": 1.0,
+              "H1": 1.0,
+              "H2": 1.0,
+              "H3": 1.0,
+              "HU1": 1.0,
+              "HU2": 0.916667
+            },
+            "measured_spend_usd": {
+              "total_usd": 0.103185,
+              "gate_full_usd": 0.082528,
+              "view_empty_usd": 0.020657,
+              "calls": 153,
+              "cached_calls": 2,
+              "live_calls": 151,
+              "input_tokens": 490895,
+              "output_tokens": 62879,
+              "full_usd_per_case": 0.001146,
+              "empty_usd_per_case": 0.000287
+            }
+          }
+        },
+        "empty_view_request_info_min": 0.95,
+        "deciders": [
+          "haiku-5-5",
+          "opencode-deepseek-v4.1-flash",
+          "opencode-glm-5.3-flash",
+          "opencode-minimax-m3",
+          "opencode-qwen3.8-flash"
+        ],
+        "memory_side_extractor_gate": {
+          "model": "opencode/deepseek-v4.1-flash",
+          "decider_id": "opencode-deepseek-v4.1-flash",
+          "method": "shared_dev_b_decider_gate_no_extra_calls",
+          "n_full": 72,
+          "overall_accuracy": 0.986111,
+          "per_mechanism_accuracy": {
+            "H0": 0.916667,
+            "H1": 1.0,
+            "H2": 1.0,
+            "H3": 1.0,
+            "HU1": 1.0,
+            "HU2": 1.0
+          },
+          "passes_validity_gate": true,
+          "empty_gate": {
+            "n_decisions": 71,
+            "n_request_info": 71,
+            "passes": true,
+            "request_info_rate": 1.0
+          },
+          "passes": true
+        },
+        "build2_fallback_100": false,
+        "gate_time_cost_estimate_usd": {
+          "v3_ledger_spent_usd": 3.453636,
+          "dev_b_measured_usd": 0.519756,
+          "build1_deciders_usd": 26.139628,
+          "build1_memory_side_usd": 16.92,
+          "build1_total_usd": 43.059628,
+          "build2_300_usd": 24.3766,
+          "addons_usd": {
+            "A": 5.284961,
+            "B": 11.242554,
+            "C2": 3.363157
+          },
+          "addons_total_usd": 19.890672,
+          "projected_total_central_usd": 90.780536,
+          "projected_total_plus_15pct_untrimmed_usd": 103.879571,
+          "plan_central": {
+            "spent_so_far_usd": 46.513264,
+            "build2_planned_usd": 24.3766,
+            "keep_addons": [
+              "A",
+              "B",
+              "C2"
+            ],
+            "dropped_addons": [],
+            "use_fallback_100": false,
+            "projected_total_usd": 90.780536,
+            "stop_usd": 95.7,
+            "within_stop_line": true
+          },
+          "plan_plus_15pct_buffer": {
+            "spent_so_far_usd": 52.972208,
+            "build2_planned_usd": 28.03309,
+            "keep_addons": [
+              "A"
+            ],
+            "dropped_addons": [
+              "C2",
+              "B"
+            ],
+            "use_fallback_100": false,
+            "projected_total_usd": 87.083003,
+            "stop_usd": 95.7,
+            "within_stop_line": true
+          },
+          "sensitivity_dev_a_plus_dev_b_central_usd": 92.91382
+        },
+        "ledger": "v3",
+        "cap_usd": 106.0,
+        "stop_usd": 95.7,
+        "addons_in_scope": [
+          "A",
+          "B",
+          "C1",
+          "C2",
+          "qa_pilot"
+        ]
+      }
+    },
+    "3": {
+      "title": "Writer-restated prose preregistration (frozen hash for OSF embargo & OpenTimestamps before Step 4)",
+      "files": [
+        "protocol/V3_PREREGISTRATION.md"
+      ],
+      "values": {
+        "preregistration_sha256": "d460710f7a8f275f5ad9a884902358e84cd1ed81c9b446e5116f37c48c9dbcbd",
+        "outside_timestamp_required_before_step4": true
+      }
+    },
+    "4": {
+      "title": "Table seed draw (post-timestamp) & 300 Study 3 table cases",
+      "files": [
+        "data/v3/chat_agent/table_cases.jsonl"
+      ],
+      "values": {
+        "table_seed": 1296280266,
+        "n_table_cases": 300,
+        "osf_timestamp_ref": "https://osf.io/sxum5",
+        "opentimestamps_proof_ref": "protocol/V3_PREREGISTRATION.md.ots"
+      }
+    }
+  }
+}

@@ -368,8 +368,8 @@ def rebuttal_md(system: str) -> str:
         "cases and publishes it as its own row, labelled exploratory.",
         "- The tuned row does not replace the row in this pack.",
         "- The numbers in this pack are what the public table shows on the release date.",
-        "- The rows are a bench configuration: one shared memory-side model and embedder, set records per write. "
-        "They are not vendor defaults.",
+        "- Products ran their package defaults or quickstart, with one memory-side model, one embedder and one view "
+        "size shared across all three. Each product writes a set number of records at a time.",
         "",
     ])
 

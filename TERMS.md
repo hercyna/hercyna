@@ -1,7 +1,8 @@
-# Terms of Use (DRAFT, for review)
+# Terms of Use
 
 Terms version: 2026-11-25-v1
-Status: DRAFT, for review. Not legal advice.
+
+Not legal advice.
 
 ## Plain-Language Summary
 

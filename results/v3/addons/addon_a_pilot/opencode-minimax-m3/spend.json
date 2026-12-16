@@ -1,0 +1,105 @@
+{
+  "by_adapter": {
+    "bm25": {
+      "cached_calls": 0,
+      "calls": 70,
+      "input_tokens": 100326,
+      "output_tokens": 14698,
+      "usd": 0.047736
+    },
+    "dense_raw": {
+      "cached_calls": 0,
+      "calls": 70,
+      "input_tokens": 100888,
+      "output_tokens": 13698,
+      "usd": 0.046705
+    },
+    "full": {
+      "cached_calls": 0,
+      "calls": 70,
+      "input_tokens": 288426,
+      "output_tokens": 16206,
+      "usd": 0.105977
+    },
+    "graphiti": {
+      "cached_calls": 0,
+      "calls": 70,
+      "input_tokens": 77211,
+      "output_tokens": 16259,
+      "usd": 0.042673
+    },
+    "hybrid_bm25_dense": {
+      "cached_calls": 0,
+      "calls": 70,
+      "input_tokens": 100458,
+      "output_tokens": 13794,
+      "usd": 0.046689
+    },
+    "langmem": {
+      "cached_calls": 0,
+      "calls": 70,
+      "input_tokens": 103726,
+      "output_tokens": 13827,
+      "usd": 0.047711
+    },
+    "mem0": {
+      "cached_calls": 0,
+      "calls": 70,
+      "input_tokens": 102436,
+      "output_tokens": 13222,
+      "usd": 0.046598
+    },
+    "recent": {
+      "cached_calls": 0,
+      "calls": 70,
+      "input_tokens": 100816,
+      "output_tokens": 17999,
+      "usd": 0.051844
+    }
+  },
+  "by_decider": {
+    "opencode-minimax-m3": {
+      "cached_calls": 0,
+      "calls": 560,
+      "input_tokens": 974287,
+      "output_tokens": 119703,
+      "usd": 0.435933
+    }
+  },
+  "by_stage": {
+    "floor": {
+      "cached_calls": 0,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0
+    },
+    "gate": {
+      "cached_calls": 0,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0
+    },
+    "view": {
+      "cached_calls": 0,
+      "calls": 560,
+      "input_tokens": 974287,
+      "output_tokens": 119703,
+      "usd": 0.435933
+    }
+  },
+  "cached_calls": 0,
+  "cached_input_tokens": 0,
+  "cached_output_tokens": 0,
+  "calls": 560,
+  "cap_usd": 106.0,
+  "estimated_calls": 0,
+  "input_tokens": 974287,
+  "ledger": "v3",
+  "output_tokens": 119703,
+  "run_cap_usd": 95.55,
+  "stop_usd": 95.7,
+  "total_usd": 0.435933,
+  "unpriced_calls": 0
+}

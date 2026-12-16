@@ -6,7 +6,7 @@ Hercyna publishes static HTML/CSS/JS results artifacts, verification tooling (`b
 
 ## Supported Versions
 
-Only the current release candidate (`v2.0.0-rc1` / branch `v2`) and frozen `protocol/v1.json` / `protocol/v2.json` receive security fixes.
+Only v3.0.0 (with frozen `protocol/v1.json`, `protocol/v2.json` and `protocol/v3.json`) receives security fixes.
 
 ## Reporting a Vulnerability
 

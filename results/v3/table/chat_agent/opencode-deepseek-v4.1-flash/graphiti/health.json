@@ -1,0 +1,45 @@
+{
+  "adapters": [
+    {
+      "cases_done": 300,
+      "config_label": "default",
+      "errors": 0,
+      "ingest_seconds_mean": null,
+      "last_error": null,
+      "last_ok_at": null,
+      "name": "full",
+      "ok": true,
+      "product_version": "builtin",
+      "product_warnings": {
+        "by_logger": {},
+        "total": 0
+      },
+      "retrieve_seconds_mean": null
+    },
+    {
+      "cases_done": 287,
+      "config_label": "e25",
+      "errors": 13,
+      "ingest_seconds_mean": 41.637201,
+      "last_error": {
+        "at": "2026-12-02T14:42:24+00:00",
+        "case_id": "cv3tabl1296280266-0246",
+        "error": "EmptyResponseError: LLM returned an empty response"
+      },
+      "last_ok_at": null,
+      "name": "graphiti",
+      "ok": false,
+      "product_version": "0.31.2",
+      "product_warnings": {
+        "by_logger": {
+          "graphiti_core.llm_client.client": 39,
+          "graphiti_core.llm_client.openai_generic_client": 52
+        },
+        "total": 91
+      },
+      "retrieve_seconds_mean": null
+    }
+  ],
+  "run_id": "v3-b1-opencode-deepseek-v4.1-flash-graphiti",
+  "updated": "2026-12-02T14:42:26+00:00"
+}

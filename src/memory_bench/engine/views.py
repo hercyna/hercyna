@@ -24,13 +24,14 @@ from ..adapters.base import MemoryAdapter, Retrieved, Usage, records_of
 from ..cases.schema import Case
 from ..gateway.meter import CapReached
 from . import files as F
+from .proxy_v3 import BillingHalted, is_billing_error_exception
 
 PRIVATE = "private"
 VIEWS = "views.jsonl"
 MAX_INGEST_WORKERS = 8
 USAGE_KEYS = ("model_calls", "input_tokens", "output_tokens", "embed_calls")
 
-STORED, ERROR, CAP = "stored", "error", "cap"
+STORED, ERROR, CAP, BILLING = "stored", "error", "cap", "billing"
 
 
 def views_path(run_dir: Path) -> Path:
@@ -162,10 +163,33 @@ def _refused(proxy: Any, a: MemoryAdapter, case_id: str) -> bool:
         return (a.name, a.config_label, case_id) in refused
 
 
+def _proxy_billing_flag(proxy: Any) -> bool:
+    return bool(getattr(proxy, "billing_halted", False)) or bool(
+        getattr(getattr(proxy, "opener", None), "billing_halted", False)
+    )
+
+
+def _proxy_billing_detail(proxy: Any) -> str | None:
+    return getattr(proxy, "billing_detail", None) or getattr(getattr(proxy, "opener", None), "billing_detail", None)
+
+
+def _billing_halted(proxy: Any, a: MemoryAdapter, case_id: str) -> bool:
+    """True when the proxy or its guarded opener hit a billing/quota error on this item or globally."""
+    halted_global = _proxy_billing_flag(proxy)
+    scopes = getattr(proxy, "billing_halted_scopes", None)
+    if scopes is None:
+        return halted_global
+    lock = getattr(proxy, "lock", None)
+    if lock is None:
+        return halted_global or (a.name, a.config_label, case_id) in scopes
+    with lock:
+        return _proxy_billing_flag(proxy) or (a.name, a.config_label, case_id) in scopes
+
+
 def _run_item(case: Case, a: MemoryAdapter, inst: MemoryAdapter, *, budget: int, proxy: Any, store: ViewStore,
               health: Any, warn: ThreadWarnings, memory_side_id: str | None,
               expect: dict[tuple[str, str], tuple[str, str]]) -> str:
-    """reset, ingest, retrieve on this thread's own instance, then one store line. Returns STORED, ERROR or CAP."""
+    """reset, ingest, retrieve on this thread's own instance, then one store line. Returns STORED, ERROR, CAP or BILLING."""
     cid = case.case_id
     seconds: dict[str, float] = {}
     seen: dict[str, int] = {}
@@ -189,6 +213,8 @@ def _run_item(case: Case, a: MemoryAdapter, inst: MemoryAdapter, *, budget: int,
         call("reset", inst.reset, cid)
         call("ingest", inst.ingest, records)
         got: Retrieved = call("retrieve", inst.retrieve, case.query_text, budget)
+        if _billing_halted(proxy, a, cid):  # billing/quota reply may have been swallowed by the adapter
+            return BILLING
         if _refused(proxy, a, cid):  # the product may have swallowed a refused call: its view is not whole
             return CAP
         u = got.usage
@@ -203,6 +229,8 @@ def _run_item(case: Case, a: MemoryAdapter, inst: MemoryAdapter, *, budget: int,
                 "warnings": {"total": sum(seen.values()), "by_logger": dict(sorted(seen.items()))},
                 "at": F.now()}
     except Exception as exc:  # noqa: BLE001 - recorded in health.json; this pair has no view
+        if _billing_halted(proxy, a, cid) or is_billing_error_exception(exc):
+            return BILLING
         if proxy.cap_reached or _refused(proxy, a, cid):
             return CAP
         health.error(a, cid, exc)
@@ -226,7 +254,7 @@ def view_stage(cases: Sequence[Case], products: Sequence[tuple[Any, MemoryAdapte
     `progress` runs after every finished item (under the stage's lock)."""
     items = [(c, spec, a) for c in cases for spec, a in products
              if not done(c.case_id, a) and store.get(c.case_id, a.name, a.config_label) is None]
-    stats = {"items": len(items), STORED: 0, ERROR: 0, CAP: 0, "not_started": 0}
+    stats = {"items": len(items), STORED: 0, ERROR: 0, CAP: 0, BILLING: 0, "not_started": 0}
     if not items:
         return stats
     workers = max(1, min(int(workers), len(items)))
@@ -241,7 +269,12 @@ def view_stage(cases: Sequence[Case], products: Sequence[tuple[Any, MemoryAdapte
         try:
             while True:
                 with qlock:
-                    if state["stop"] or proxy.cap_reached or state["next"] >= len(items):
+                    if (
+                        state["stop"]
+                        or proxy.cap_reached
+                        or _proxy_billing_flag(proxy)
+                        or state["next"] >= len(items)
+                    ):
                         return
                     case, spec, a = items[state["next"]]
                     state["next"] += 1
@@ -289,9 +322,23 @@ def view_stage(cases: Sequence[Case], products: Sequence[tuple[Any, MemoryAdapte
     stats["not_started"] = len(items) - state["next"]
     if fatal:
         raise fatal[0]
+    if stats[BILLING] or _proxy_billing_flag(proxy):
+        raise BillingHalted(_proxy_billing_detail(proxy) or "memory-side billing/quota halt")
     if stats[CAP] or (stats["not_started"] and proxy.cap_reached):
         raise CapReached(getattr(proxy, "cap_detail", None) or "memory-side call refused at the cap")
     return stats
 
 
-__all__ = ["ViewStore", "ThreadWarnings", "view_stage", "views_path", "PRIVATE", "VIEWS", "MAX_INGEST_WORKERS"]
+__all__ = [
+    "ViewStore",
+    "ThreadWarnings",
+    "view_stage",
+    "views_path",
+    "PRIVATE",
+    "VIEWS",
+    "MAX_INGEST_WORKERS",
+    "STORED",
+    "ERROR",
+    "CAP",
+    "BILLING",
+]

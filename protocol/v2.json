@@ -1,5 +1,5 @@
 {
-  "protocol_sha256": "68af8d8ea25b806618efc7ed9e1517a193ecae5269a1b762cf04ac2fa96c0bb3",
+  "protocol_sha256": "93f71f8968c46e87165de2812422d6252e3dfb0294386f21d40f4ebbdcf478d0",
   "schema": "memory_bench.protocol/1",
   "spec": "protocol/v2.spec.json",
   "steps": {
@@ -327,6 +327,149 @@
         "max_excused_share": 0.05,
         "protocol_step": 10,
         "steps_1_to_9_unchanged": true
+      }
+    },
+    "11": {
+      "files": {
+        "configs/v2/dual_ingest.json": "08f19de40cc5aa4335f166be6d35eb020b379c677765a0e6766e5adafa86f338",
+        "scripts/analyze_dual_ingest.py": "06aa48180de5562c7b5c8d0ef53f9b109cd8f7f767f4c167d4493254f8aa78c6",
+        "scripts/draw_dual_ingest_subset.py": "ab598f1aa8e5224fef78d72f051cd7d81c95580921eacc6a8628e9c890c8bcce",
+        "scripts/run_dual_ingest.py": "94bfe587374c365612cd62351e9863fc98754839680cd78390cdb700fe022a4b"
+      },
+      "frozen_at": "2026-11-28T22:31:14+00:00",
+      "git_commit": "c630c51d9a3f490b30713ac2c65f46efeca01d30",
+      "patterns": [
+        "scripts/draw_dual_ingest_subset.py",
+        "scripts/run_dual_ingest.py",
+        "scripts/analyze_dual_ingest.py",
+        "configs/v2/dual_ingest.json"
+      ],
+      "step_sha256": "440c04818951f5bf1a3a83293a0ad7166b35b1e5815bcb2ab81cf22cc02257fe",
+      "title": "Study 2 dual-ingest 60-case robustness subset, 15-case failure-repeat probe, pass-2 runner and offline analysis",
+      "values": {
+        "budget": 1000,
+        "cache_rule": "fresh store, fresh memory-side cache, fresh decider cache, same pins, same memory-side model",
+        "cap_usd": 8.0,
+        "deciders": [
+          "haiku-5-5",
+          "opencode-deepseek-v4.1-flash",
+          "opencode-glm-5.3-flash",
+          "opencode-minimax-m3",
+          "opencode-qwen3.8-flash"
+        ],
+        "ingest_pass": 2,
+        "ledger": "main",
+        "probe_case_ids": {
+          "graphiti/e25": [
+            "ctab2026112302-0036",
+            "ctab2026112302-0044",
+            "ctab2026112302-0047",
+            "ctab2026112302-0065",
+            "ctab2026112302-0072",
+            "ctab2026112302-0079",
+            "ctab2026112302-0085",
+            "ctab2026112302-0124",
+            "ctab2026112302-0173",
+            "ctab2026112302-0186",
+            "ctab2026112302-0199",
+            "ctab2026112302-0214",
+            "ctab2026112302-0250"
+          ],
+          "mem0/k25": [
+            "ctab2026112302-0025",
+            "ctab2026112302-0110"
+          ]
+        },
+        "probe_overlap_with_subset_60": {
+          "graphiti/e25": [
+            "ctab2026112302-0036",
+            "ctab2026112302-0085",
+            "ctab2026112302-0186"
+          ],
+          "mem0/k25": []
+        },
+        "products": [
+          "mem0/k25",
+          "langmem/c25",
+          "graphiti/e25"
+        ],
+        "protocol_step": 11,
+        "repeats": 3,
+        "seed": 60372066,
+        "seed_source": "secrets.randbelow(2**31)",
+        "status": "exploratory_post_hoc",
+        "steps_1_to_10_unchanged": true,
+        "strata_counts": {
+          "H0": 30,
+          "H1": 6,
+          "H2": 6,
+          "H3": 6,
+          "HU1": 6,
+          "HU2": 6
+        },
+        "subset_case_ids": [
+          "ctab2026112302-0003",
+          "ctab2026112302-0008",
+          "ctab2026112302-0015",
+          "ctab2026112302-0020",
+          "ctab2026112302-0022",
+          "ctab2026112302-0024",
+          "ctab2026112302-0032",
+          "ctab2026112302-0034",
+          "ctab2026112302-0036",
+          "ctab2026112302-0037",
+          "ctab2026112302-0039",
+          "ctab2026112302-0053",
+          "ctab2026112302-0082",
+          "ctab2026112302-0085",
+          "ctab2026112302-0092",
+          "ctab2026112302-0097",
+          "ctab2026112302-0099",
+          "ctab2026112302-0116",
+          "ctab2026112302-0121",
+          "ctab2026112302-0122",
+          "ctab2026112302-0123",
+          "ctab2026112302-0125",
+          "ctab2026112302-0127",
+          "ctab2026112302-0140",
+          "ctab2026112302-0146",
+          "ctab2026112302-0156",
+          "ctab2026112302-0158",
+          "ctab2026112302-0162",
+          "ctab2026112302-0170",
+          "ctab2026112302-0172",
+          "ctab2026112302-0186",
+          "ctab2026112302-0190",
+          "ctab2026112302-0191",
+          "ctab2026112302-0195",
+          "ctab2026112302-0196",
+          "ctab2026112302-0202",
+          "ctab2026112302-0204",
+          "ctab2026112302-0208",
+          "ctab2026112302-0216",
+          "ctab2026112302-0218",
+          "ctab2026112302-0225",
+          "ctab2026112302-0235",
+          "ctab2026112302-0242",
+          "ctab2026112302-0253",
+          "ctab2026112302-0255",
+          "ctab2026112302-0256",
+          "ctab2026112302-0257",
+          "ctab2026112302-0258",
+          "ctab2026112302-0262",
+          "ctab2026112302-0264",
+          "ctab2026112302-0265",
+          "ctab2026112302-0268",
+          "ctab2026112302-0275",
+          "ctab2026112302-0276",
+          "ctab2026112302-0284",
+          "ctab2026112302-0289",
+          "ctab2026112302-0293",
+          "ctab2026112302-0296",
+          "ctab2026112302-0299",
+          "ctab2026112302-0300"
+        ],
+        "subset_size": 60
       }
     },
     "2": {

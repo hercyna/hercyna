@@ -1,0 +1,1811 @@
+{
+  "budget_tokens": 1000,
+  "graphiti_ingest_failure_taxonomy": {
+    "build1": {
+      "all_build_non200_calls": [],
+      "all_hit_16384_4x_retry": true,
+      "cases": [
+        {
+          "case_id": "cv3tabl1296280266-0016",
+          "chat_calls": 5,
+          "finish_reason": "length",
+          "hit_16384_4x_retry": true,
+          "ingest_attempts": 1,
+          "ingest_seconds_total": 146.76,
+          "ingest_warnings_per_attempt": [
+            7
+          ],
+          "mechanism": "H0",
+          "memory_calls": 6,
+          "non200_calls": 0,
+          "parse_error": "TypeError: content is None (reasoning exhausted 16384 completion tokens)",
+          "subclass": "max_tokens_16384_reasoning_exhausted_empty_content",
+          "wasted_usd": 0.011743
+        },
+        {
+          "case_id": "cv3tabl1296280266-0023",
+          "chat_calls": 9,
+          "finish_reason": "length",
+          "hit_16384_4x_retry": true,
+          "ingest_attempts": 1,
+          "ingest_seconds_total": 213.09,
+          "ingest_warnings_per_attempt": [
+            7
+          ],
+          "mechanism": "H3",
+          "memory_calls": 14,
+          "non200_calls": 0,
+          "parse_error": "TypeError: content is None (reasoning exhausted 16384 completion tokens)",
+          "subclass": "max_tokens_16384_reasoning_exhausted_empty_content",
+          "wasted_usd": 0.017366
+        },
+        {
+          "case_id": "cv3tabl1296280266-0102",
+          "chat_calls": 9,
+          "finish_reason": "length",
+          "hit_16384_4x_retry": true,
+          "ingest_attempts": 1,
+          "ingest_seconds_total": 193.42,
+          "ingest_warnings_per_attempt": [
+            7
+          ],
+          "mechanism": "H0",
+          "memory_calls": 14,
+          "non200_calls": 0,
+          "parse_error": "JSONDecodeError: Unterminated string starting at: line 1 column 2550 (char 2549)",
+          "subclass": "max_tokens_16384_truncated_json_decode_error",
+          "wasted_usd": 0.019038
+        },
+        {
+          "case_id": "cv3tabl1296280266-0104",
+          "chat_calls": 13,
+          "finish_reason": "length",
+          "hit_16384_4x_retry": true,
+          "ingest_attempts": 1,
+          "ingest_seconds_total": 224.71,
+          "ingest_warnings_per_attempt": [
+            7
+          ],
+          "mechanism": "H0",
+          "memory_calls": 20,
+          "non200_calls": 0,
+          "parse_error": "TypeError: content is None (reasoning exhausted 16384 completion tokens)",
+          "subclass": "max_tokens_16384_reasoning_exhausted_empty_content",
+          "wasted_usd": 0.019861
+        },
+        {
+          "case_id": "cv3tabl1296280266-0180",
+          "chat_calls": 5,
+          "finish_reason": "length",
+          "hit_16384_4x_retry": true,
+          "ingest_attempts": 1,
+          "ingest_seconds_total": 121.84,
+          "ingest_warnings_per_attempt": [
+            7
+          ],
+          "mechanism": "H1",
+          "memory_calls": 6,
+          "non200_calls": 0,
+          "parse_error": "TypeError: content is None (reasoning exhausted 16384 completion tokens)",
+          "subclass": "max_tokens_16384_reasoning_exhausted_empty_content",
+          "wasted_usd": 0.011604
+        },
+        {
+          "case_id": "cv3tabl1296280266-0196",
+          "chat_calls": 22,
+          "finish_reason": "length",
+          "hit_16384_4x_retry": true,
+          "ingest_attempts": 1,
+          "ingest_seconds_total": 270.9,
+          "ingest_warnings_per_attempt": [
+            7
+          ],
+          "mechanism": "H0",
+          "memory_calls": 36,
+          "non200_calls": 0,
+          "parse_error": "TypeError: content is None (reasoning exhausted 16384 completion tokens)",
+          "subclass": "max_tokens_16384_reasoning_exhausted_empty_content",
+          "wasted_usd": 0.026554
+        },
+        {
+          "case_id": "cv3tabl1296280266-0207",
+          "chat_calls": 5,
+          "finish_reason": "length",
+          "hit_16384_4x_retry": true,
+          "ingest_attempts": 1,
+          "ingest_seconds_total": 131.27,
+          "ingest_warnings_per_attempt": [
+            7
+          ],
+          "mechanism": "H0",
+          "memory_calls": 6,
+          "non200_calls": 0,
+          "parse_error": "TypeError: content is None (reasoning exhausted 16384 completion tokens)",
+          "subclass": "max_tokens_16384_reasoning_exhausted_empty_content",
+          "wasted_usd": 0.01108
+        },
+        {
+          "case_id": "cv3tabl1296280266-0208",
+          "chat_calls": 11,
+          "finish_reason": "length",
+          "hit_16384_4x_retry": true,
+          "ingest_attempts": 1,
+          "ingest_seconds_total": 215.63,
+          "ingest_warnings_per_attempt": [
+            7
+          ],
+          "mechanism": "HU1",
+          "memory_calls": 16,
+          "non200_calls": 0,
+          "parse_error": "TypeError: content is None (reasoning exhausted 16384 completion tokens)",
+          "subclass": "max_tokens_16384_reasoning_exhausted_empty_content",
+          "wasted_usd": 0.020159
+        },
+        {
+          "case_id": "cv3tabl1296280266-0209",
+          "chat_calls": 24,
+          "finish_reason": "length",
+          "hit_16384_4x_retry": true,
+          "ingest_attempts": 1,
+          "ingest_seconds_total": 351.54,
+          "ingest_warnings_per_attempt": [
+            7
+          ],
+          "mechanism": "H0",
+          "memory_calls": 38,
+          "non200_calls": 0,
+          "parse_error": "JSONDecodeError: Unterminated string starting at: line 1 column 1064 (char 1063)",
+          "subclass": "max_tokens_16384_truncated_json_decode_error",
+          "wasted_usd": 0.03887
+        },
+        {
+          "case_id": "cv3tabl1296280266-0221",
+          "chat_calls": 9,
+          "finish_reason": "length",
+          "hit_16384_4x_retry": true,
+          "ingest_attempts": 1,
+          "ingest_seconds_total": 167.31,
+          "ingest_warnings_per_attempt": [
+            7
+          ],
+          "mechanism": "H1",
+          "memory_calls": 14,
+          "non200_calls": 0,
+          "parse_error": "JSONDecodeError: Unterminated string starting at: line 1 column 2455 (char 2454)",
+          "subclass": "max_tokens_16384_truncated_json_decode_error",
+          "wasted_usd": 0.015962
+        },
+        {
+          "case_id": "cv3tabl1296280266-0234",
+          "chat_calls": 20,
+          "finish_reason": "length",
+          "hit_16384_4x_retry": true,
+          "ingest_attempts": 1,
+          "ingest_seconds_total": 289.63,
+          "ingest_warnings_per_attempt": [
+            7
+          ],
+          "mechanism": "H0",
+          "memory_calls": 31,
+          "non200_calls": 0,
+          "parse_error": "JSONDecodeError: Unterminated string starting at: line 1 column 338 (char 337)",
+          "subclass": "max_tokens_16384_truncated_json_decode_error",
+          "wasted_usd": 0.032357
+        },
+        {
+          "case_id": "cv3tabl1296280266-0246",
+          "chat_calls": 16,
+          "finish_reason": "length",
+          "hit_16384_4x_retry": true,
+          "ingest_attempts": 1,
+          "ingest_seconds_total": 215.41,
+          "ingest_warnings_per_attempt": [
+            7
+          ],
+          "mechanism": "H0",
+          "memory_calls": 25,
+          "non200_calls": 0,
+          "parse_error": "TypeError: content is None (reasoning exhausted 16384 completion tokens)",
+          "subclass": "max_tokens_16384_reasoning_exhausted_empty_content",
+          "wasted_usd": 0.022279
+        },
+        {
+          "case_id": "cv3tabl1296280266-0258",
+          "chat_calls": 15,
+          "finish_reason": "length",
+          "hit_16384_4x_retry": true,
+          "ingest_attempts": 1,
+          "ingest_seconds_total": 217.17,
+          "ingest_warnings_per_attempt": [
+            7
+          ],
+          "mechanism": "H3",
+          "memory_calls": 25,
+          "non200_calls": 0,
+          "parse_error": "JSONDecodeError: Unterminated string starting at: line 1 column 236 (char 235)",
+          "subclass": "max_tokens_16384_truncated_json_decode_error",
+          "wasted_usd": 0.023255
+        }
+      ],
+      "failure_rate": 0.043333,
+      "health_last_error": {
+        "at": "2026-12-01T14:14:06+00:00",
+        "case_id": "cv3tabl1296280266-0258",
+        "error": "JSONDecodeError: Unterminated string starting at: line 1 column 236 (char 235)"
+      },
+      "health_product_warnings": {
+        "by_logger": {
+          "graphiti_core.llm_client.client": 39,
+          "graphiti_core.llm_client.openai_generic_client": 52,
+          "graphiti_core.utils.maintenance.edge_operations": 5
+        },
+        "total": 96
+      },
+      "ingest_errors_json_populated_entries": 0,
+      "ingest_errors_json_present": false,
+      "mechanism_counts": {
+        "H0": 8,
+        "H1": 2,
+        "H3": 2,
+        "HU1": 1
+      },
+      "n_completed": 287,
+      "n_failed": 13,
+      "n_failed_with_http_non200": 0,
+      "n_hit_16384_4x_retry": 13,
+      "subclass_counts": {
+        "max_tokens_16384_reasoning_exhausted_empty_content": 8,
+        "max_tokens_16384_truncated_json_decode_error": 5
+      },
+      "wasted_ingest_seconds_mean": 212.21,
+      "wasted_ingest_seconds_total": 2758.67,
+      "wasted_memory_calls_total": 251,
+      "wasted_usd_total": 0.270128
+    },
+    "build2": {
+      "all_build_non200_calls": [
+        {
+          "case_id": "cv3tabl1296280266-0197",
+          "recovered": true,
+          "route": "embeddings",
+          "status": 402
+        }
+      ],
+      "all_hit_16384_4x_retry": true,
+      "cases": [
+        {
+          "case_id": "cv3tabl1296280266-0014",
+          "chat_calls": 10,
+          "finish_reason": null,
+          "hit_16384_4x_retry": true,
+          "ingest_attempts": 2,
+          "ingest_seconds_total": 200.79,
+          "ingest_warnings_per_attempt": [
+            7,
+            7
+          ],
+          "mechanism": "H1",
+          "memory_calls": 12,
+          "non200_calls": 0,
+          "parse_error": null,
+          "subclass": "max_tokens_16384_4x_retry_output_cap",
+          "wasted_usd": 0.012756
+        },
+        {
+          "case_id": "cv3tabl1296280266-0015",
+          "chat_calls": 48,
+          "finish_reason": null,
+          "hit_16384_4x_retry": true,
+          "ingest_attempts": 2,
+          "ingest_seconds_total": 400.05,
+          "ingest_warnings_per_attempt": [
+            7,
+            7
+          ],
+          "mechanism": "H3",
+          "memory_calls": 78,
+          "non200_calls": 0,
+          "parse_error": null,
+          "subclass": "max_tokens_16384_4x_retry_output_cap",
+          "wasted_usd": 0.036881
+        },
+        {
+          "case_id": "cv3tabl1296280266-0038",
+          "chat_calls": 32,
+          "finish_reason": null,
+          "hit_16384_4x_retry": true,
+          "ingest_attempts": 2,
+          "ingest_seconds_total": 334.84,
+          "ingest_warnings_per_attempt": [
+            7,
+            7
+          ],
+          "mechanism": "HU2",
+          "memory_calls": 52,
+          "non200_calls": 0,
+          "parse_error": null,
+          "subclass": "max_tokens_16384_4x_retry_output_cap",
+          "wasted_usd": 0.028069
+        },
+        {
+          "case_id": "cv3tabl1296280266-0047",
+          "chat_calls": 18,
+          "finish_reason": null,
+          "hit_16384_4x_retry": true,
+          "ingest_attempts": 2,
+          "ingest_seconds_total": 246.21,
+          "ingest_warnings_per_attempt": [
+            7,
+            7
+          ],
+          "mechanism": "H2",
+          "memory_calls": 28,
+          "non200_calls": 0,
+          "parse_error": null,
+          "subclass": "max_tokens_16384_4x_retry_output_cap",
+          "wasted_usd": 0.016727
+        },
+        {
+          "case_id": "cv3tabl1296280266-0051",
+          "chat_calls": 18,
+          "finish_reason": null,
+          "hit_16384_4x_retry": true,
+          "ingest_attempts": 2,
+          "ingest_seconds_total": 256.4,
+          "ingest_warnings_per_attempt": [
+            7,
+            7
+          ],
+          "mechanism": "H3",
+          "memory_calls": 28,
+          "non200_calls": 0,
+          "parse_error": null,
+          "subclass": "max_tokens_16384_4x_retry_output_cap",
+          "wasted_usd": 0.018575
+        },
+        {
+          "case_id": "cv3tabl1296280266-0064",
+          "chat_calls": 34,
+          "finish_reason": null,
+          "hit_16384_4x_retry": true,
+          "ingest_attempts": 2,
+          "ingest_seconds_total": 254.92,
+          "ingest_warnings_per_attempt": [
+            7,
+            7
+          ],
+          "mechanism": "HU2",
+          "memory_calls": 52,
+          "non200_calls": 0,
+          "parse_error": null,
+          "subclass": "max_tokens_16384_4x_retry_output_cap",
+          "wasted_usd": 0.022164
+        },
+        {
+          "case_id": "cv3tabl1296280266-0079",
+          "chat_calls": 10,
+          "finish_reason": null,
+          "hit_16384_4x_retry": true,
+          "ingest_attempts": 2,
+          "ingest_seconds_total": 174.48,
+          "ingest_warnings_per_attempt": [
+            7,
+            7
+          ],
+          "mechanism": "H2",
+          "memory_calls": 12,
+          "non200_calls": 0,
+          "parse_error": null,
+          "subclass": "max_tokens_16384_4x_retry_output_cap",
+          "wasted_usd": 0.010284
+        },
+        {
+          "case_id": "cv3tabl1296280266-0106",
+          "chat_calls": 10,
+          "finish_reason": null,
+          "hit_16384_4x_retry": true,
+          "ingest_attempts": 2,
+          "ingest_seconds_total": 192.84,
+          "ingest_warnings_per_attempt": [
+            7,
+            7
+          ],
+          "mechanism": "H1",
+          "memory_calls": 12,
+          "non200_calls": 0,
+          "parse_error": null,
+          "subclass": "max_tokens_16384_4x_retry_output_cap",
+          "wasted_usd": 0.011228
+        },
+        {
+          "case_id": "cv3tabl1296280266-0114",
+          "chat_calls": 34,
+          "finish_reason": null,
+          "hit_16384_4x_retry": true,
+          "ingest_attempts": 2,
+          "ingest_seconds_total": 294.96,
+          "ingest_warnings_per_attempt": [
+            7,
+            7
+          ],
+          "mechanism": "H2",
+          "memory_calls": 56,
+          "non200_calls": 0,
+          "parse_error": null,
+          "subclass": "max_tokens_16384_4x_retry_output_cap",
+          "wasted_usd": 0.023646
+        },
+        {
+          "case_id": "cv3tabl1296280266-0115",
+          "chat_calls": 18,
+          "finish_reason": null,
+          "hit_16384_4x_retry": true,
+          "ingest_attempts": 2,
+          "ingest_seconds_total": 242.27,
+          "ingest_warnings_per_attempt": [
+            7,
+            7
+          ],
+          "mechanism": "H2",
+          "memory_calls": 28,
+          "non200_calls": 0,
+          "parse_error": null,
+          "subclass": "max_tokens_16384_4x_retry_output_cap",
+          "wasted_usd": 0.016468
+        },
+        {
+          "case_id": "cv3tabl1296280266-0233",
+          "chat_calls": 5,
+          "finish_reason": null,
+          "hit_16384_4x_retry": true,
+          "ingest_attempts": 1,
+          "ingest_seconds_total": 154.67,
+          "ingest_warnings_per_attempt": [
+            7
+          ],
+          "mechanism": "H0",
+          "memory_calls": 6,
+          "non200_calls": 0,
+          "parse_error": null,
+          "subclass": "max_tokens_16384_4x_retry_output_cap",
+          "wasted_usd": 0.011266
+        },
+        {
+          "case_id": "cv3tabl1296280266-0245",
+          "chat_calls": 20,
+          "finish_reason": null,
+          "hit_16384_4x_retry": true,
+          "ingest_attempts": 1,
+          "ingest_seconds_total": 313.09,
+          "ingest_warnings_per_attempt": [
+            7
+          ],
+          "mechanism": "H0",
+          "memory_calls": 32,
+          "non200_calls": 0,
+          "parse_error": null,
+          "subclass": "max_tokens_16384_4x_retry_output_cap",
+          "wasted_usd": 0.033062
+        },
+        {
+          "case_id": "cv3tabl1296280266-0268",
+          "chat_calls": 13,
+          "finish_reason": null,
+          "hit_16384_4x_retry": true,
+          "ingest_attempts": 1,
+          "ingest_seconds_total": 231.77,
+          "ingest_warnings_per_attempt": [
+            7
+          ],
+          "mechanism": "H0",
+          "memory_calls": 23,
+          "non200_calls": 0,
+          "parse_error": null,
+          "subclass": "max_tokens_16384_4x_retry_output_cap",
+          "wasted_usd": 0.021041
+        },
+        {
+          "case_id": "cv3tabl1296280266-0274",
+          "chat_calls": 9,
+          "finish_reason": null,
+          "hit_16384_4x_retry": true,
+          "ingest_attempts": 1,
+          "ingest_seconds_total": 214.5,
+          "ingest_warnings_per_attempt": [
+            7
+          ],
+          "mechanism": "H0",
+          "memory_calls": 12,
+          "non200_calls": 0,
+          "parse_error": null,
+          "subclass": "max_tokens_16384_4x_retry_output_cap",
+          "wasted_usd": 0.018652
+        }
+      ],
+      "failure_rate": 0.046667,
+      "health_last_error": {
+        "at": "2026-12-03T19:16:55+00:00",
+        "case_id": "cv3tabl1296280266-0274",
+        "error": "JSONDecodeError: Unterminated string starting at: line 1 column 602 (char 601)"
+      },
+      "health_product_warnings": {
+        "by_logger": {
+          "graphiti_core.llm_client.client": 42,
+          "graphiti_core.llm_client.openai_generic_client": 56,
+          "graphiti_core.utils.maintenance.edge_operations": 1
+        },
+        "total": 99
+      },
+      "ingest_errors_json_populated_entries": 0,
+      "ingest_errors_json_present": true,
+      "mechanism_counts": {
+        "H0": 4,
+        "H1": 2,
+        "H2": 4,
+        "H3": 2,
+        "HU2": 2
+      },
+      "n_completed": 286,
+      "n_failed": 14,
+      "n_failed_with_http_non200": 0,
+      "n_hit_16384_4x_retry": 14,
+      "subclass_counts": {
+        "max_tokens_16384_4x_retry_output_cap": 14
+      },
+      "wasted_ingest_seconds_mean": 250.84,
+      "wasted_ingest_seconds_total": 3511.8,
+      "wasted_memory_calls_total": 431,
+      "wasted_usd_total": 0.280819
+    },
+    "summary": {
+      "build1_cache_exact_split": {
+        "max_tokens_16384_reasoning_exhausted_empty_content": 8,
+        "max_tokens_16384_truncated_json_decode_error": 5
+      },
+      "build1_failed": 13,
+      "build2_failed": 14,
+      "overlap_case_ids": [],
+      "overlap_count": 0,
+      "root_cause": "100% (27/27) of Graphiti ingest failures across Build 1 (13) and Build 2 (14) occurred when Graphiti's internal JSON extraction/dedup prompt hit the 16,384 completion-token ceiling (HTTP 200, finish_reason='length') four consecutive times on the same request, exhausting Graphiti's 4-attempt retry loop (emitting 7 warnings per attempt: 3 llm_client + 4 openai_generic_client). Zero failed cases had HTTP/transport errors. Zero cases failed in both builds (stochastic length blowup).",
+      "total_failed_across_both_builds": 27,
+      "wasted_ingest_seconds_both_builds": 6270.47,
+      "wasted_usd_both_builds": 0.550947
+    }
+  },
+  "latency": {
+    "build1": {
+      "bm25": {
+        "ingest": {
+          "max_ms": 0.002,
+          "mean_ms": 0.0,
+          "mean_s": 0.0,
+          "min_ms": 0.0,
+          "n": 300,
+          "p50_ms": 0.0,
+          "p50_s": 0.0,
+          "p95_ms": 0.001,
+          "p95_s": 0.0,
+          "total_s": 0.0
+        },
+        "retrieve": {
+          "max_ms": 1.546,
+          "mean_ms": 0.807,
+          "mean_s": 0.0008,
+          "min_ms": 0.353,
+          "n": 300,
+          "p50_ms": 0.768,
+          "p50_s": 0.0008,
+          "p95_ms": 1.319,
+          "p95_s": 0.0013,
+          "total_s": 0.24
+        },
+        "source": "results/v3/table/chat_agent/haiku-5-5/bm25/timings.jsonl"
+      },
+      "dense_raw": {
+        "ingest": {
+          "max_ms": 8263.402,
+          "mean_ms": 2951.934,
+          "mean_s": 2.9519,
+          "min_ms": 889.211,
+          "n": 300,
+          "p50_ms": 2720.502,
+          "p50_s": 2.7205,
+          "p95_ms": 4965.231,
+          "p95_s": 4.9652,
+          "total_s": 885.58
+        },
+        "retrieve": {
+          "max_ms": 2532.326,
+          "mean_ms": 424.864,
+          "mean_s": 0.4249,
+          "min_ms": 2.083,
+          "n": 300,
+          "p50_ms": 368.672,
+          "p50_s": 0.3687,
+          "p95_ms": 957.758,
+          "p95_s": 0.9578,
+          "total_s": 127.46
+        },
+        "source": "results/v3/table/chat_agent/haiku-5-5/dense_raw/timings.jsonl"
+      },
+      "empty": {
+        "ingest": {
+          "max_ms": 0.001,
+          "mean_ms": 0.0,
+          "mean_s": 0.0,
+          "min_ms": 0.0,
+          "n": 300,
+          "p50_ms": 0.0,
+          "p50_s": 0.0,
+          "p95_ms": 0.001,
+          "p95_s": 0.0,
+          "total_s": 0.0
+        },
+        "retrieve": {
+          "max_ms": 0.029,
+          "mean_ms": 0.008,
+          "mean_s": 0.0,
+          "min_ms": 0.003,
+          "n": 300,
+          "p50_ms": 0.007,
+          "p50_s": 0.0,
+          "p95_ms": 0.011,
+          "p95_s": 0.0,
+          "total_s": 0.0
+        },
+        "source": "results/v3/table/chat_agent/haiku-5-5/empty/timings.jsonl"
+      },
+      "full": {
+        "ingest": {
+          "max_ms": 0.011,
+          "mean_ms": 0.001,
+          "mean_s": 0.0,
+          "min_ms": 0.0,
+          "n": 300,
+          "p50_ms": 0.001,
+          "p50_s": 0.0,
+          "p95_ms": 0.003,
+          "p95_s": 0.0,
+          "total_s": 0.0
+        },
+        "retrieve": {
+          "max_ms": 0.126,
+          "mean_ms": 0.032,
+          "mean_s": 0.0,
+          "min_ms": 0.012,
+          "n": 300,
+          "p50_ms": 0.031,
+          "p50_s": 0.0,
+          "p95_ms": 0.046,
+          "p95_s": 0.0,
+          "total_s": 0.01
+        },
+        "source": "results/v3/table/chat_agent/haiku-5-5/bm25/timings.jsonl"
+      },
+      "graphiti": {
+        "ingest": {
+          "max_ms": 507360.68,
+          "mean_ms": 227471.899,
+          "mean_s": 227.4719,
+          "min_ms": 65377.707,
+          "n": 287,
+          "p50_ms": 221832.988,
+          "p50_s": 221.833,
+          "p95_ms": 416763.249,
+          "p95_s": 416.7632,
+          "total_s": 65284.43
+        },
+        "ingest_failed_cases": {
+          "max_ms": 351543.628,
+          "mean_ms": 212205.12,
+          "mean_s": 212.2051,
+          "min_ms": 121835.759,
+          "n": 13,
+          "p50_ms": 215407.786,
+          "p50_s": 215.4078,
+          "p95_ms": 314393.751,
+          "p95_s": 314.3938,
+          "total_s": 2758.67
+        },
+        "retrieve": {
+          "max_ms": 2827.785,
+          "mean_ms": 573.73,
+          "mean_s": 0.5737,
+          "min_ms": 14.064,
+          "n": 287,
+          "p50_ms": 442.486,
+          "p50_s": 0.4425,
+          "p95_ms": 1501.953,
+          "p95_s": 1.502,
+          "total_s": 164.66
+        },
+        "source": "results/v3/table/chat_agent/_view_builds/graphiti/timings.jsonl"
+      },
+      "hybrid_bm25_dense": {
+        "ingest": {
+          "max_ms": 132.32,
+          "mean_ms": 75.208,
+          "mean_s": 0.0752,
+          "min_ms": 24.798,
+          "n": 300,
+          "p50_ms": 74.897,
+          "p50_s": 0.0749,
+          "p95_ms": 117.266,
+          "p95_s": 0.1173,
+          "total_s": 22.56
+        },
+        "retrieve": {
+          "max_ms": 29.433,
+          "mean_ms": 11.465,
+          "mean_s": 0.0115,
+          "min_ms": 2.976,
+          "n": 300,
+          "p50_ms": 11.466,
+          "p50_s": 0.0115,
+          "p95_ms": 20.784,
+          "p95_s": 0.0208,
+          "total_s": 3.44
+        },
+        "source": "results/v3/table/chat_agent/haiku-5-5/hybrid_bm25_dense/timings.jsonl"
+      },
+      "langmem": {
+        "ingest": {
+          "max_ms": 270959.483,
+          "mean_ms": 124572.591,
+          "mean_s": 124.5726,
+          "min_ms": 37779.908,
+          "n": 300,
+          "p50_ms": 113368.242,
+          "p50_s": 113.3682,
+          "p95_ms": 226000.977,
+          "p95_s": 226.001,
+          "total_s": 37371.78
+        },
+        "ingest_failed_cases": {
+          "max_ms": null,
+          "mean_ms": null,
+          "mean_s": null,
+          "min_ms": null,
+          "n": 0,
+          "p50_ms": null,
+          "p50_s": null,
+          "p95_ms": null,
+          "p95_s": null,
+          "total_s": 0.0
+        },
+        "retrieve": {
+          "max_ms": 8762.718,
+          "mean_ms": 561.239,
+          "mean_s": 0.5612,
+          "min_ms": 1.58,
+          "n": 300,
+          "p50_ms": 392.95,
+          "p50_s": 0.3929,
+          "p95_ms": 1611.231,
+          "p95_s": 1.6112,
+          "total_s": 168.37
+        },
+        "source": "results/v3/table/chat_agent/_view_builds/langmem/timings.jsonl"
+      },
+      "mem0": {
+        "ingest": {
+          "max_ms": 296193.105,
+          "mean_ms": 122549.836,
+          "mean_s": 122.5498,
+          "min_ms": 35880.967,
+          "n": 300,
+          "p50_ms": 118006.011,
+          "p50_s": 118.006,
+          "p95_ms": 217389.503,
+          "p95_s": 217.3895,
+          "total_s": 36764.95
+        },
+        "ingest_failed_cases": {
+          "max_ms": null,
+          "mean_ms": null,
+          "mean_s": null,
+          "min_ms": null,
+          "n": 0,
+          "p50_ms": null,
+          "p50_s": null,
+          "p95_ms": null,
+          "p95_s": null,
+          "total_s": 0.0
+        },
+        "retrieve": {
+          "max_ms": 4591.145,
+          "mean_ms": 455.091,
+          "mean_s": 0.4551,
+          "min_ms": 3.22,
+          "n": 300,
+          "p50_ms": 398.182,
+          "p50_s": 0.3982,
+          "p95_ms": 970.684,
+          "p95_s": 0.9707,
+          "total_s": 136.53
+        },
+        "source": "results/v3/table/chat_agent/_view_builds/mem0/timings.jsonl"
+      },
+      "recent": {
+        "ingest": {
+          "max_ms": 0.001,
+          "mean_ms": 0.0,
+          "mean_s": 0.0,
+          "min_ms": 0.0,
+          "n": 300,
+          "p50_ms": 0.0,
+          "p50_s": 0.0,
+          "p95_ms": 0.001,
+          "p95_s": 0.0,
+          "total_s": 0.0
+        },
+        "retrieve": {
+          "max_ms": 0.035,
+          "mean_ms": 0.021,
+          "mean_s": 0.0,
+          "min_ms": 0.013,
+          "n": 300,
+          "p50_ms": 0.02,
+          "p50_s": 0.0,
+          "p95_ms": 0.027,
+          "p95_s": 0.0,
+          "total_s": 0.01
+        },
+        "source": "results/v3/table/chat_agent/haiku-5-5/recent/timings.jsonl"
+      }
+    },
+    "build2": {
+      "graphiti": {
+        "ingest": {
+          "max_ms": 552473.651,
+          "mean_ms": 232040.913,
+          "mean_s": 232.0409,
+          "min_ms": 53255.524,
+          "n": 286,
+          "p50_ms": 218106.913,
+          "p50_s": 218.1069,
+          "p95_ms": 399300.761,
+          "p95_s": 399.3008,
+          "total_s": 66363.7
+        },
+        "ingest_failed_attempts": {
+          "max_ms": 352495.041,
+          "mean_ms": 146324.979,
+          "mean_s": 146.325,
+          "min_ms": 26636.128,
+          "n": 24,
+          "p50_ms": 151832.736,
+          "p50_s": 151.8327,
+          "p95_ms": 311179.309,
+          "p95_s": 311.1793,
+          "total_s": 3511.8
+        },
+        "retrieve": {
+          "max_ms": 1268.965,
+          "mean_ms": 317.374,
+          "mean_s": 0.3174,
+          "min_ms": 18.637,
+          "n": 286,
+          "p50_ms": 329.185,
+          "p50_s": 0.3292,
+          "p95_ms": 480.646,
+          "p95_s": 0.4806,
+          "total_s": 90.77
+        },
+        "source": "results/v3/build2/chat_agent/_view_builds/graphiti/timings.jsonl"
+      },
+      "langmem": {
+        "ingest": {
+          "max_ms": 293179.045,
+          "mean_ms": 127746.548,
+          "mean_s": 127.7465,
+          "min_ms": 37314.868,
+          "n": 300,
+          "p50_ms": 120952.746,
+          "p50_s": 120.9527,
+          "p95_ms": 227972.322,
+          "p95_s": 227.9723,
+          "total_s": 38323.96
+        },
+        "ingest_failed_attempts": {
+          "max_ms": null,
+          "mean_ms": null,
+          "mean_s": null,
+          "min_ms": null,
+          "n": 0,
+          "p50_ms": null,
+          "p50_s": null,
+          "p95_ms": null,
+          "p95_s": null,
+          "total_s": 0.0
+        },
+        "retrieve": {
+          "max_ms": 3827.92,
+          "mean_ms": 469.08,
+          "mean_s": 0.4691,
+          "min_ms": 1.765,
+          "n": 300,
+          "p50_ms": 345.475,
+          "p50_s": 0.3455,
+          "p95_ms": 1403.103,
+          "p95_s": 1.4031,
+          "total_s": 140.72
+        },
+        "source": "results/v3/build2/chat_agent/_view_builds/langmem/timings.jsonl"
+      },
+      "mem0": {
+        "ingest": {
+          "max_ms": 297167.924,
+          "mean_ms": 133220.763,
+          "mean_s": 133.2208,
+          "min_ms": 6838.115,
+          "n": 300,
+          "p50_ms": 125769.154,
+          "p50_s": 125.7692,
+          "p95_ms": 232958.367,
+          "p95_s": 232.9584,
+          "total_s": 39966.23
+        },
+        "ingest_failed_attempts": {
+          "max_ms": null,
+          "mean_ms": null,
+          "mean_s": null,
+          "min_ms": null,
+          "n": 0,
+          "p50_ms": null,
+          "p50_s": null,
+          "p95_ms": null,
+          "p95_s": null,
+          "total_s": 0.0
+        },
+        "retrieve": {
+          "max_ms": 2504.924,
+          "mean_ms": 444.08,
+          "mean_s": 0.4441,
+          "min_ms": 4.383,
+          "n": 300,
+          "p50_ms": 363.258,
+          "p50_s": 0.3633,
+          "p95_ms": 1055.979,
+          "p95_s": 1.056,
+          "total_s": 133.22
+        },
+        "source": "results/v3/build2/chat_agent/_view_builds/mem0/timings.jsonl"
+      }
+    }
+  },
+  "memory_token_amplification": {
+    "build1": {
+      "bm25": {
+        "by_phase": {},
+        "cached_calls": 0,
+        "chat_calls": 0,
+        "chat_input_tokens": 0,
+        "chat_output_tokens": 0,
+        "chat_total_tokens": 0,
+        "embed_calls": 0,
+        "embed_input_tokens": 0,
+        "live_calls": 0,
+        "mean_calls_per_case": 0.0,
+        "mean_tokens_per_case": 0.0,
+        "n_cases_attempted": 300,
+        "paid_usd": 0.0,
+        "raw_history_tokens_total": 1836279,
+        "source": "deterministic_local_zero_memory_calls",
+        "token_amplification_chat_vs_raw": 0.0,
+        "token_amplification_embed_vs_raw": 0.0,
+        "token_amplification_total_vs_raw": 0.0,
+        "total_calls": 0,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "total_tokens": 0
+      },
+      "dense_raw": {
+        "by_phase": {
+          "ingest": {
+            "calls": 674,
+            "input_tokens": 1097449,
+            "output_tokens": 0,
+            "total_tokens": 1097449,
+            "usd": 0.010978
+          },
+          "retrieve": {
+            "calls": 300,
+            "input_tokens": 12509,
+            "output_tokens": 0,
+            "total_tokens": 12509,
+            "usd": 3.9e-05
+          }
+        },
+        "cached_calls": 51,
+        "chat_calls": 0,
+        "chat_input_tokens": 0,
+        "chat_output_tokens": 0,
+        "chat_total_tokens": 0,
+        "embed_calls": 974,
+        "embed_input_tokens": 1109958,
+        "live_calls": 923,
+        "mean_calls_per_case": 3.25,
+        "mean_tokens_per_case": 3699.9,
+        "n_cases_attempted": 300,
+        "paid_usd": 0.011017,
+        "raw_history_tokens_total": 1836279,
+        "source": "results/v3/table/chat_agent/haiku-5-5/dense_raw/memory_calls.jsonl",
+        "token_amplification_chat_vs_raw": 0.0,
+        "token_amplification_embed_vs_raw": 0.604,
+        "token_amplification_total_vs_raw": 0.604,
+        "total_calls": 974,
+        "total_input_tokens": 1109958,
+        "total_output_tokens": 0,
+        "total_tokens": 1109958
+      },
+      "empty": {
+        "by_phase": {},
+        "cached_calls": 0,
+        "chat_calls": 0,
+        "chat_input_tokens": 0,
+        "chat_output_tokens": 0,
+        "chat_total_tokens": 0,
+        "embed_calls": 0,
+        "embed_input_tokens": 0,
+        "live_calls": 0,
+        "mean_calls_per_case": 0.0,
+        "mean_tokens_per_case": 0.0,
+        "n_cases_attempted": 300,
+        "paid_usd": 0.0,
+        "raw_history_tokens_total": 1836279,
+        "source": "deterministic_local_zero_memory_calls",
+        "token_amplification_chat_vs_raw": 0.0,
+        "token_amplification_embed_vs_raw": 0.0,
+        "token_amplification_total_vs_raw": 0.0,
+        "total_calls": 0,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "total_tokens": 0
+      },
+      "full": {
+        "by_phase": {},
+        "cached_calls": 0,
+        "chat_calls": 0,
+        "chat_input_tokens": 0,
+        "chat_output_tokens": 0,
+        "chat_total_tokens": 0,
+        "embed_calls": 0,
+        "embed_input_tokens": 0,
+        "live_calls": 0,
+        "mean_calls_per_case": 0.0,
+        "mean_tokens_per_case": 0.0,
+        "n_cases_attempted": 300,
+        "paid_usd": 0.0,
+        "raw_history_tokens_total": 1836279,
+        "source": "deterministic_local_zero_memory_calls",
+        "token_amplification_chat_vs_raw": 0.0,
+        "token_amplification_embed_vs_raw": 0.0,
+        "token_amplification_total_vs_raw": 0.0,
+        "total_calls": 0,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "total_tokens": 0
+      },
+      "graphiti": {
+        "by_phase": {
+          "ingest": {
+            "calls": 13403,
+            "input_tokens": 21996117,
+            "output_tokens": 14470544,
+            "total_tokens": 36466661,
+            "usd": 9.205338
+          },
+          "retrieve": {
+            "calls": 287,
+            "input_tokens": 11970,
+            "output_tokens": 0,
+            "total_tokens": 11970,
+            "usd": 3.8e-05
+          }
+        },
+        "cached_calls": 1418,
+        "chat_calls": 8045,
+        "chat_input_tokens": 21524150,
+        "chat_output_tokens": 14470544,
+        "chat_total_tokens": 35994694,
+        "embed_calls": 5645,
+        "embed_input_tokens": 483937,
+        "live_calls": 12272,
+        "mean_calls_per_case": 45.63,
+        "mean_tokens_per_case": 121595.4,
+        "n_cases_attempted": 300,
+        "paid_usd": 9.205376,
+        "raw_history_tokens_total": 1836279,
+        "source": "results/v3/table/chat_agent/_view_builds/graphiti/memory_calls.jsonl",
+        "token_amplification_chat_vs_raw": 19.602,
+        "token_amplification_embed_vs_raw": 0.264,
+        "token_amplification_total_vs_raw": 19.866,
+        "total_calls": 13690,
+        "total_input_tokens": 22008087,
+        "total_output_tokens": 14470544,
+        "total_tokens": 36478631
+      },
+      "hybrid_bm25_dense": {
+        "by_phase": {
+          "ingest": {
+            "calls": 674,
+            "input_tokens": 1097449,
+            "output_tokens": 0,
+            "total_tokens": 1097449,
+            "usd": 0.0
+          },
+          "retrieve": {
+            "calls": 300,
+            "input_tokens": 12509,
+            "output_tokens": 0,
+            "total_tokens": 12509,
+            "usd": 0.0
+          }
+        },
+        "cached_calls": 974,
+        "chat_calls": 0,
+        "chat_input_tokens": 0,
+        "chat_output_tokens": 0,
+        "chat_total_tokens": 0,
+        "embed_calls": 974,
+        "embed_input_tokens": 1109958,
+        "live_calls": 0,
+        "mean_calls_per_case": 3.25,
+        "mean_tokens_per_case": 3699.9,
+        "n_cases_attempted": 300,
+        "paid_usd": 0.0,
+        "raw_history_tokens_total": 1836279,
+        "source": "results/v3/table/chat_agent/haiku-5-5/hybrid_bm25_dense/memory_calls.jsonl",
+        "token_amplification_chat_vs_raw": 0.0,
+        "token_amplification_embed_vs_raw": 0.604,
+        "token_amplification_total_vs_raw": 0.604,
+        "total_calls": 974,
+        "total_input_tokens": 1109958,
+        "total_output_tokens": 0,
+        "total_tokens": 1109958
+      },
+      "langmem": {
+        "by_phase": {
+          "ingest": {
+            "calls": 13712,
+            "input_tokens": 6692864,
+            "output_tokens": 7711300,
+            "total_tokens": 14404164,
+            "usd": 4.29827
+          },
+          "retrieve": {
+            "calls": 300,
+            "input_tokens": 12509,
+            "output_tokens": 0,
+            "total_tokens": 12509,
+            "usd": 3.9e-05
+          }
+        },
+        "cached_calls": 1637,
+        "chat_calls": 1565,
+        "chat_input_tokens": 4827142,
+        "chat_output_tokens": 7711300,
+        "chat_total_tokens": 12538442,
+        "embed_calls": 12447,
+        "embed_input_tokens": 1878231,
+        "live_calls": 12375,
+        "mean_calls_per_case": 46.71,
+        "mean_tokens_per_case": 48055.6,
+        "n_cases_attempted": 300,
+        "paid_usd": 4.298309,
+        "raw_history_tokens_total": 1836279,
+        "source": "results/v3/table/chat_agent/_view_builds/langmem/memory_calls.jsonl",
+        "token_amplification_chat_vs_raw": 6.828,
+        "token_amplification_embed_vs_raw": 1.023,
+        "token_amplification_total_vs_raw": 7.851,
+        "total_calls": 14012,
+        "total_input_tokens": 6705373,
+        "total_output_tokens": 7711300,
+        "total_tokens": 14416673
+      },
+      "mem0": {
+        "by_phase": {
+          "ingest": {
+            "calls": 4601,
+            "input_tokens": 15717893,
+            "output_tokens": 4670757,
+            "total_tokens": 20388650,
+            "usd": 3.940482
+          },
+          "retrieve": {
+            "calls": 300,
+            "input_tokens": 12509,
+            "output_tokens": 0,
+            "total_tokens": 12509,
+            "usd": 3.9e-05
+          }
+        },
+        "cached_calls": 51,
+        "chat_calls": 1536,
+        "chat_input_tokens": 14011622,
+        "chat_output_tokens": 4670757,
+        "chat_total_tokens": 18682379,
+        "embed_calls": 3365,
+        "embed_input_tokens": 1718780,
+        "live_calls": 4850,
+        "mean_calls_per_case": 16.34,
+        "mean_tokens_per_case": 68003.9,
+        "n_cases_attempted": 300,
+        "paid_usd": 3.940521,
+        "raw_history_tokens_total": 1836279,
+        "source": "results/v3/table/chat_agent/_view_builds/mem0/memory_calls.jsonl",
+        "token_amplification_chat_vs_raw": 10.174,
+        "token_amplification_embed_vs_raw": 0.936,
+        "token_amplification_total_vs_raw": 11.11,
+        "total_calls": 4901,
+        "total_input_tokens": 15730402,
+        "total_output_tokens": 4670757,
+        "total_tokens": 20401159
+      },
+      "recent": {
+        "by_phase": {},
+        "cached_calls": 0,
+        "chat_calls": 0,
+        "chat_input_tokens": 0,
+        "chat_output_tokens": 0,
+        "chat_total_tokens": 0,
+        "embed_calls": 0,
+        "embed_input_tokens": 0,
+        "live_calls": 0,
+        "mean_calls_per_case": 0.0,
+        "mean_tokens_per_case": 0.0,
+        "n_cases_attempted": 300,
+        "paid_usd": 0.0,
+        "raw_history_tokens_total": 1836279,
+        "source": "deterministic_local_zero_memory_calls",
+        "token_amplification_chat_vs_raw": 0.0,
+        "token_amplification_embed_vs_raw": 0.0,
+        "token_amplification_total_vs_raw": 0.0,
+        "total_calls": 0,
+        "total_input_tokens": 0,
+        "total_output_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "build2": {
+      "graphiti": {
+        "by_phase": {
+          "ingest": {
+            "calls": 13828,
+            "input_tokens": 22668823,
+            "output_tokens": 15483250,
+            "total_tokens": 38152073,
+            "usd": 9.258535
+          },
+          "retrieve": {
+            "calls": 286,
+            "input_tokens": 11993,
+            "output_tokens": 0,
+            "total_tokens": 11993,
+            "usd": 3.9e-05
+          }
+        },
+        "cached_calls": 1694,
+        "chat_calls": 8319,
+        "chat_input_tokens": 22187570,
+        "chat_output_tokens": 15483250,
+        "chat_total_tokens": 37670820,
+        "embed_calls": 5795,
+        "embed_input_tokens": 493246,
+        "live_calls": 12420,
+        "mean_calls_per_case": 47.05,
+        "mean_tokens_per_case": 127213.6,
+        "n_cases_attempted": 300,
+        "paid_usd": 9.258574,
+        "raw_history_tokens_total": 1836279,
+        "source": "results/v3/build2/chat_agent/_view_builds/graphiti/memory_calls.jsonl",
+        "token_amplification_chat_vs_raw": 20.515,
+        "token_amplification_embed_vs_raw": 0.269,
+        "token_amplification_total_vs_raw": 20.783,
+        "total_calls": 14114,
+        "total_input_tokens": 22680816,
+        "total_output_tokens": 15483250,
+        "total_tokens": 38164066
+      },
+      "langmem": {
+        "by_phase": {
+          "ingest": {
+            "calls": 13813,
+            "input_tokens": 6646507,
+            "output_tokens": 7653018,
+            "total_tokens": 14299525,
+            "usd": 4.267456
+          },
+          "retrieve": {
+            "calls": 300,
+            "input_tokens": 12509,
+            "output_tokens": 0,
+            "total_tokens": 12509,
+            "usd": 3.9e-05
+          }
+        },
+        "cached_calls": 1637,
+        "chat_calls": 1565,
+        "chat_input_tokens": 4806025,
+        "chat_output_tokens": 7653018,
+        "chat_total_tokens": 12459043,
+        "embed_calls": 12548,
+        "embed_input_tokens": 1852991,
+        "live_calls": 12476,
+        "mean_calls_per_case": 47.04,
+        "mean_tokens_per_case": 47706.8,
+        "n_cases_attempted": 300,
+        "paid_usd": 4.267495,
+        "raw_history_tokens_total": 1836279,
+        "source": "results/v3/build2/chat_agent/_view_builds/langmem/memory_calls.jsonl",
+        "token_amplification_chat_vs_raw": 6.785,
+        "token_amplification_embed_vs_raw": 1.009,
+        "token_amplification_total_vs_raw": 7.794,
+        "total_calls": 14113,
+        "total_input_tokens": 6659016,
+        "total_output_tokens": 7653018,
+        "total_tokens": 14312034
+      },
+      "mem0": {
+        "by_phase": {
+          "ingest": {
+            "calls": 4631,
+            "input_tokens": 15818304,
+            "output_tokens": 4638105,
+            "total_tokens": 20456409,
+            "usd": 3.911997
+          },
+          "retrieve": {
+            "calls": 300,
+            "input_tokens": 12509,
+            "output_tokens": 0,
+            "total_tokens": 12509,
+            "usd": 3.9e-05
+          }
+        },
+        "cached_calls": 83,
+        "chat_calls": 1546,
+        "chat_input_tokens": 14095033,
+        "chat_output_tokens": 4638105,
+        "chat_total_tokens": 18733138,
+        "embed_calls": 3385,
+        "embed_input_tokens": 1735780,
+        "live_calls": 4848,
+        "mean_calls_per_case": 16.44,
+        "mean_tokens_per_case": 68229.7,
+        "n_cases_attempted": 300,
+        "paid_usd": 3.912036,
+        "raw_history_tokens_total": 1836279,
+        "source": "results/v3/build2/chat_agent/_view_builds/mem0/memory_calls.jsonl",
+        "token_amplification_chat_vs_raw": 10.202,
+        "token_amplification_embed_vs_raw": 0.945,
+        "token_amplification_total_vs_raw": 11.147,
+        "total_calls": 4931,
+        "total_input_tokens": 15830813,
+        "total_output_tokens": 4638105,
+        "total_tokens": 20468918
+      }
+    }
+  },
+  "raw_history_corpus": {
+    "n_cases": 300,
+    "raw_history_tokens_mean": 6120.9,
+    "raw_history_tokens_total": 1836279
+  },
+  "schema": "stage2.telemetry/1",
+  "view_sizes": {
+    "build1": {
+      "bm25": {
+        "n_views": 300,
+        "reference_not_cut": false,
+        "tokens_after": {
+          "max": 1000,
+          "mean": 972.5,
+          "median": 974.0,
+          "min": 932,
+          "p95": 999.0
+        },
+        "tokens_before": {
+          "max": 1000,
+          "mean": 972.5,
+          "median": 974.0,
+          "min": 932,
+          "p95": 999.0
+        },
+        "units_after": {
+          "max": 20,
+          "mean": 16.91,
+          "median": 17.0,
+          "min": 14,
+          "p95": 19.0
+        },
+        "units_before": {
+          "max": 20,
+          "mean": 16.91,
+          "median": 17.0,
+          "min": 14,
+          "p95": 19.0
+        },
+        "views_cut": 0,
+        "views_cut_pct": 0.0
+      },
+      "dense_raw": {
+        "n_views": 300,
+        "reference_not_cut": false,
+        "tokens_after": {
+          "max": 1000,
+          "mean": 973.3,
+          "median": 975.0,
+          "min": 929,
+          "p95": 997.0
+        },
+        "tokens_before": {
+          "max": 1000,
+          "mean": 973.3,
+          "median": 975.0,
+          "min": 929,
+          "p95": 997.0
+        },
+        "units_after": {
+          "max": 21,
+          "mean": 17.29,
+          "median": 17.0,
+          "min": 15,
+          "p95": 19.0
+        },
+        "units_before": {
+          "max": 21,
+          "mean": 17.29,
+          "median": 17.0,
+          "min": 15,
+          "p95": 19.0
+        },
+        "views_cut": 0,
+        "views_cut_pct": 0.0
+      },
+      "empty": {
+        "n_views": 300,
+        "reference_not_cut": false,
+        "tokens_after": {
+          "max": 0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0,
+          "p95": 0.0
+        },
+        "tokens_before": {
+          "max": 0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0,
+          "p95": 0.0
+        },
+        "units_after": {
+          "max": 0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0,
+          "p95": 0.0
+        },
+        "units_before": {
+          "max": 0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0,
+          "p95": 0.0
+        },
+        "views_cut": 0,
+        "views_cut_pct": 0.0
+      },
+      "full": {
+        "n_views": 300,
+        "reference_not_cut": true,
+        "tokens_after": {
+          "max": 9859,
+          "mean": 6120.9,
+          "median": 5973.0,
+          "min": 2905,
+          "p95": 9380.2
+        },
+        "tokens_before": {
+          "max": 9859,
+          "mean": 6120.9,
+          "median": 5973.0,
+          "min": 2905,
+          "p95": 9380.2
+        },
+        "units_after": {
+          "max": 184,
+          "mean": 115.89,
+          "median": 112.0,
+          "min": 56,
+          "p95": 178.0
+        },
+        "units_before": {
+          "max": 184,
+          "mean": 115.89,
+          "median": 112.0,
+          "min": 56,
+          "p95": 178.0
+        },
+        "views_cut": 0,
+        "views_cut_pct": 0.0
+      },
+      "graphiti": {
+        "n_views": 287,
+        "reference_not_cut": false,
+        "tokens_after": {
+          "max": 1000,
+          "mean": 552.7,
+          "median": 548.0,
+          "min": 0,
+          "p95": 996.0
+        },
+        "tokens_before": {
+          "max": 1413,
+          "mean": 562.9,
+          "median": 548.0,
+          "min": 0,
+          "p95": 1045.4
+        },
+        "units_after": {
+          "max": 24,
+          "mean": 12.05,
+          "median": 12.0,
+          "min": 0,
+          "p95": 21.0
+        },
+        "units_before": {
+          "max": 29,
+          "mean": 12.31,
+          "median": 12.0,
+          "min": 0,
+          "p95": 23.0
+        },
+        "views_cut": 19,
+        "views_cut_pct": 6.62
+      },
+      "hybrid_bm25_dense": {
+        "n_views": 300,
+        "reference_not_cut": false,
+        "tokens_after": {
+          "max": 1000,
+          "mean": 971.9,
+          "median": 973.5,
+          "min": 928,
+          "p95": 998.0
+        },
+        "tokens_before": {
+          "max": 1000,
+          "mean": 971.9,
+          "median": 973.5,
+          "min": 928,
+          "p95": 998.0
+        },
+        "units_after": {
+          "max": 20,
+          "mean": 16.87,
+          "median": 17.0,
+          "min": 15,
+          "p95": 19.0
+        },
+        "units_before": {
+          "max": 20,
+          "mean": 16.87,
+          "median": 17.0,
+          "min": 15,
+          "p95": 19.0
+        },
+        "views_cut": 0,
+        "views_cut_pct": 0.0
+      },
+      "langmem": {
+        "n_views": 300,
+        "reference_not_cut": false,
+        "tokens_after": {
+          "max": 1000,
+          "mean": 998.5,
+          "median": 999.0,
+          "min": 990,
+          "p95": 1000.0
+        },
+        "tokens_before": {
+          "max": 9871,
+          "mean": 4280.3,
+          "median": 3980.0,
+          "min": 1260,
+          "p95": 7362.4
+        },
+        "units_after": {
+          "max": 9,
+          "mean": 3.82,
+          "median": 4.0,
+          "min": 1,
+          "p95": 7.0
+        },
+        "units_before": {
+          "max": 39,
+          "mean": 15.49,
+          "median": 15.0,
+          "min": 4,
+          "p95": 24.0
+        },
+        "views_cut": 300,
+        "views_cut_pct": 100.0
+      },
+      "mem0": {
+        "n_views": 300,
+        "reference_not_cut": false,
+        "tokens_after": {
+          "max": 1000,
+          "mean": 998.6,
+          "median": 999.0,
+          "min": 992,
+          "p95": 1000.0
+        },
+        "tokens_before": {
+          "max": 4338,
+          "mean": 2996.1,
+          "median": 3207.0,
+          "min": 1020,
+          "p95": 3899.1
+        },
+        "units_after": {
+          "max": 19,
+          "mean": 15.5,
+          "median": 15.0,
+          "min": 11,
+          "p95": 18.0
+        },
+        "units_before": {
+          "max": 60,
+          "mean": 50.52,
+          "median": 56.0,
+          "min": 17,
+          "p95": 60.0
+        },
+        "views_cut": 300,
+        "views_cut_pct": 100.0
+      },
+      "recent": {
+        "n_views": 300,
+        "reference_not_cut": false,
+        "tokens_after": {
+          "max": 1000,
+          "mean": 972.4,
+          "median": 973.5,
+          "min": 893,
+          "p95": 999.0
+        },
+        "tokens_before": {
+          "max": 1000,
+          "mean": 972.4,
+          "median": 973.5,
+          "min": 893,
+          "p95": 999.0
+        },
+        "units_after": {
+          "max": 21,
+          "mean": 18.2,
+          "median": 18.0,
+          "min": 15,
+          "p95": 20.0
+        },
+        "units_before": {
+          "max": 21,
+          "mean": 18.2,
+          "median": 18.0,
+          "min": 15,
+          "p95": 20.0
+        },
+        "views_cut": 0,
+        "views_cut_pct": 0.0
+      }
+    },
+    "build2": {
+      "graphiti": {
+        "n_views": 286,
+        "reference_not_cut": false,
+        "tokens_after": {
+          "max": 1000,
+          "mean": 559.6,
+          "median": 535.0,
+          "min": 0,
+          "p95": 998.0
+        },
+        "tokens_before": {
+          "max": 1677,
+          "mean": 578.1,
+          "median": 535.0,
+          "min": 0,
+          "p95": 1134.8
+        },
+        "units_after": {
+          "max": 23,
+          "mean": 12.16,
+          "median": 12.0,
+          "min": 0,
+          "p95": 21.0
+        },
+        "units_before": {
+          "max": 36,
+          "mean": 12.63,
+          "median": 12.0,
+          "min": 0,
+          "p95": 24.8
+        },
+        "views_cut": 24,
+        "views_cut_pct": 8.39
+      },
+      "langmem": {
+        "n_views": 300,
+        "reference_not_cut": false,
+        "tokens_after": {
+          "max": 1000,
+          "mean": 998.6,
+          "median": 999.0,
+          "min": 991,
+          "p95": 1000.0
+        },
+        "tokens_before": {
+          "max": 10299,
+          "mean": 4317.5,
+          "median": 4226.0,
+          "min": 1231,
+          "p95": 7360.3
+        },
+        "units_after": {
+          "max": 12,
+          "mean": 3.76,
+          "median": 3.0,
+          "min": 1,
+          "p95": 7.1
+        },
+        "units_before": {
+          "max": 36,
+          "mean": 15.86,
+          "median": 15.0,
+          "min": 4,
+          "p95": 26.0
+        },
+        "views_cut": 300,
+        "views_cut_pct": 100.0
+      },
+      "mem0": {
+        "n_views": 300,
+        "reference_not_cut": false,
+        "tokens_after": {
+          "max": 1000,
+          "mean": 998.6,
+          "median": 999.0,
+          "min": 991,
+          "p95": 1000.0
+        },
+        "tokens_before": {
+          "max": 4264,
+          "mean": 2949.7,
+          "median": 3156.0,
+          "min": 1074,
+          "p95": 3811.2
+        },
+        "units_after": {
+          "max": 24,
+          "mean": 15.52,
+          "median": 15.0,
+          "min": 12,
+          "p95": 18.1
+        },
+        "units_before": {
+          "max": 60,
+          "mean": 50.1,
+          "median": 55.5,
+          "min": 22,
+          "p95": 60.0
+        },
+        "views_cut": 300,
+        "views_cut_pct": 100.0
+      }
+    }
+  }
+}

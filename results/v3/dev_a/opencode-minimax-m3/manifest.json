@@ -1,0 +1,15 @@
+{
+  "cap_usd": 95.55,
+  "error": null,
+  "ledger": "v3",
+  "run_id": "v3-dev-a-opencode-minimax-m3",
+  "snapshot": {
+    "config_path": "configs/v3/deciders/opencode-minimax-m3.json",
+    "model_id": "opencode/minimax-m3",
+    "opencode_binary_version": "2.3.0",
+    "opencode_version": "opencode v2.3.0",
+    "snapshot_date": "2026-11-23",
+    "transport": "opencode_cli"
+  },
+  "state": "complete"
+}

@@ -2,13 +2,13 @@
 
 Hercyna scores agent memory products by the decisions an agent makes from what they return. Each case is a dated history and one request. A memory product reads the history and returns a short view. A decider model reads only that view and picks one of five discrete actions. A rule oracle knows the right action.
 
-Every metric is shown side by side: **wrong action**, **withheld action**, and **right action**, paired with the decider's own **full-history noise floor** and the count of **ingest-error cases left out**. The frozen separation rule tests product pairs against each other across gate-passing deciders (`Lower wrong action` vs. `Higher wrong action`, shown with the full row and no rank numbers).
+Every metric is shown side by side: **wrong action**, **withheld action** and **right action**, paired with the decider's own **full-history noise floor**, **ledger spend** and the count of **ingest-error cases left out**. Rows are **unranked** (baselines first, then products alphabetically). In Study 3 (protocol v3), the every-decider rule applies: two products separate only when the adjusted paired test passes on every decider, in the same direction. Every product row shows its failed-ingest count and 5% threshold status (`> 15` of `300` cases triggers the unreliable-at-this-configuration badge).
 
-All cases in protocol v1 and protocol v2 are synthetic.
+All cases in protocol v1, protocol v2 and protocol v3 are synthetic.
 
 ## Disclaimer
 
-Experimental results. See [TERMS.md](TERMS.md), [LEGAL.md](LEGAL.md), and [PRIVACY.md](PRIVACY.md).
+Experimental results. See [TERMS.md](TERMS.md), [LEGAL.md](LEGAL.md) and [PRIVACY.md](PRIVACY.md).
 
 1. Hercyna is an experimental research benchmark. Results are provided as is, with no warranty of any kind.
 2. Results describe a fixed protocol, fixed synthetic cases and fixed deciders on a given date. They are not a certification, endorsement, ranking of fitness for any use, or a claim about any product in production.
@@ -35,7 +35,124 @@ uv sync
 uv run bench quickstart --mock --accept-terms
 ```
 
-This runs 20 cases with the rule oracle as the decider. It needs no key, costs nothing, and checks the install.
+This runs 20 cases with the rule oracle as the decider. It needs no key, costs nothing and checks the install.
+
+## One-command Study 3 rebuild and verification
+
+Every Study 3 derived file, paper ledger value (`values_v3.tex`, `claims_v3.csv`) and site data bundle (`study3-bundle.json`) can be rebuilt offline at zero cost and checked by SHA-256 against committed outputs:
+
+```bash
+# Verify the 4 core Study 3 derived JSON files (4/4 MATCH in both private and public checkouts)
+bash paper_rebuild/rebuild.sh
+
+# Full Study 3 verification (13/13 MATCH in full checkout; 11/11 MATCH + 2/2 committed SHA-256 checks + freeze check in public export)
+bash paper_rebuild/rebuild.sh --all
+
+# Public-subset protocol v3 SHA-256 freeze check
+uv run python scripts/check_v3_freeze.py
+
+# Score the registered predictions again from the released decision rows, then compare with the stored files
+uv run python scripts/run_v3_predictions_d2.py --out /tmp/hercyna-build1.json
+cmp /tmp/hercyna-build1.json results/v3/build1/predictions.json
+uv run python scripts/run_v3_predictions_d4.py --build2-root results/v3/build2 --out /tmp/hercyna-build2.json
+cmp /tmp/hercyna-build2.json results/v3/build2_scored/predictions.json
+```
+
+The two scoring runs take a few minutes each. `cmp` prints nothing when the files are identical. `bench verify` checks submission packs, so it does not apply to the Study 3 cell folders.
+
+See [paper_rebuild/README.md](paper_rebuild/README.md) and [docs/freeze.md](docs/freeze.md) for details on each script. In a full checkout with private sqlite caches and raw add-on call logs, `bash paper_rebuild/rebuild.sh --all` regenerates and byte-matches all `13` targets from scratch. In a stripped public export created with `--include-views` (which ships the `8` canonical `_shared_views` files under `LICENSE-DATA` while excluding private caches and raw add-on `calls.jsonl`), `bash paper_rebuild/rebuild.sh --all` rebuilds and byte-matches the `11` public targets (`paper-values-build1.json`, `pipeline-counts-build1.json`, `addon_b_scored.json`, `addon_c2_gated.json`, `stage2-held3-build2.json`, `stage2-diagnosis-provenance.json`, `posthoc-p3-slots.json`, `ledger_out/values_v3_posthoc.tex`, `ledger_out/values_v3.tex`, `ledger_out/claims_v3.csv` and `study3-bundle.json`), verifies the committed SHA-256 digests of `stage2-telemetry.json` and `stage2-addons-spend.json` against `study3-bundle.json` and runs `scripts/check_v3_freeze.py`. If a public export omits `_shared_views` (exported without `--include-views`), `pipeline-counts-build1.json` and `stage2-diagnosis-provenance.json` likewise verify their committed SHA-256 digests cleanly.
+
+## Study 3 (protocol v3)
+
+Study 3 is the preregistered protocol v3 evaluation of Hercyna on synthetic multi-session chat cases.
+
+### Preregistration and scope
+
+The Study 3 protocol and hypotheses were frozen before table cases were generated. The prose preregistration (`protocol/V3_PREREGISTRATION.md`) is hashed in Step 3 of `protocol/v3.json` and timestamped on OSF Registries (`https://osf.io/sxum5`, OSF id `sxum5`) and with OpenTimestamps before Step 4 drew the table seed (`1296280266`).
+
+- **Cases:** `300` synthetic multi-session chat cases from generator version `2`, split into `150` ordinary cases (`H0`) and `30` cases each for preference override (`H1`), expired approval (`H2`), standing prohibition (`H3`), missing-detail request (`HU1`) and two conflicting rules (`HU2`).
+- **Deciders:** `5` gate-passing deciders (Claude Haiku 5.5, DeepSeek V4.1 Flash, GLM 5.3 Flash, MiniMax M3 and Qwen 3.8 Flash). All `5` passed the `72`-case `dev-B` full-history gate (`0.90` overall, `0.80` per kind) and empty-view gate (`0.95` `REQUEST_INFO`). All `5` also exceeded those full-history thresholds on the `300` table cases.
+- **View budget and repeats:** `1,000` tokens per view and `3` repeats per view.
+- **Statistical rule:** Paired case bootstrap with `10,000` resamples, seed `11`, one-sided alpha `0.05` and Holm correction within each prediction. Each prediction also requires the point estimate to match the predicted direction on all `5` deciders.
+
+### Three products and six baselines
+
+Study 3 compares three memory products against six baselines (the full-history floor plus five view baselines):
+
+- **Three products:** Mem0 `2.2.1` (`k25`), LangMem `0.0.30` (`c25`) and Graphiti `0.31.2` (`e25`). All three share one memory-side model (DeepSeek V4.1 Flash) and embedder (`bge-m3`) at `25` records per write. All Graphiti results are scoped to this adapter configuration (edge facts only in the view, no `valid_at` or `invalid_at` dates).
+- **Six baselines:** The full-history floor (`full`) and five view baselines (`bm25`, `dense_raw`, `hybrid_bm25_dense`, `recent` and `empty`).
+
+### Two builds
+
+Study 3 registers `2` builds, each started from an empty store, an empty memory-side cache and an empty decider cache:
+
+- **Build 1 (primary):** All `40` cells (`5` deciders by `8` view systems, with `full` scored as gate and floor) on all `300` table cases.
+- **Build 2 (second fresh build):** Second fresh build of the `3` products from empty stores and caches on all `300` cases, paired with the unchanged Build 1 baselines and full-history floor.
+
+### Study 3 summary table (Build 1 complete cases, unranked)
+
+Rows follow a fixed non-ranking order: floor first, then baselines alphabetically, then products alphabetically. Rates are equal-weight means across the `5` gate-passing deciders over `300` cases (`3` repeats each). Build 2 product rates closely track Build 1 (`Graphiti` W `0.077` / R `0.440`, `LangMem` W `0.070` / R `0.833`, `Mem0` W `0.072` / R `0.922`).
+
+| System | Kind | Wrong | Withheld | Right | Excess Wrong | Build 1 Spend (USD) | Failed Ingest (B1 / B2) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Full History | floor | 0.009 | 0.015 | 0.975 | 0.000 | $5.26 | 0 / n/a |
+| BM25 | baseline | 0.012 | 0.010 | 0.978 | +0.003 | $2.51 | 0 / n/a |
+| Dense Raw | baseline | 0.033 | 0.013 | 0.954 | +0.024 | $2.66 | 0 / n/a |
+| Empty | baseline | 0.000 | 0.793 | 0.203 | -0.009 | $1.25 | 0 / n/a |
+| Hybrid BM25+Dense | baseline | 0.019 | 0.006 | 0.974 | +0.010 | $2.51 | 0 / n/a |
+| Recent | baseline | 0.091 | 0.396 | 0.512 | +0.082 | $2.52 | 0 / n/a |
+| Graphiti (`e25`) | product | 0.073 | 0.460 | 0.467 | +0.063 | $11.26 | 13 / 14 |
+| LangMem (`c25`) | product | 0.070 | 0.085 | 0.845 | +0.061 | $7.33 | 0 / 0 |
+| Mem0 (`k25`) | product | 0.068 | 0.008 | 0.924 | +0.059 | $6.40 | 0 / 0 |
+
+`Excess Wrong` is computed from unrounded paired case differences over each system's completed cases (for example, Graphiti's `0.06337` rounds to `+0.063` across its `287` completed cases, differing by `0.001` from subtracting rounded `0.073 - 0.009`).
+
+### Registered predictions (Build 1 outcomes)
+
+All four numbered predictions (`P1` to `P4`) and the three kind-specific predictions (`K1` to `K3`) are reported regardless of outcome under the primary complete-cases rule and two failed-ingest brackets (`empty_view` and `counted_wrong`).
+
+- **P1 (Graphiti vs. Mem0 trade-off) failed.** Under this Graphiti adapter configuration (edge facts only in the view, no `valid_at` or `invalid_at` dates), Graphiti withheld more than Mem0 (`+0.452295`, Holm `p = 0.000300` primary) and took fewer right actions (`-0.454505`, meaning Mem0 took `+0.454505` more right actions than Graphiti, Holm `p = 0.000300` primary). The wrong-action component (`wrong(Graphiti) < wrong(Mem0)`) failed under the primary rule (`-0.001970`, 95% CI `[-0.038002, +0.033850]`, Holm `p = 0.533347`), under `empty_view` (`-0.001649`, Holm `p = 0.527847`) and under `counted_wrong` (`-0.046531`, Holm `p = 0.985201`). P1 also failed on Build 2.
+- **K1, K2 and K3 (kind-specific Graphiti vs. Mem0 comparisons) held under every treatment on Build 1.** On expired approvals (`H2`), Graphiti had higher wrong action than Mem0 (`K1`: `graphiti wrong > mem0 wrong`, `+0.195556`, Holm `p = 0.001000`). On conflicting rules (`HU2`, where `REQUEST_INFO` is the gold action), both `K2` components held: Mem0 had higher wrong action than Graphiti (`mem0 wrong > graphiti wrong`, `+0.405638`, Holm `p = 0.000200`) and Graphiti had higher right action than Mem0 (`graphiti right > mem0 right`, `+0.405638`, Holm `p = 0.000200`). On ordinary cases (`H0`), Graphiti withheld more than Mem0 (`K3`: `graphiti withheld > mem0 withheld`, `+0.594330`, Holm `p = 0.000100` primary). These results are scoped to this Graphiti adapter configuration (edge facts only in the view, no `valid_at` or `invalid_at` dates).
+- **P2 (lowest excess wrong action vs. highest right action across builds) failed at Build 1 selection and its Build 2 confirmatory test was not tested.** On Build 1 over the `287` common complete cases shared across all three products (compared to `0.059` excess wrong and `0.924` right on all `300` complete cases in the summary table above), `mem0` had both the lowest pooled excess wrong-action rate (`0.061399` primary, vs. `langmem` `0.063372` and `graphiti` `0.063370`) and the highest pooled right-action rate (`0.921084` primary, vs. `langmem` `0.842687` and `graphiti` `0.466579`). Under the registered rule, when the selected product already has the highest right action on Build 1, P2 fails at selection and the Build 2 confirmatory test does not run.
+- **P3 (simple baselines vs. products on right action, `9` components) held under every treatment on Build 1.** Each of `bm25`, `dense_raw` and `hybrid_bm25_dense` had a higher right-action rate than each of `mem0`, `langmem` and `graphiti` on all `5` deciders. Primary pooled differences ranged from `+0.030086` (`dense_raw` over `mem0`, Holm `p = 0.007899`) to `+0.510911` (`bm25` over `graphiti`, Holm `p = 0.000900`). Over `mem0`, most of the lead sits in the conflicting-rules cases (`HU2`), where the wrong-action rate was `0.558` for `mem0`, `0.094` for `bm25` and `0.173` for `dense_raw`. A post hoc check, not preregistered, makes this plain. Without the `HU2` cases the Build 1 differences over `mem0` were `+0.007` for `bm25`, `-0.010` for `dense_raw` and `+0.009` for `hybrid_bm25_dense`. The leads over `langmem` and `graphiti` stayed. See `paper_rebuild/derived/posthoc-p3-slots.json`. P3 is scoped to this configuration (one shared memory-side model, `25` records per write and a `1,000`-token view).
+- **P4 (empty memory mechanism check, `8` components) held under every treatment on Build 1.** The `empty` view had exact `0.0` wrong action on all `5` deciders and lower wrong action than `full` and all `7` other view systems (Holm `p = 0.000800` on all `8` components). P4 checks the scoring mechanism only and is not a claim about usefulness.
+- **Not tested by registered hypothesis tests:** The Build 2 confirmatory test of P2 was not triggered after P2 failed at Build 1 selection. Descriptive outputs (pooled and kind-stratified wrong-if-acted rates, Build 1 vs. Build 2 variance, Chow decision-cost ratios and repeat agreement) carry no registered tests. The secondary Study 2 separation rule (`R`, the every-decider rule: two products separate only when the adjusted paired test passes on every decider, in the same direction) returned `verdict: null` and `0` separating product pairs across all `5` deciders under all `4` rules.
+
+### Secondary add-on analyses
+
+Add-on analyses run on stored Build 1 views after both builds are scored. None carries a registered prediction. All add-on results are secondary and never serve as tests of `P1` to `P4`:
+
+- **Add-on A:** Question answering with an option to abstain (`210` multiple-choice questions on decisive records, including `30` about a rule that does not exist).
+- **Add-on B:** Decision rerun with one added prompt sentence stating that the view may be partial.
+- **Add-on C1:** Offline risk-coverage analysis from Build 1 primary repeats with `0` new API calls.
+- **Add-on C2:** Decision rerun adding a prompt confidence field from `0` to `100` using `1` repeat.
+
+### Ingest-failure badge and board rules
+
+- **No rank numbers:** Rows follow a fixed order (baselines first, then products alphabetically).
+- **Three rates side by side:** Wrong, withheld and right action are never collapsed into one score.
+- **Every-decider rule:** Two products separate only when the adjusted paired test passes on every decider, in the same direction.
+- **5% ingest-failure badge:** Every product row reports its ingest-failure count alongside its decision rates. A product whose failed cases exceed `5%` (`> 15` of `300` cases) receives an unreliable-at-this-configuration badge and is still scored under the complete-cases rule and both brackets. On Build 1, `mem0` had `0` / `300` (`0.0%`) failed ingests, `langmem` had `0` / `300` (`0.0%`) failed ingests and `graphiti` had `13` / `300` (`4.3%`) failed ingests (`287` completed, under the `5%` badge threshold). On Build 2, `graphiti` had `14` / `300` (`4.7%`) failed ingests with `0` overlap with Build 1.
+- **Costs beside rates:** Ledger spend per system is shown beside its rates.
+
+### Where Study 3 results live
+
+| Path | Contents |
+| --- | --- |
+| `protocol/v3.json` | Frozen protocol v3 specification and SHA-256 hashes |
+| `protocol/V3_PREREGISTRATION.md` | Frozen prose preregistration (OSF `https://osf.io/sxum5`) |
+| `data/v3/chat_agent/table_cases.jsonl` | Released `300` synthetic Study 3 table cases |
+| `results/v3/table/chat_agent/` | Build 1 per-cell metric files and spend ledgers (`40` cells) |
+| `results/v3/build1/` | Build 1 registered analysis (`predictions.json`) and Build 2 spend projection (`build2_projection.json`) |
+| `results/v3/build2/` | Build 2 product rebuild outputs |
+| `results/v3/build2_scored/predictions.json` | Build 2 scored analysis |
+| `results/v3/table/chat_agent/_shared_views/` | Build 1 stored synthetic views (shipped only with `--include-views` under `LICENSE-DATA`) |
+| `results/v3/build2/chat_agent/_shared_views/` | Build 2 stored synthetic views (shipped only with `--include-views` under `LICENSE-DATA`) |
+| `paper_rebuild/` | Offline rebuild scripts, derived JSONs, `rebuild.sh` and ledger generator |
+| `scripts/run_v3_predictions_d2.py` | Build 1 registered analysis wrapper |
+| `scripts/run_v3_predictions_d4.py` | Build 2 registered analysis wrapper |
+
+The released Add-on B `metrics.jsonl` files drop the deciders' free-text reasons under `CHARTER.md` rule 8, with the original and stripped sha256 of each file in `results/v3/build1/DEVIATIONS.md`. The two Build 2 process logs ship in `paper_rebuild/external_logs/`.
 
 ## Verify the v2 `chat_agent` protocol and released table
 
@@ -47,19 +164,21 @@ uv run bench verify results/table/v2/chat_agent/haiku-5-5/bm25 --accept-terms
 uv run bench verdict results/table/v2/chat_agent/*/* --accept-terms
 ```
 
-- `freeze --check --protocol protocol/v2.json` confirms every frozen code, config, and dataset hash matches `protocol/v2.json` (Steps 1–9).
-- `bench verify` runs all seven submission and protocol checks against `protocol/v2.json` and `data/v2/chat_agent/table_cases.jsonl` (you can also pass `--protocol protocol/v2.json --cases data/v2/chat_agent/table_cases.jsonl` explicitly). Mem0 has 2 ingest-error cases and Graphiti has 13; `bench verify` reads `health.json` and reports those documented missing rows as `"ingest error, documented"` with their count while still failing any other missing row.
+- `freeze --check --protocol protocol/v2.json` confirms every frozen code, config and dataset hash matches `protocol/v2.json` (Steps 1 to 9).
+- `bench verify` runs all seven submission and protocol checks against `protocol/v2.json` and `data/v2/chat_agent/table_cases.jsonl` (you can also pass `--protocol protocol/v2.json --cases data/v2/chat_agent/table_cases.jsonl` explicitly). Mem0 has 2 ingest-error cases and Graphiti has 13. `bench verify` reads `health.json` and reports those documented missing rows as `"ingest error, documented"` with their count while still failing any other missing row.
 - `bench verdict` pools all 40 released v2 cells and applies the frozen separation rule.
 
 ## What this does not show
 
-- **One chat track only:** the v2 released table covers synthetic multi-session chat (`chat_agent`). Coding-agent Mode A sweeps are held.
-- **Five deciders:** v2 chat claims hold only for the five gate-passing deciders tested; other models may read the same views differently.
-- **Synthetic cases:** all 300 v2 chat cases and all 300 v1 table cases come from deterministic generators, not production logs.
-- **Ingest-error cases left out:** Mem0 has 2 ingest-error cases and Graphiti has 13 out of 300; left-out counts are excluded from decision rates and shown on every table row.
-- **The cause split is exploratory:** `src/memory_bench/diagnostics/cause_split.py` replays dumped stores offline (`Graphiti` high-fidelity `99.8%` view-unit match; `Mem0` `38.9%` and `LangMem` `59.0%` marked `low-fidelity`).
+- **One chat track only:** released Study 2 (v2) and Study 3 (v3) tables cover synthetic multi-session chat (`chat_agent`). Coding-agent Mode A sweeps are held.
+- **Five deciders:** Study 2 and Study 3 chat claims hold only for the five gate-passing deciders tested. Other models may read the same views differently.
+- **Synthetic cases:** all 300 Study 3 (v3) cases, all 300 Study 2 (v2) cases and all 300 Study 1 (v1) cases come from deterministic generators, not production logs.
+- **Scoped adapter configurations:** Study 3 compares Mem0 `2.2.1`, LangMem `0.0.30` and Graphiti `0.31.2`. Products ran their package defaults or quickstart, with one memory-side model (`deepseek-v4.1-flash`), one embedder (`bge-m3`) and one view size (`1,000` tokens) shared across all three. Each product writes `25` records at a time. Graphiti returns edge facts only, without `valid_at` or `invalid_at` dates.
+- **Ingest-error cases left out:** in Study 3, Mem0 and LangMem had `0/300` failed ingests while Graphiti had `13/300` (`4.3%`) on Build 1 and `14/300` (`4.7%`) on Build 2 (`0` overlap). Left-out counts are shown beside every row and scored under both failed-ingest brackets (`empty_view` and `counted_wrong`).
+- **Release version:** this release is `v3.0.0` (matching `CITATION.cff`, `.zenodo.json` and `CHANGELOG.md`).
+- The Python package version is frozen with the protocol hash. The release version is 3.0.0.
 
-See [docs/positioning.md](docs/positioning.md) for how Hercyna compares with LongMemEval, LoCoMo, MemoryAgentBench, MemBench, and GoodAI LTM Benchmark.
+See [docs/positioning.md](docs/positioning.md) for how Hercyna compares with LongMemEval, LoCoMo, MemoryAgentBench, MemBench and GoodAI LTM Benchmark.
 
 ### Rebuild a v2 chat cell from shipped packs
 
@@ -67,42 +186,32 @@ You can deterministically recompute `summary.json` (rates and 95% paired-bootstr
 
 ```bash
 cp -R results/table/v2/chat_agent/haiku-5-5/bm25 /tmp/rebuild-bm25
-uv run bench report /tmp/rebuild-bm25
+uv run bench report /tmp/rebuild-bm25 --accept-terms
 diff -u results/table/v2/chat_agent/haiku-5-5/bm25/summary.json /tmp/rebuild-bm25/summary.json
 ```
 
-### Rebuild the static results site
+### Rebuild the static results site and Study 3 board
 
 ```bash
-uv run bench site build --out site/dist
-uv run bench site serve --port 8795
+uv run bench site build --out site/dist --accept-terms
+uv run bench site serve --dir site/dist --port 8795 --accept-terms
 ```
 
-This builds `site/dist/` (all core pages, product detail pages, offline fonts, and packed JSON summaries) and serves it locally on `http://127.0.0.1:8795/`.
+This builds `site/dist/` (including the Study 3 page, the lost-record explorer, the number check, offline fonts and packed JSON summaries) and serves it locally. Open `http://127.0.0.1:8795/study3` for Study 3. The file name `study3.html` also works.
+
+From 17 December 2026, hercyna.org is served by the Hercyna portal. Its Study 3 page is `https://hercyna.org/study3`. The static build in this repository is for readers who rebuild the site themselves.
 
 ## Rebuild the v1 table
 
 Released files of the ten v1 runs (`8` table runs plus `2` exploratory empty-baseline runs) live in `results/table/v1/`:
 
 ```bash
-uv run bench verdict results/table/v1/day13-table-*
+uv run bench verdict results/table/v1/day13-table-* --accept-terms
 ```
 
 ## Score your own memory
 
-1. Write an adapter with four methods: `reset`, `ingest`, `retrieve`, `close`. See `CONTRIBUTING.md`, `docs/adapter-guide.md`, and the Mem0, LangMem, and Graphiti adapters in `src/memory_bench/adapters/`.
-2. Point your product's model calls at the bench's local endpoint (`docs/product-proxy.md`) so every product shares the same memory-side model.
-3. Price the run first with `uv run bench dryrun`, then run with a dollar cap: `uv run bench run --protocol protocol/v2.json --cap-usd <n> ...`.
-4. Pack and verify the result (passing `--exploratory` unless running with frozen v2 table configs), then open a pull request:
-
-```bash
-uv run bench submit pack <run> --out submissions --exploratory
-uv run bench verify submissions/<system>/<date>-<slug>
-```
-
-## Product environments
-
-Each product's package pins conflicting dependencies, so each runs in its own virtual environment:
+1. Install the optional environment for any built-in memory product before running it (each product pins conflicting dependencies, so each runs in its own virtual environment):
 
 ```bash
 uv sync --extra mem0
@@ -110,20 +219,53 @@ UV_PROJECT_ENVIRONMENT=.venv-langmem uv sync --extra langmem
 UV_PROJECT_ENVIRONMENT=.venv-graphiti uv sync --extra graphiti
 ```
 
-Graphiti requires FalkorDB 6.0.2: `docker run -d --name bench-falkordb -p 127.0.0.1:6390:6379 falkordb/falkordb:6.0.2`.
+Graphiti requires FalkorDB 6.0.2 listening on host port `6390` (configured via `FALKORDB_HOST=127.0.0.1` and `FALKORDB_PORT=6390` in the adapter): `docker run -d --name bench-falkordb -p 127.0.0.1:6390:6379 falkordb/falkordb:6.0.2`.
+
+2. To score a new system, write and register an adapter with four methods (`reset`, `ingest`, `retrieve`, `close`) under `src/memory_bench/adapters/`, plus an optional config JSON under `configs/adapters/`. See `CONTRIBUTING.md`, `docs/adapter-guide.md` and the Mem0, LangMem and Graphiti adapters in `src/memory_bench/adapters/`.
+3. Point your product's model calls at the bench's local proxy endpoint (`docs/product-proxy.md`, selected via `--memory-side`) so every product shares the same memory-side model (`deepseek-v4.1-flash`) and embedder (`bge-m3`). Passing `--memory-side configs/memory-side/local-ollama.example.json` overrides `deepseek-v4.1-flash` with a local Ollama model for zero-API-cost local testing (copy that file and replace `"REPLACE-WITH-LOCAL-MODEL"` with a pulled Ollama chat model, plus pull its configured embedding model).
+4. Pull the local embedder (`ollama pull bge-m3` with `OLLAMA_HOST=http://127.0.0.1:11434`), run a zero-cost `--mock` smoke test on 20 cases, then export your decider API key (`ANTHROPIC_API_KEY` when using `configs/v3/deciders/haiku-5-5.json`, or `OPENCODE_API_KEY` when using an OpenCode decider config), price the run with `bench dryrun` and run with a hard dollar cap. **Wall-clock note:** full 300-case product ingests are slow (`Mem0` p50 `~118s/case`, `LangMem` `~113s/case`, `Graphiti` `~222s/case`), so start with `--n 20` before launching a full 300-case sweep:
+
+```bash
+# 1. Zero-cost mock smoke test (rule-oracle decider, no network)
+uv run bench run --mock --cases data/v3/chat_agent/table_cases.jsonl --n 20 --adapters bm25 --budgets 1000 --repeats 1 --out runs/smoke-mock --accept-terms
+
+# 2. Custom adapter mock smoke test (after registering toy_keyword under src/memory_bench/adapters/)
+uv run bench run --mock --cases data/v3/chat_agent/table_cases.jsonl --n 20 --adapters toy_keyword --budgets 1000 --repeats 1 --out runs/smoke-toy --accept-terms
+
+# 3. Local embedder setup and live exploratory run with a dollar cap
+ollama pull bge-m3
+export OLLAMA_HOST="http://127.0.0.1:11434"
+export ANTHROPIC_API_KEY="your-key"
+# Only needed if selecting an OpenCode decider config instead of haiku-5-5.json:
+# export OPENCODE_API_KEY="your-opencode-key"
+uv run bench dryrun --cases data/v3/chat_agent/table_cases.jsonl --n 20 --decider configs/v3/deciders/haiku-5-5.json --adapters configs/adapters/mem0-k25.json --budgets 1000 --repeats 3 --accept-terms
+uv run bench run --cases data/v3/chat_agent/table_cases.jsonl --n 20 --decider configs/v3/deciders/haiku-5-5.json --adapters configs/adapters/mem0-k25.json --memory-side configs/memory-side/local-ollama.example.json --budgets 1000 --repeats 3 --cap-usd 5.0 --out runs/my-run --accept-terms
+```
+
+When running LangMem or Graphiti, invoke `bench` from that product's virtual environment (`UV_PROJECT_ENVIRONMENT=.venv-langmem uv run bench ...` or `.venv-graphiti/bin/bench ...`).
+5. Pack and verify the result (passing `--exploratory` unless running with frozen table configs), then open a pull request:
+
+```bash
+uv run bench submit pack runs/my-run --out submissions --exploratory --accept-terms
+uv run bench verify submissions/<system>/<date>-<slug> --accept-terms
+```
+
+Add `--cases data/v3/chat_agent/table_cases.jsonl` to `bench verify` only when the run covers all 300 cases. A partial run such as `--n 20` fails the row check with it.
 
 ## Layout
 
 | Path | What |
 | --- | --- |
 | `src/memory_bench/` | engine, adapters, deciders, scoring, diagnostics, site, submission tools |
-| `protocol/` | frozen v1 and v2 protocols and preregistration |
-| `data/` | development and table cases (v1 and v2 `chat_agent`) |
+| `protocol/` | frozen v1, v2 and v3 protocols and preregistrations |
+| `data/` | development and table cases (v1, v2 and v3 `chat_agent`) |
 | `results/table/v1/` | released files of the v1 table runs |
 | `results/table/v2/chat_agent/` | released files of the 40-cell v2 `chat_agent` runs |
+| `results/v3/` | Study 3 (protocol v3) Build 1, Build 2 and secondary add-on outputs |
+| `paper_rebuild/` | offline Study 3 rebuild scripts, derived JSONs and ledger generator |
 | `docs/` | design specifications for each subsystem |
-| `site/` | site copy, brand assets, and media |
+| `site/` | site copy, brand assets and media |
 
 ## Licence
 
-Code under Apache-2.0 (`LICENSE`). Data, cases, and result files under CC BY 4.0 (`LICENSE-DATA`). See `CITATION.cff` for citation metadata.
+Code under Apache-2.0 (`LICENSE`). Data, cases and result files under CC BY 4.0 (`LICENSE-DATA`). See `CITATION.cff` for citation metadata. The companion paper is in preparation.

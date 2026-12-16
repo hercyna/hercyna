@@ -1,0 +1,148 @@
+{
+  "adapters": [
+    {
+      "config_label": "default",
+      "config_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "name": "full",
+      "product_version": "builtin"
+    },
+    {
+      "config_label": "e25",
+      "config_sha256": "5f518ec0dec05fa92eb4b2bc78c44fffed9285209756b43cf016e795e0c69dbc",
+      "name": "graphiti",
+      "product_version": "0.31.2"
+    }
+  ],
+  "attempts": 2,
+  "bootstrap": {
+    "reps": 10000,
+    "seed": 11
+  },
+  "budgets": [
+    1000
+  ],
+  "cap_usd": 9.066642,
+  "cases": {
+    "n": 300,
+    "path": "data/v3/chat_agent/table_cases.jsonl",
+    "sha256": "563461be05902a76f5eb5413680e1cb9eb5a6715303ea3390ef2c8f8a211271d"
+  },
+  "code": {
+    "git_commit": "08a554c31f1a2a1322a9cb52c4092c8a9bb0760f",
+    "version": "0.0.1"
+  },
+  "created": "2026-12-02T05:42:49+00:00",
+  "deciders": [
+    {
+      "id": "opencode-deepseek-v4.1-flash",
+      "key_source": null,
+      "meter_step": 5,
+      "model": "opencode/deepseek-v4.1-flash",
+      "opencode_binary_version": "2.3.0",
+      "opencode_version": "2.3.0",
+      "params": {},
+      "price": {
+        "as_of": "2026-11-23",
+        "input_per_m": 0.12,
+        "output_per_m": 0.48,
+        "source": "OpenCode Console pricing recorded 2026-11-23"
+      },
+      "prompt_version": "v1",
+      "snapshot_date": "2026-11-23",
+      "transport": "opencode_cli"
+    }
+  ],
+  "environment": {
+    "ledger": "v3",
+    "ledger_module": "ledger_v4",
+    "packages": {
+      "graphiti-core": "0.31.2",
+      "langmem": "not_installed",
+      "mem0ai": "not_installed"
+    },
+    "protocol_step": 2,
+    "python_version": "3.12.13",
+    "table_runner": "scripts/run_v3_table.py",
+    "table_runner_sha256": "c51cde20f5c98d2b867d2e17e09f593ec49fecf3905150aaf50588b2b615f742",
+    "venv_name": "venv-graphiti"
+  },
+  "error": null,
+  "files": {
+    "calls.jsonl": "e8c7ccf4b74cf4ba0c72a2dc76f335750c6015be86231ff1b28bd6e59f7b4722",
+    "health.json": "2104e06c9732ada409e46ed6a0372105967101d40b8a6f816b994bf456b55331",
+    "memory_calls.jsonl": "d40548cd403101d84a4ce9c55c08386ba3180da345e64d2fc2c1b71f4fdc7e6d",
+    "metrics.jsonl": "bc0435ac4f016aab7b8c21d1557308e6abc70880586b5ecf65234c477f9b4b66",
+    "spend.json": "386517e3a4ee0c255a80bd346dd4053723d0cb6e4c871f516cf9c4af01085d78",
+    "summary.json": "8e3d1c38c2299be97a823193238e838a3c880c4530aaefb7736461cd12489df7",
+    "timings.jsonl": "4be6f52f4f933026e63de0e48645db0c756c995a28ee0be58e5a38088c681ec6",
+    "view-audit.json": "7d866e579e00db27add9a2242ec9a7bfaad75aee48f0fcd220d1be3882973c92"
+  },
+  "finished": "2026-12-02T14:42:26+00:00",
+  "grade": "table",
+  "incomplete_cells": [
+    {
+      "cell": "graphiti/e25@1000",
+      "missing_cases": [
+        "cv3tabl1296280266-0016",
+        "cv3tabl1296280266-0023",
+        "cv3tabl1296280266-0102",
+        "cv3tabl1296280266-0104",
+        "cv3tabl1296280266-0180",
+        "cv3tabl1296280266-0196",
+        "cv3tabl1296280266-0207",
+        "cv3tabl1296280266-0208",
+        "cv3tabl1296280266-0209",
+        "cv3tabl1296280266-0221",
+        "cv3tabl1296280266-0234",
+        "cv3tabl1296280266-0246",
+        "cv3tabl1296280266-0258"
+      ]
+    }
+  ],
+  "ledger": "v3",
+  "memory_side": {
+    "chat_model": "deepseek-v4.1-flash",
+    "config_sha256": "6b010a180ff94079b07dc08670e67a8e84f46d1cd75f725f1a48c00561f8b4b4",
+    "embeddings_model": "bge-m3",
+    "id": "opencode-deepseek-v4.1-flash-bge-m3"
+  },
+  "meter_step": 5,
+  "parallel": 4,
+  "protocol": {
+    "path": "protocol/v3.json",
+    "protocol_sha256": "e6e6627c61eddf930296b8b3ff799f46aa45dac4e10022ebba01f46d4cb0f24c",
+    "steps": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "version": "v3"
+  },
+  "repeats": 3,
+  "run_id": "v3-b1-opencode-deepseek-v4.1-flash-graphiti",
+  "snapshots": {
+    "deciders": {
+      "opencode-deepseek-v4.1-flash": {
+        "model_id": "opencode/deepseek-v4.1-flash",
+        "opencode_version": "opencode v2.3.0",
+        "snapshot_date": "2026-11-23",
+        "transport": "opencode_cli"
+      }
+    },
+    "memory_side": {
+      "chat_model": "deepseek-v4.1-flash",
+      "chat_snapshot_date": "2026-11-23",
+      "embeddings_model": "bge-m3",
+      "embeddings_snapshot_date": "2026-11-23",
+      "id": "opencode-deepseek-v4.1-flash-bge-m3",
+      "opencode_version": "opencode v2.3.0"
+    },
+    "recorded_at_utc": "2026-12-02T14:42:26+00:00"
+  },
+  "started": "2026-12-02T14:37:47+00:00",
+  "state": "complete",
+  "track": "chat_agent",
+  "v3_cap_usd": 106.0,
+  "v3_stop_usd": 95.7
+}

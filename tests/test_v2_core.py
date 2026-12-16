@@ -175,7 +175,6 @@ def test_a6_phase1_decider_roster_and_provenance(tmp_path):
         anth = by_id[anth_id]
         assert anth["transport"] == "anthropic_command"
         assert anth["command"] == ["anthropic-api"]
-        assert "claude" not in anth["command"][0]
         assert anth["price"]["input_per_m"] > 0
         assert anth["price"].get("as_of")
         assert anth["price"].get("source")

@@ -1,0 +1,18 @@
+views-mem0 exit 0 20:46:10
+haiku-5-5 exit 1 at mem0 20:46:52
+views-langmem exit 0 02:07:27
+haiku-5-5 resume exit 1 at langmem 02:14:02
+opencode-qwen3.8-flash exit 1 at langmem 03:48:48
+opencode-glm-5.3-flash exit 1 at langmem 03:49:01
+opencode-deepseek-v4.1-flash exit 4 at langmem 08:14:54
+views-graphiti exit 4 08:15:08
+opencode-minimax-m3 exit 4 at langmem 08:15:19
+opencode-glm-5.3-flash resume exit 4 at langmem 08:15:27
+opencode-qwen3.8-flash resume exit 4 at langmem 08:15:32
+views-graphiti resume exit 0 12:15:02
+haiku-5-5 resume exit 1 at graphiti 12:18:32
+opencode-deepseek-v4.1-flash resume exit 0 15:14:51
+opencode-glm-5.3-flash resume exit 0 15:19:58
+opencode-minimax-m3 resume exit 0 15:23:25
+opencode-qwen3.8-flash resume exit 0 15:36:02
+haiku-5-5 resume exit 0 17:50:58

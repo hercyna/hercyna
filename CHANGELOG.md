@@ -2,6 +2,25 @@
 
 All notable changes to Hercyna, the agent-memory benchmark.
 
+## v3.0.0 (2026-12-17)
+
+### Added
+
+- **Study 3 (`protocol/v3.json`, `V3_PREREGISTRATION.md`, `data/v3/chat_agent/table_cases.jsonl`, `results/v3/table/chat_agent/`, `results/v3/build1/predictions.json`):** Preregistered protocol v3 evaluation (OSF `https://osf.io/sxum5`) using generator version `2`. Covers `300` synthetic multi-session chat cases (`H0` `150`, plus `H1`, `H2`, `H3`, `HU1` and `HU2` `30` each) across `5` gate-passing deciders. Compares `3` memory products (`mem0`, `langmem` and `graphiti`) against the full-history floor and `5` view baselines at a `1,000`-token budget and `3` repeats. Ships Build 1 outputs (`40` cells), registered analysis via `scripts/run_v3_predictions_d2.py` and spend reconciliation.
+- **Build 2 second fresh build (`results/v3/build2/`, `results/v3/build2_scored/predictions.json`, `scripts/run_v3_build2.py`, `scripts/run_v3_predictions_d4.py`):** Second fresh build of the `3` memory products from empty stores and empty caches on all `300` cases. Pairs rebuilt product views with unchanged Build 1 baselines and full-history floor, scored via `scripts/run_v3_predictions_d4.py`.
+- **Secondary add-on analyses (Add-ons A, B, C1 and C2):** Post-Build-2 secondary analyses on stored Build 1 views carrying no registered predictions. Covers abstainable multiple-choice question answering (Add-on A, `210` questions), a partial-view prompt sentence rerun (Add-on B), offline risk-coverage from primary repeats (Add-on C1) and a `0`-to-`100` prompt confidence field on `1` repeat (Add-on C2).
+- **One-command reproducibility bundle (`paper_rebuild/`):** Dedicated offline rebuild and verification suite. `bash paper_rebuild/rebuild.sh` verifies the `4` core derived JSON files; `bash paper_rebuild/rebuild.sh --all` additionally verifies Build 2 pooled rates, telemetry, provenance diagnosis, add-ons/spend audit, the full paper value ledger (`values_v3.tex`, `claims_v3.csv`), `study3-bundle.json`, and `scripts/check_v3_freeze.py`.
+- **Study 3 Observatory UI (`study3.html`, `index.html`, `/v2/` archive):** Promoted Study 3 (`protocol/v3.json`, `v3.0.0`) to the primary landing page (`index.html`) and dedicated interactive Study 3 page (`study3.html`: unranked Build 1 / Build 2 / Delta board, 5-decider accordions, 4-stage provenance explorer, worked-case inspector, secondary Add-ons A/B/C1/C2 and searchable 5,022-claim verifier), while preserving Study 2 (`chat.html`) and `/v2/` permalinks as archived Protocol v2 views with explicit Study 3 `P1` refutation banners.
+- **Public export checks (`scripts/export_public.py`, `CHARTER.md` amendment 1):** Added a narrowed protocol v3 freeze check to the export self-check (`scripts/check_v3_freeze.py`, forgiving only the omitted workstation script `scripts/v3_power.py`; see `docs/freeze.md`). Added leak-scan allow-listing for the two single documented legacy lines inside frozen `results/v3/power.json` and `scripts/v3_dev_audit.py` so both ship byte-identical to `protocol/v3.json`. Added opt-in `--include-views` export for the `8` canonical Study 3 stored synthetic view files under `LICENSE-DATA`.
+- **Release copies of rebuild inputs (`paper_rebuild/`):** The released Add-on B `metrics.jsonl` files drop the deciders' free-text reasons under `CHARTER.md` rule 8, with the original and stripped sha256 of each file recorded in `results/v3/build1/DEVIATIONS.md`. The two Build 2 process logs (`exits.txt` and `watchdog.log`) ship in `paper_rebuild/external_logs/`.
+- **Post hoc checks (`paper_rebuild/posthoc_p3_and_slots.py`):** Two checks that were not preregistered, on the stored rows only: P3 without the conflicting-rules cases, and request slots as the resampling unit. They change no registered result.
+- **Exploratory E1 and E2 outputs (`results/v3/exploratory_posthoc/`):** Exploratory, post hoc and not preregistered: E1 and E2 outputs in results/v3/exploratory_posthoc/. They change no registered result.
+
+### Release notes
+
+- **Frozen protocol v3 files (`results/v3/power.json`, `scripts/v3_dev_audit.py`):** Both files are SHA-256 frozen in `protocol/v3.json` and ship byte-identical so independent freeze verification succeeds without altering recorded hashes. Each carries one documented legacy workstation comment/metadata line allow-listed in the export scanner.
+- **Stored synthetic views (`--include-views`):** Under `CHARTER.md` section 5 rule 8 (amendment 1), the `8` canonical Study 3 stored synthetic view files (`results/v3/table/chat_agent/_shared_views/` and `results/v3/build2/chat_agent/_shared_views/`) may be released under `LICENSE-DATA` when exported with `--include-views`.
+
 ## v2.0.0-rc1 (2026-11-25)
 
 Experimental results. See TERMS.md.
@@ -14,7 +33,7 @@ Experimental results. See TERMS.md.
 - **Protocol v2 (`protocol/v2.json`, Steps 1–9):** `chat_agent` multi-session evaluation track (`300` table cases in `data/v2/chat_agent/table_cases.jsonl`, `6` causal mechanisms `H0–H3`, `HU1–HU2`, `5` discrete actions, balanced workflow slots and override lags).
 - **Shared memory-side proxy & view stage (`Step 6`):** single-pass shared ingestion across deciders (`deepseek-v4.1-flash` + `bge-m3`), per-view audit (`view-audit.json`), and shared view reuse.
 - **Released v2 `chat_agent` table (`results/table/v2/chat_agent/`):** `40` verified, text-free cells (`5` gate-passing deciders across Anthropic Haiku 5.5 and OpenCode DeepSeek V4.1 Flash, GLM 5.3 Flash, MiniMax M3, and Qwen 3.8 Flash x `8` systems at `1,000`-token budget, `3` repeats), plus pooled verdict (`results/verdicts/v2-chat-agent.json`).
-- **Step 9 append-only ledger adjustments (`ledger_v3.py`, `ledger_adjustments.jsonl`):** reconciles every uncached call-log row against `spend.json` within `\$0.005`.
+- **Step 9 append-only ledger adjustments (`ledger_v3.py`, `ledger_adjustments.jsonl`):** reconciles every uncached call-log row against `spend.json` within `$0.005`.
 - **Exploratory v2 Chat UI (`chat.html`):** full-row separating product pairs with `Lower wrong action` / `Higher wrong action` labels (no rank numbers), inclusion-exclusion gated-case split line (`validity fails + ingest errors − both → gated`), decider floors in table headers, Chow decision-cost grid, and ACBI conflict hazard panel.
 - **Offline cause-split diagnostic (`diagnostics/cause_split.py`):** zero-cost cache-replay store dump (`Mem0`, `LangMem`, `Graphiti`) and 4-way cause attribution (`not_stored`, `stored_not_returned`, `returned_not_used`, `conflict_returned`) with paired-bootstrap 95% intervals.
 - **Release metadata:** `CITATION.cff`, `CONTRIBUTING.md`, GitHub Actions workflow (`.github/workflows/ci.yml`), and v2 submission auto-detection in `submit/verify.py`.

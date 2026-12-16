@@ -1,0 +1,13 @@
+dedup: rows_in=83805 rows_out=41805 dropped_identical=42000
+dedup: haiku-5-5 dropped gate=2100 floor=6300 view=0
+dedup: opencode-deepseek-v4.1-flash dropped gate=2100 floor=6300 view=0
+dedup: opencode-glm-5.3-flash dropped gate=2100 floor=6300 view=0
+dedup: opencode-minimax-m3 dropped gate=2100 floor=6300 view=0
+dedup: opencode-qwen3.8-flash dropped gate=2100 floor=6300 view=0
+dedup: rows_in=16998 rows_out=13290 dropped_identical=3708
+dedup: haiku-5-5 dropped gate=0 floor=0 view=741
+dedup: opencode-deepseek-v4.1-flash dropped gate=0 floor=0 view=876
+dedup: opencode-glm-5.3-flash dropped gate=0 floor=0 view=702
+dedup: opencode-minimax-m3 dropped gate=0 floor=0 view=834
+dedup: opencode-qwen3.8-flash dropped gate=0 floor=0 view=555
+wrote=results/v3/build2_scored/predictions.json build1_rows=41805 build2_rows=13290

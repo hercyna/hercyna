@@ -231,14 +231,16 @@ class ToyDictAdapter(MemoryAdapter):
 
 
 def test_r10_c2_c3_c4_front_page_finding_limits_and_positioning(tmp_path):
-    """C2, C3, C4: site renders exploratory cause split on front page, honest limits on site/README, and positioning doc."""
+    """Site renders exploratory cause split, honest limits on site/README, and positioning doc."""
     out = tmp_path / "site"
     build_site(REPO_ROOT, out, built_at="2026-11-25T12:00:00+00:00")
     index_html = (out / "index.html").read_text(encoding="utf-8")
     chat_html = (out / "chat.html").read_text(encoding="utf-8")
     method_html = (out / "method.html").read_text(encoding="utf-8")
 
-    # C2: Front-page finding & exploratory cause split
+    # Exploratory cause split on chat.html and Study 3 summary on index.html
+    assert 'href="study3.html#board"' in index_html
+    assert 'href="chat.html#chat-board"' in index_html
     for phrase in (
         'id="cause-split"',
         *(html.escape(_CAUSE_SENTENCES[k]) for k in ("graphiti", "mem0", "langmem")),
@@ -246,16 +248,18 @@ def test_r10_c2_c3_c4_front_page_finding_limits_and_positioning(tmp_path):
         "By rule",
         "exploratory",
     ):
-        assert phrase in index_html, f"Missing in index.html: {phrase}"
         assert phrase in chat_html, f"Missing in chat.html: {phrase}"
 
-    # C4: What this does not show on site + README
+    # What this does not show on site + README
     for page_name, html_text in (("index.html", index_html), ("chat.html", chat_html), ("method.html", method_html)):
         assert "What this does not show" in html_text, page_name
         assert "Five deciders" in html_text, page_name
         assert "Synthetic cases" in html_text, page_name
-        assert "Ingest-error cases left out" in html_text, page_name
-        assert "exploratory" in html_text, page_name
+        if page_name == "index.html":
+            assert "Ingest failures and adapter scope" in html_text, page_name
+            assert "Mem0 drops 2 cases" not in html_text, page_name
+        else:
+            assert "Ingest-error cases left out" in html_text, page_name
         assert "One chat track only" in html_text, page_name
 
     # Public wording, zero em dash, zero Rank #, zero AI-generated across all 7 pages

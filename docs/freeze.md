@@ -1,14 +1,28 @@
-# Protocol freeze (design, fixed on Day 9)
+# Protocol freeze specification
 
-Sources: charter section 5.
+This document specifies how Hercyna freezes benchmark code, adapter configs, decider configs and case datasets with SHA-256 manifests (`protocol/v3.json`, `protocol/v2.json` and `protocol/v1.json`) under `CHARTER.md` section 5.
 
-## 1. Files
+## 1. Files and quick verification
 
-| File | Written by | Holds |
-| --- | --- | --- |
-| `protocol/v1.spec.json` | hand, committed | What is frozen: path lists, globs and parameter values. No hashes |
-| `protocol/v1.json` | `bench freeze` | The spec, plus a sha256 for every matched file, plus one sha256 per step, the step dates and the git commit at freeze time |
-| `protocol/PREREGISTRATION.md` | hand | Hypotheses, the separation rule in words, the power note. Its sha256 is in `v1.json` |
+| Protocol | Manifest | Preregistration | Verifier command |
+| --- | --- | --- | --- |
+| **v3 (Study 3, current)** | `protocol/v3.json` | `V3_PREREGISTRATION.md` (OSF `sxum5`) | `uv run python scripts/check_v3_freeze.py` (public export) or `uv run bench freeze --check --protocol protocol/v3.json --accept-terms` (full checkout) |
+| **v2 (Study 2, archived)** | `protocol/v2.json` | `protocol/v2.spec.json` | `uv run bench freeze --check --protocol protocol/v2.json --accept-terms` |
+| **v1 (Study 1, archived)** | `protocol/v1.json` | `protocol/PREREGISTRATION.md` | `uv run bench freeze --check --protocol protocol/v1.json --accept-terms` |
+
+Each manifest records the frozen spec, a SHA-256 for every matched file, one `step_sha256` per step, the step timestamps, the git commit at freeze time and the top-level `protocol_sha256`.
+
+### Protocol v3 walkthrough (current)
+
+Protocol v3 (`protocol/v3.json`, `protocol_sha256` `e6e6627c...`) freezes Study 3 in 4 cumulative steps:
+1. **Step 1:** frozen scoring code, decider configs (`5` gate-passing deciders), adapter configs (`mem0/k25`, `langmem/c25`, `graphiti/e25` sharing `deepseek-v4.1-flash` + `bge-m3`), and environment lock (`pyproject.toml`, `uv.lock`).
+2. **Step 2:** `dev-B` gate cases and gate verification.
+3. **Step 3:** prose preregistration (`V3_PREREGISTRATION.md`, OSF `sxum5`) and power analysis (`results/v3/power.json`).
+4. **Step 4:** table seed (`1296280266`) and `300` synthetic `chat_agent` table cases (`data/v3/chat_agent/table_cases.jsonl`).
+
+Use `uv run python scripts/check_v3_freeze.py` in public exports (it runs the same frozen SHA-256 verifier while forgiving only the omitted workstation script `scripts/v3_power.py`) or `uv run bench freeze --check --protocol protocol/v3.json --accept-terms` in full research checkouts.
+
+Earlier protocols (`protocol/v2.json` for archived Study 2 and `protocol/v1.json` for archived Study 1) follow the same schema (`memory_bench.protocol_spec/1`), illustrated below for v1.
 
 ## 2. The spec
 
@@ -51,7 +65,7 @@ Sources: charter section 5.
 }
 ```
 
-Step 2 was filled on Day 10 (seed drawn 2026-11-19). Before that `bench freeze --step 2` refuses while any step-2 value is null or a step-2 file is missing.
+Step 2 was populated once the table seed was drawn (`2026-11-19`). Before that, `bench freeze --step 2` refuses while any step-2 value is null or a step-2 file is missing.
 
 ## 3. `bench freeze`
 
@@ -63,31 +77,44 @@ Step 2 was filled on Day 10 (seed drawn 2026-11-19). Before that `bench freeze -
   - `protocol_sha256` at the top = sha256 of the canonical JSON of all frozen steps. It changes when step 2 is added; that is expected and recorded.
 - `bench freeze --check [--protocol protocol/v1.json]`
   - Recomputes every hash of every frozen step. Prints one line per mismatch: path, expected, actual (hashes only, never contents). Exit 0 when all match, 4 otherwise.
-  - **Public export exclusion (`scripts/run_phase1_table.py`):** Protocol v2 Step 8 records the SHA-256 of `scripts/run_phase1_table.py` (`protocol/v2.json`). Because lines 24 and 678 of that frozen maintainer workstation runner contain a local `PATH` prefix and cannot be edited without changing the frozen Step 8 hash, `scripts/run_phase1_table.py` is omitted from the public export. In private checkouts (`scripts/export_public.py` present), `bench freeze --check --protocol protocol/v2.json` requires `scripts/run_phase1_table.py` and verifies its exact SHA-256; in public exports (`scripts/export_public.py` absent), `check_protocol` allows that single documented orchestrator to be missing from disk while strictly verifying its hash if present, every other frozen file hash, `step_sha256`, and `protocol_sha256`.
+  - **Public export exclusions (`scripts/run_phase1_table.py`, `scripts/v3_power.py`):** Two maintainer workstation orchestration scripts are hashed in `protocol/v2.json` (Step 8) and `protocol/v3.json`, respectively, and contain local workstation `PATH` prefixes that cannot be edited without changing their frozen hashes. Both are omitted from public exports. For protocol v2, `bench freeze --check --protocol protocol/v2.json` verifies every shipped frozen file, `step_sha256` and `protocol_sha256` while permitting `scripts/run_phase1_table.py` to be absent in public exports. For protocol v3, `scripts/check_v3_freeze.py` is the public-subset SHA-256 freeze verifier: it runs the same frozen verification logic against `protocol/v3.json` and forgives only a missing `scripts/v3_power.py` (an altered copy still fails).
+
+Note on frozen decider configs: two configs in `configs/v2/deciders/` and one in `configs/v3/deciders/` record in their description that models under test are invoked through the API rather than a command-line wrapper. The files are frozen in the protocol manifests and ship byte-identical.
+
+### Downloader verification checklist
+
+Checks a downloader can run from the repository root (these match the public export's own self-checks):
+
+1. `uv sync`
+2. `uv run bench freeze --check --protocol protocol/v2.json --accept-terms`
+3. `uv run python scripts/check_v3_freeze.py` (public-subset v3 freeze verifier)
+4. `uv run bench verify results/table/v2/chat_agent/haiku-5-5/bm25 --protocol protocol/v2.json --cases data/v2/chat_agent/table_cases.jsonl --accept-terms`
+5. `uv run bench verdict --accept-terms results/table/v1/day13-*`
+6. `uv run bench quickstart --mock --accept-terms`
+7. `uv run pytest -q`
+
+To rebuild and verify the core derived numbers, run `bash paper_rebuild/rebuild.sh`. To run the full Study 3 verification (all derived JSONs, ledger `values_v3.tex` and `claims_v3.csv`, `study3-bundle.json`, and `scripts/check_v3_freeze.py`), run `bash paper_rebuild/rebuild.sh --all` (see `paper_rebuild/README.md`).
 
 ## 4. Run grade
 
-`bench run` gets `--protocol PATH`. Without it every run is `"grade": "exploratory"`, as today.
+`bench run` accepts `--protocol PATH`. Without it, every run is stamped `"grade": "exploratory"`.
 
-With it the engine checks, before any model call:
+With `--protocol PATH`, the engine checks before any model call:
 1. `freeze --check` passes for all frozen steps.
 2. The decider id is in `values.deciders`; the run's systems are a subset of `values.systems`; budgets, repeats, boot seed and reps equal the frozen values.
-3. Product adapters: the installed package version equals `product_pins`; the adapter config file's sha256 equals the frozen one; the memory-side config's sha256 equals the frozen one.
-4. If step 2 is frozen: the cases file sha256 equals the frozen `data/table/cases.jsonl`. If step 2 is not frozen: the run is still exploratory (no table cases yet), and the manifest says why.
+3. For product adapters: the installed package version equals `product_pins`, the adapter config file's SHA-256 equals the frozen hash and the memory-side config's SHA-256 equals the frozen hash.
+4. Once the table-cases step is frozen, the cases file SHA-256 equals the frozen table cases file.
 
-Any failure: the run stops with exit 2 and a message naming the failed check. No silent downgrade when `--protocol` is passed.
-All pass and step 2 frozen: `"grade": "table"`.
-The manifest gets `"grade"` and `"protocol": {"path", "protocol_sha256", "steps": [..]}`. `summary.json` gets `"grade"`. The report and the site show the grade.
-A resumed run must pass the same checks again.
+Any failure exits with code `2` naming the failed check (no silent downgrade when `--protocol` is passed). When all checks pass, the manifest and `summary.json` record `"grade": "table"` together with `protocol_sha256` and the frozen steps. Resumed runs re-verify these checks.
 
-## 5. `bench stability RUN` (S9.2)
+## 5. `bench stability RUN`
 
-Writes `RUN/stability.json` (text-free): per decider, per system (`full` included): gated cases, cases with the same action on every repeat, the share, and the share of later repeats that differ from repeat 1. Prints a table. Pure function `repeat_stability(rows)` in `scoring/stability.py`.
+Writes `RUN/stability.json` (text-free): per decider and per system (`full` included), reports gated cases, cases with the same action on every repeat, the unanimous share and the share of later repeats that differ from repeat 1. Implemented by `repeat_stability(rows)` in `src/memory_bench/scoring/stability.py`.
 
-## 6. `bench power RUN [--pairs K] [--power 0.8]` (S9.4)
+## 6. `bench power RUN [--pairs K] [--power 0.8]`
 
-Per decider, from per-case headline values over gated cases: SE of each system's headline, SE of each pair's paired difference, and the minimum detectable difference `(z(1 - a/2) + z(power)) * SE` at `a = 0.05` and at the Holm worst case `a = 0.05 / K` (default K = 3). Prints, writes `RUN/power.json`. Normal approximation, labelled as such.
+Computes per-decider standard errors of each system's headline metric and each pair's paired difference over gated cases, plus the normal-approximation minimum detectable difference `(z(1 - a/2) + z(power)) * SE` at `a = 0.05` and at the Holm worst case `a = 0.05 / K` (default `K = 3`). Writes `RUN/power.json`.
 
-## 7. Tests
+## 7. Test coverage
 
-Temp git repo fixtures. Freeze then check passes; edit one byte, check fails naming that file; a dirty tree refuses; a re-freeze refuses; step 2 with a null value refuses; a run with `--protocol` and a wrong budget refuses; a run with a mock decider not in the list refuses; exploratory without the flag; stability and power on a small hand-made metrics file with known answers.
+`tests/test_freeze.py` covers protocol freezing, hash verification, single-byte tamper detection, dirty-tree refusal, re-freeze refusal, null step-value refusal, `--protocol` budget/decider validation, exploratory grading and `stability`/`power` scoring on deterministic fixtures.

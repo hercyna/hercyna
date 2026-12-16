@@ -18,7 +18,7 @@ A memory system reads the history and returns a view of at most 1,000 tokens. Th
 
 ## Rates and intervals
 
-Each row reports three rates side by side: wrong action, withheld action and right action. Withheld action means the agent asked for more information when the records were enough. The headline is excess wrong action: the wrong-action rate minus the decider's floor. Intervals are 95 percent paired bootstrap intervals over cases with 1000 resamples. Failed ingests are left out and counted on the product's row: 2 for Mem0 and 13 for Graphiti. A product may leave out at most 5 percent of cases.
+Each row reports three rates side by side: wrong action, withheld action and right action. Withheld action means the agent asked for more information when the records were enough. The headline is excess wrong action: the wrong-action rate minus the decider's floor. Intervals are 95 percent paired bootstrap intervals over cases with 1000 resamples. Failed ingests are left out and counted on the product's row, in the version 2 run: 2 for Mem0 and 13 for Graphiti. A product may leave out at most 5 percent of cases.
 
 ## The frozen rule and the board
 

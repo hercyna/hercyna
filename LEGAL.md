@@ -1,6 +1,6 @@
-# Legal Notice and Licences (DRAFT, for review)
+# Legal Notice and Licences
 
-Status: DRAFT, for review. Not legal advice.
+Not legal advice.
 
 ## Plain-Language Summary
 

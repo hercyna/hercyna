@@ -1,0 +1,57 @@
+{
+  "by_adapter": {
+    "langmem": {
+      "cached_calls": 837,
+      "calls": 1740,
+      "input_tokens": 1632838,
+      "output_tokens": 579293,
+      "usd": 1.184994
+    }
+  },
+  "by_decider": {
+    "opencode-minimax-m3": {
+      "cached_calls": 837,
+      "calls": 1740,
+      "input_tokens": 1632838,
+      "output_tokens": 579293,
+      "usd": 1.184994
+    }
+  },
+  "by_stage": {
+    "floor": {
+      "cached_calls": 0,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0
+    },
+    "gate": {
+      "cached_calls": 0,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0
+    },
+    "view": {
+      "cached_calls": 837,
+      "calls": 1740,
+      "input_tokens": 1632838,
+      "output_tokens": 579293,
+      "usd": 1.184994
+    }
+  },
+  "cached_calls": 837,
+  "cached_input_tokens": 1513608,
+  "cached_output_tokens": 531383,
+  "calls": 1740,
+  "cap_usd": 106.0,
+  "estimated_calls": 0,
+  "input_tokens": 1632838,
+  "ledger": "v3",
+  "memory_side_usd": 0.0,
+  "output_tokens": 579293,
+  "run_cap_usd": 95.55,
+  "stop_usd": 95.7,
+  "total_usd": 1.184994,
+  "unpriced_calls": 0
+}

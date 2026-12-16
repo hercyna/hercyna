@@ -27,6 +27,11 @@
 		respond `{"ok":true}` 200
 	}
 
+	# Study 3 clean route. /study3 serves study3.html and study3.html keeps working.
+	# The page uses relative links, so /study3/ redirects to /study3.
+	redir /study3/ /study3 301
+	rewrite /study3 /study3.html
+
 	@immutable {
 		path /fonts/* /media/* /og/* /favicon* /apple-touch-icon.png
 	}

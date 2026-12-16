@@ -86,5 +86,16 @@ The LENS run showed most harm is withheld action: 57.6 points of abstention agai
 6. **Table cases come from a fresh seed** drawn at freeze time. The 300 LENS cases (seed 11) are the development set. Reason: they shaped the prompts and they are public.
 7. Fresh seeds each quarter stay with the maintainer until the quarter's table is out. Then they are released.
 8. Released metric files hold action names, flags, counts, timings and hashes. No view, note or prompt text. Views go only into a vendor's own pack.
+
+   **Amendment 1 to section 5, rule 8 (Study 3 stored synthetic view text).** Rule 8 stays in force for notes and prompts. For Study 3 only, the stored synthetic memory view text may be released in the public v3 archive under the data license (LICENSE-DATA, CC-BY-4.0), on these conditions:
+   1. Only the canonical stored views ship: `results/v3/table/chat_agent/_shared_views/<system>/views.jsonl` (Build 1) and `results/v3/build2/chat_agent/_shared_views/<system>/views.jsonl` (Build 2). The per-decider and `_view_builds` private copies are byte-identical to these and stay out.
+   2. The views pass the export leak scan (secrets, keys, emails, absolute paths, private banned words and private terms) with no real hit. A false hit inside a SHA-256 digest or inside an ordinary word is recorded as such.
+   3. Notes, memory-call logs, caches and decider prompts stay out, unless they are themselves synthetic. Synthetic case files already released are not affected.
+   4. The public CHARTER extract adds this amendment under rule 8, with its approval date, so readers see the current rule.
+   5. The export ships views only when run with `--include-views`. Without the flag, views stay out as today.
+
+   Reason: the north star lists a public v3 release with Study 3 cases, views, decisions, ledgers and analysis code. Releasing the stored views lets a reader rebuild every paper number from the same inputs the deciders saw.
+
+   Approval: approved by the project owner in chat 2026-12-03 11:48 PM PT.
 9. Adapters see rendered records and the query. They never see `a_star`, the mechanism or the planted event ids. A test enforces this.
 

@@ -261,7 +261,7 @@ BIBTEX_ENTRY = (
     "@software{ratnavarma2026hercyna,\n"
     "  author = {Ratnavarma, FNU},\n"
     "  title = {Hercyna: Decision-Scored Agent Memory Benchmark},\n"
-    "  version = {2.0.0-rc1},\n"
+    "  version = {3.0.0},\n"
     "  year = {2026},\n"
     "  url = {https://github.com/hercyna/hercyna},\n"
     "  note = {Experimental results. See TERMS.md.}\n"
@@ -301,8 +301,14 @@ def _jsonld_tag(obj: dict) -> str:
     return f'<script type="application/ld+json">{payload}</script>'
 
 
-def _inject_jsonld(pages: dict[str, str], site_url: str, sha8: str | None) -> None:
-    """Add schema.org JSON-LD to the home page and the chat table page. Text fields reuse each page's meta description."""
+def _inject_jsonld(
+    pages: dict[str, str],
+    site_url: str,
+    sha8: str | None,
+    *,
+    sha8_v3: str | None = None,
+) -> None:
+    """Add schema.org JSON-LD to the home, Study 3, and chat table pages. Text fields reuse each page's meta description."""
     base = site_url.rstrip("/")
     repo = "https://github.com/hercyna/hercyna"
     author = {"@type": "Person", "name": "FNU Ratnavarma"}
@@ -319,6 +325,21 @@ def _inject_jsonld(pages: dict[str, str], site_url: str, sha8: str | None) -> No
         ]
         tag = _jsonld_tag({"@context": "https://schema.org", "@graph": graph})
         pages["index.html"] = pages["index.html"].replace("</head>", tag + "</head>", 1)
+    if "study3.html" in pages:
+        ds3 = {
+            "@context": "https://schema.org", "@type": "Dataset",
+            "name": "Hercyna Study 3 agent memory dataset and ledger",
+            "description": _page_description(pages["study3.html"]),
+            "url": f"{base}/study3", "creator": author,
+            "publisher": {"@type": "Organization", "name": "Hercyna", "url": f"{base}/"},
+            "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": True,
+            "version": f"protocol v3 {sha8_v3}" if sha8_v3 else "protocol v3",
+            "distribution": [
+                {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{base}/data/study3-bundle.json"},
+                {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{base}/packs/protocol-v3.json"},
+            ],
+        }
+        pages["study3.html"] = pages["study3.html"].replace("</head>", _jsonld_tag(ds3) + "</head>", 1)
     if "chat.html" in pages:
         stem = f"hercyna-v2-chat-{sha8}" if sha8 else "hercyna-v2-chat"
         ds = {
@@ -410,11 +431,21 @@ def _per_write(system: str, config: Any) -> int | None:
     return None
 
 
+def _config_basis(system: str, config: Any) -> str | None:
+    """"package defaults" or "package quickstart", read from the description of the matching adapter config. None when
+    no config file says so. Never assumed."""
+    for p in sorted(CONFIGS_DIR.glob("*.json")) if CONFIGS_DIR.is_dir() else []:
+        c = _json(p) or {}
+        if c.get("adapter") == system and c.get("config_label") == config:
+            return next((b for b in ("package defaults", "package quickstart") if b in str(c.get("description"))), None)
+    return None
+
+
 def _config_line(system: str, config: Any, budget: Any) -> str:
     if system in BASELINES:
         return f"{config} · {budget} tokens"
-    n = _per_write(system, config)
-    return f"bench config · {n} records per write" if n is not None else f"bench config · {config}"
+    n, basis = _per_write(system, config), _config_basis(system, config) or f"config {config}"
+    return f"{basis} · {n} records per write" if n is not None else basis
 
 
 def _row_data(r: dict, did: str) -> dict:
@@ -446,7 +477,7 @@ def _tiers(verdict: dict | None) -> dict[str, int]:
     number of products that separate below it on every decider (competition ranking). Products that did not
     separate share a rank. Baselines are never ranked (the rule compares products only).
 
-    Not rendered since Day 14 (owner decision on review B1): the board prints no rank, because a lower wrong-action
+    Not rendered on the public board: no rank numbers are printed, because a lower wrong-action
     rate can come from withholding. Kept for the rule's record and its test."""
     lower: dict[str, set] = {}
     for pair, direction in (verdict or {}).get("pairs") or []:
@@ -961,6 +992,131 @@ def _hero(vals: dict, *, has_v2_chat: bool = False, root: Path | None = None) ->
             + f'{_job(JOB_CMD, gate_id="terms-hero")}<p class="cli-note">{E(JOB_NOTE)}</p></div></div></section>')
 
 
+def _hero_v3(bundle: dict, proto_v3: dict | None, *, root: Path | None = None) -> str:
+    v3_vals = _proto_values(proto_v3 or {})
+    meta_b = bundle.get("meta") or {}
+    decs = meta_b.get("deciders") or list(_STUDY3_DECIDER_LABELS.keys())
+    seed = v3_vals.get("table_seed", 1296280266)
+    n_cases = int(meta_b.get("n_cases") or v3_vals.get("n_table_cases") or 300)
+    boot_reps = v3_vals.get("boot_reps", 10000)
+    osf_raw = str(meta_b.get("osf_id") or "sxum5")
+    osf_short = osf_raw.rsplit("/", 1)[-1]
+    meta = [
+        (f"{len(decs)} deciders", " · ".join(decs)),
+        (f"{n_cases} cases", f"Study 3 synthetic chat · seed {seed} · OSF {osf_short}"),
+        ("95% intervals", f"paired bootstrap, {boot_reps} resamples"),
+    ]
+    dl = "".join(f"<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>" for v, k in meta)
+    hb = meta_b.get("honesty_banner") or {}
+    finding = _s3_clean(
+        hb.get("summary")
+        or "In preregistered Study 3 (300 cases, 5 deciders and two fresh memory builds from empty stores and caches), P1 and P2 failed while 5 of 7 predictions held across both builds."
+    ) + f" Verbatim baselines (BM25, Hybrid and Dense) achieved higher right action than every memory product, while products had nearly equal wrong-action rates ({_s3_consts(bundle)['wrong_range']})."
+    return (
+        '<section class="hero"><div>'
+        f'<h1>{E(HOOK[0])} <em>{E(HOOK[1])}</em></h1>'
+        f'<p class="hero-lead">{E(SUBLINE)}</p>'
+        f'<p class="hero-finding">{E(finding)}</p>'
+        '<div class="hero-cta"><a class="btn solid" href="study3.html#board">Explore Study 3 Board</a>'
+        '<a class="btn" href="chat.html#chat-board">Protocol v2 (Archived Study 2)</a>'
+        '<a class="btn" href="submit.html">Submit your memory</a></div></div>'
+        f'<div class="hero-right"><dl class="hero-meta" data-protocol="v3">{dl}</dl>'
+        '<div class="cli-box"><p class="cli-top"><span>Run it on your machine</span><span>20 cases · no key</span></p>'
+        + _terms_gate_box(root, "terms-hero", "Terms notice (tick before copy)")
+        + f'{_job(JOB_CMD, gate_id="terms-hero")}<p class="cli-note">{E(JOB_NOTE)}</p></div></div></section>'
+    )
+
+
+def _v3_kpis(bundle: dict, proto_v3: dict | None) -> str:
+    c = _s3_consts(bundle)
+    sha8 = str((proto_v3 or {}).get("protocol_sha256") or (bundle.get("meta") or {}).get("protocol_sha256") or "")[:8]
+    fail_ids = {f["id"] for f in c["failures"]}
+    ok_prod = [label for sid, label in (("langmem", "LangMem"), ("mem0", "Mem0"), ("graphiti", "Graphiti")) if sid not in fail_ids]
+    fail_v = " · ".join(f'{f["label"]} {f["b1"]} of {c["n_cases"]} B1, {f["b2"]} of {c["n_cases"]} B2' for f in c["failures"]) or "None"
+    fail_both = " ".join(f'{f["label"]}: {f["both"]} in both builds.' for f in c["failures"] if f["both"] is not None)
+    items = [
+        (
+            "Preregistered Study 3",
+            f'<span class="v teal">{E(c["held_n"])} of {E(c["total_n"])} predictions held</span>'
+            f'<small>{E(_s3_join(c["failed_ids"]))} failed. {E(_s3_join(c["held_ids"]))} held on Build 1 and Build 2.</small>',
+        ),
+        (
+            "Every-decider rule",
+            f'<span class="v stop">{E(c["pairs"])} product pairs separated</span>'
+            f'<small>{E(RULE_TEXT[0].upper() + RULE_TEXT[1:])}. Complete-case wrong action {E(c["wrong_range"])} across products.</small>',
+        ),
+        (
+            "Study 3 grid &amp; budget",
+            f'<span class="v">{E(c["n_cases"])} cases · {E(c["budget"])} tokens</span>'
+            f'<small>{E(c["n_deciders"])} deciders · {E(c["repeats"])} repeats · two fresh builds · ${E(c["spend"])} ledger ({E(sha8)})</small>',
+        ),
+        (
+            "Failed ingests",
+            f'<span class="v">{E(fail_v)}</span>'
+            f'<small>{E(fail_both)} {E(_s3_join(ok_prod))} failed none. Line: {E(c["fail_thr"])}% of {E(c["n_cases"])} cases.</small>',
+        ),
+    ]
+    body = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in items)
+    return f'<dl class="kpis" data-n="{len(items)}" data-protocol="v3">{body}</dl>'
+
+
+def _v3_summary_board(bundle: dict) -> str:
+    raw_sys = {s.get("id"): s for s in (bundle.get("systems") or []) if isinstance(s, dict)}
+    n_cases = _s3_consts(bundle)["n_cases"]
+    rows_html = []
+    last_grp = ""
+    for sid, label, grp, glabel in _STUDY3_SYSTEMS:
+        if glabel != last_grp:
+            last_grp = glabel
+            rows_html.append(f'<tr class="grp-row"><td colspan="7">{E(glabel)}</td></tr>')
+        src = raw_sys.get(sid) or {}
+        r = ((src.get("build1") or {}).get("complete")) or {}
+        w, h, rt = float(r.get("wrong", 0) or 0), float(r.get("withheld", 0) or 0), float(r.get("right", 0) or 0)
+        tot = (w + h + rt) or 1.0
+        wp, hp = round(w / tot * 100), round(h / tot * 100)
+        rp = max(0, 100 - wp - hp)
+        ing = src.get("ingest_failures") or {}
+        f1 = int(ing.get("build1_failed", 0) or 0)
+        pct1 = ing.get("build1_pct")
+        ing_txt = f"{f1} of {n_cases}" + (f" ({float(pct1):.1f}%)" if f1 and pct1 is not None else "")
+        sp = (src.get("spend") or {}).get("build1_total_usd")
+        sp_txt = "n/a" if sp is None else f"${float(sp):.2f}"
+        btitle = f"{label}: Wrong {w:.3f}, Withheld {h:.3f}, Right {rt:.3f}"
+        bar_svg = (
+            f'<svg class="bar-svg" viewBox="0 0 100 12" width="96" height="12" role="img" aria-label="{E(btitle)}">'
+            f'<title>{E(btitle)}</title>'
+            f'<rect x="0" y="0" width="{wp}" height="12" fill="var(--rust)"/>'
+            f'<rect x="{wp}" y="0" width="{hp}" height="12" fill="var(--amber)"/>'
+            f'<rect x="{wp + hp}" y="0" width="{rp}" height="12" fill="var(--teal)"/></svg>'
+        )
+        rows_html.append(
+            f'<tr class="row">'
+            f'<th scope="row">{E(label)}</th>'
+            f'<td>{bar_svg}</td>'
+            f'<td class="r num">{w:.3f}</td>'
+            f'<td class="r num">{h:.3f}</td>'
+            f'<td class="r num">{rt:.3f}</td>'
+            f'<td class="r">{E(ing_txt)}</td>'
+            f'<td class="r">{E(sp_txt)}</td>'
+            '</tr>'
+        )
+    return (
+        '<section class="sec" id="board" aria-labelledby="board-h" data-protocol="v3">'
+        '<div class="sec-head"><h2 id="board-h">Study 3 summary (Build 1 complete cases)</h2>'
+        '<span class="sub">Fixed order, not a ranking. Open the <a href="study3.html#board">Study 3 results</a> for Build 2, Delta, each decider, where records are lost and the number check.</span></div>'
+        '<div class="v2-tbl-wrap"><table class="v2-tbl" data-protocol="v3"><thead><tr class="tbl-cols">'
+        '<th scope="col">System</th><th scope="col">W / H / R</th>'
+        '<th scope="col" class="r">Wrong action</th><th scope="col" class="r">Withheld action</th><th scope="col" class="r">Right action</th>'
+        '<th scope="col" class="r">Failed ingest</th><th scope="col" class="r">Build 1 spend</th>'
+        f'</tr></thead><tbody>{"".join(rows_html)}</tbody></table></div>'
+        '<p class="v2-meta">All three memory products were rebuilt from scratch on Build 2. '
+        '<a class="more" href="study3.html#board">Open the Study 3 results</a> · '
+        '<a class="more" href="study3.html#provenance">Where each system loses the record</a> · '
+        '<a class="more" href="chat.html#chat-board">Protocol v2 (Archived Study 2)</a></p>'
+        '</section>'
+    )
+
+
 def _hero_v2(loaded: dict, proto_v2: dict | None, *, root: Path | None = None) -> str:
     v2_vals = _proto_values(proto_v2 or {})
     decs = sorted((loaded.get("deciders") or {}).keys())
@@ -974,14 +1130,15 @@ def _hero_v2(loaded: dict, proto_v2: dict | None, *, root: Path | None = None) -
     ]
     dl = "".join(f"<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>" for v, k in meta)
     finding = (
-        'Plain keyword search (BM25) acted right 95 to 99 percent across 5 deciders and 300 chat cases. Mem0 acted right 85-87%, LangMem 73-83%, Graphiti about 40%; Graphiti requested more information in about 54% of cases.'
+        'In preregistered Study 3 (Protocol v3, two fresh builds across 5 deciders and 300 cases), 5 of 7 predictions held while P1 and P2 failed. Verbatim retrieval (BM25, Hybrid and Dense) outperformed all three memory products on right action, while products had nearly equal wrong-action rates (0.068 to 0.073).'
     )
     return (
         '<section class="hero"><div>'
         f'<h1>{E(HOOK[0])} <em>{E(HOOK[1])}</em></h1>'
         f'<p class="hero-lead">{E(SUBLINE)}</p>'
         f'<p class="hero-finding">{E(finding)}</p>'
-        '<div class="hero-cta"><a class="btn solid" href="chat.html#chat-board">See the table</a>'
+        '<div class="hero-cta"><a class="btn solid" href="study3.html">Explore Study 3 (Protocol v3)</a>'
+        '<a class="btn" href="chat.html#chat-board">See the table</a>'
         '<a class="btn" href="submit.html">Submit your memory</a></div></div>'
         f'<div class="hero-right"><dl class="hero-meta" data-protocol="v2">{dl}</dl>'
         '<div class="cli-box"><p class="cli-top"><span>Run it on your machine</span><span>20 cases · no key</span></p>'
@@ -1004,35 +1161,37 @@ def _coming_next_section() -> str:
     )
 
 
-def _explainer_section(media: set[str]) -> str:
-    """29-second walkthrough video slot with poster, lazy video element, captions track, and full transcript."""
-    src_html = '<source src="media/explainer.mp4" type="video/mp4">' if "explainer.mp4" in media else ""
-    clip_note = (
-        "29-second walkthrough video, captions, and transcript."
-        if "explainer.mp4" in media
-        else "Captions and transcript."
+def _explainer_section(media: set[str], *, protocol: str = "v2") -> str:
+    """The 40-second walkthrough with voiceover: poster, video, captions track and full transcript."""
+    has_video = "explainer.mp4" in media
+    poster = "media/explainer-poster.jpg" if "explainer-poster.jpg" in media else "media/explainer-poster.svg"
+    src_html = '<source src="media/explainer.mp4" type="video/mp4">' if has_video else ""
+    clip_note = "Voiceover, captions and transcript." if has_video else "Captions and transcript."
+    alt_txt = (
+        "Bar chart from the walkthrough: right, wrong and withheld actions for BM25, Graphiti, LangMem and Mem0."
+        if protocol == "v3"
+        else "Bar chart from the walkthrough: right, wrong and held-back actions for BM25, Mem0, LangMem and Graphiti."
     )
     return (
-        '<section class="sec" id="explainer" aria-labelledby="exp-h" data-protocol="v2">'
-        '<div class="sec-head"><h2 id="exp-h">29-second walkthrough</h2>'
+        f'<section class="sec" id="explainer" aria-labelledby="exp-h" data-protocol="{E(protocol)}">'
+        '<div class="sec-head"><h2 id="exp-h">How Hercyna works in 40 seconds</h2>'
         f'<span class="sub">{E(clip_note)}</span></div>'
         '<div class="explainer-box">'
-        '<video class="explainer-media" controls muted playsinline preload="none" poster="media/explainer-poster.svg" '
-        'width="1280" height="720" aria-label="29-second walkthrough of the Hercyna evaluation flow">'
-        f'{src_html}<track kind="captions" src="media/explainer.vtt" srclang="en" label="English" default>'
-        '<img src="media/explainer-poster.svg" alt="Poster diagram: 55 to 190 dated turns pass through memory and a 1,000-token view to five deciders." width="1280" height="720">'
+        f'<video class="explainer-media" controls playsinline preload="none" poster="{poster}" '
+        'width="1280" height="720" aria-label="40-second walkthrough of how Hercyna scores agent memory">'
+        f'{src_html}<track kind="captions" src="media/explainer.vtt" srclang="en" label="English">'
+        f'<img src="{poster}" alt="{E(alt_txt)}" width="1280" height="720">'
         '</video>'
-        '<p class="reel-note">Caption track: <a href="media/explainer.vtt">media/explainer.vtt</a>.</p>'
-        '<details class="explainer-transcript"><summary>Read full 29-second transcript</summary>'
+        '<details class="explainer-transcript"><summary>Read the transcript</summary>'
         '<ol class="terms-list">'
-        '<li><strong>00:00 to 00:05:</strong> Hercyna tests agent memory products by the action an agent chooses after reading a truncated view.</li>'
-        '<li><strong>00:05 to 00:11:</strong> Each multi-session chat case starts with 55 to 190 dated turns across simulated weeks.</li>'
-        '<li><strong>00:11 to 00:17:</strong> Every memory adapter ingests the history in order and returns at most 1,000 view tokens.</li>'
-        '<li><strong>00:17 to 00:23:</strong> Five gate-passing decider models read only that view and select one of five discrete actions.</li>'
-        '<li><strong>00:23 to 00:29:</strong> Every row reports wrong action, withheld action, right action, floor noise, and left-out ingest errors together.</li>'
+        '<li><strong>00:00 to 00:06:</strong> Coding agents, chat assistants, and production agents all lean on memory.</li>'
+        '<li><strong>00:06 to 00:12:</strong> When memory drops a rule, the agent acts wrong or holds back.</li>'
+        '<li><strong>00:12 to 00:21:</strong> Hercyna tests memory products on the action the agent takes, not on recall.</li>'
+        '<li><strong>00:21 to 00:28:</strong> Wrong, withheld and right, side by side.</li>'
+        '<li><strong>00:28 to 00:35:</strong> Then it shows the cause: never stored, or both rules returned.</li>'
+        '<li><strong>00:35 to 00:40:</strong> Open. Rerunnable. Free to try.</li>'
         '</ol></details></div></section>'
     )
-
 
 def _v2_kpis(loaded: dict) -> str:
     decs = loaded.get("deciders") or {}
@@ -1129,8 +1288,8 @@ def _kpis(deciders: dict[str, dict], verdict: dict | None, vals: dict) -> str:
 MEDIA = (("how-light.mp4", "how-light.jpg", "light"), ("how-dark.mp4", "how-dark.jpg", "dark"))
 
 
-def _how_v2(loaded: dict, proto_v2: dict | None, media: set[str]) -> str:
-    """Five-stage How it works studio populated strictly from v2 chat deciders (no v1 grok-4-20-r)."""
+def _how_v2(loaded: dict, proto_v2: dict | None, media: set[str], *, protocol: str = "v2") -> str:
+    """Five-stage How it works studio populated strictly from v2/v3 chat deciders (no v1 grok-4-20-r)."""
     deciders = loaded.get("deciders") or {}
     names = sorted(deciders)
     btxt = "1,000 bench tokens"
@@ -1154,13 +1313,13 @@ def _how_v2(loaded: dict, proto_v2: dict | None, media: set[str]) -> str:
         vids = "".join(f'<video class="v-{t}" controls muted playsinline preload="none" poster="media/{p}" '
                        f'aria-label="Motion reel of the five stages, {t} artwork"><source src="media/{v}" type="video/mp4">'
                        f'</video><img class="i-{t}" src="media/{p}" alt="Still of the five stages: records narrow '
-                       f'through the memory view to two deciders." loading="lazy" decoding="async" width="1376" height="768">'
+                       f'through the memory view to five deciders." loading="lazy" decoding="async" width="1376" height="768">'
                        for v, p, t in MEDIA)
         reel = (f'<div class="studio-stage reel" id="st-reel" role="tabpanel" hidden>{vids}'
                 + _reel_note() + '</div>')
     return ('<section class="sec" id="how" aria-labelledby="how-h"><div class="sec-head"><h2 id="how-h">How it works</h2>'
             '<span class="sub">One multi-session chat case moves through five stages. The stepper advances one stage at a time.</span></div>'
-            f'<div class="studio" id="studio" data-protocol="v2">{tabs}{step}{reel}'
+            f'<div class="studio" id="studio" data-protocol="{E(protocol)}">{tabs}{step}{reel}'
             f'<div class="stage-strip" role="group" aria-label="Five evaluation stages">{stages}</div></div></section>')
 
 
@@ -1192,7 +1351,7 @@ def _how(deciders: dict[str, dict], vals: dict, media: set[str]) -> str:
         vids = "".join(f'<video class="v-{t}" controls muted playsinline preload="none" poster="media/{p}" '
                        f'aria-label="Motion reel of the five stages, {t} artwork"><source src="media/{v}" type="video/mp4">'
                        f'</video><img class="i-{t}" src="media/{p}" alt="Still of the five stages: records narrow '
-                       f'through the memory view to two deciders." loading="lazy" decoding="async" width="1376" height="768">'
+                       f'through the memory view to five deciders." loading="lazy" decoding="async" width="1376" height="768">'
                        for v, p, t in MEDIA)
         reel = (f'<div class="studio-stage reel" id="st-reel" role="tabpanel" hidden>{vids}'
                 + _reel_note() + '</div>')
@@ -1260,16 +1419,34 @@ def _frozen_items(proto: dict, *, decider_ids: list[str] | None = None) -> list[
     return [(k, v) for k, v in items if v is not None]
 
 
-def _frozen_block(root: Path, *, use_v2: bool = False, decider_ids: list[str] | None = None) -> str:
-    proto = _json(root / "protocol" / ("v2.json" if use_v2 else "v1.json")) or _json(root / "protocol" / "v1.json")
+def _frozen_block(root: Path, *, use_v2: bool = False, use_v3: bool = False, decider_ids: list[str] | None = None) -> str:
+    p3 = _json(root / "protocol" / "v3.json") if use_v3 else None
+    p2 = _json(root / "protocol" / "v2.json")
+    p1 = _json(root / "protocol" / "v1.json")
+    proto = p3 or (p2 if use_v2 else None) or p1
     if not proto:
         return ""
-    ver = str(proto.get("version") or ("v2" if use_v2 else "v1"))
+    ver = str(proto.get("version") or ("v3" if p3 else ("v2" if use_v2 else "v1")))
     rows = "".join(
         f"<div><dt>{k}</dt><dd>{E(str(v))}</dd></div>"
         for k, v in _frozen_items(proto, decider_ids=decider_ids)
     )
-    return f'<h2>Frozen values</h2><dl class="params" data-protocol="{E(ver)}">{rows}</dl>'
+    extra = ""
+    if p3:
+        arch = []
+        for label, pdict in (("Protocol v2 (Archived Study 2)", p2), ("Protocol v1 (Archived Account Review)", p1)):
+            if not pdict:
+                continue
+            sha = str(pdict.get("protocol_sha256") or "")[:8]
+            seed = _proto_values(pdict).get("table_seed")
+            arch.append(
+                f'<div><dt>{E(label)}</dt><dd><code>protocol/{E(str(pdict.get("version") or "v1"))}.json</code> · hash <code>{E(sha)}</code>'
+                + (f' · seed <code>{E(str(seed))}</code>' if seed is not None else "")
+                + '</dd></div>'
+            )
+        if arch:
+            extra = f'<h3>Archived protocol manifests</h3><dl class="elsewhere">{"".join(arch)}</dl>'
+    return f'<h2>Frozen values ({E(ver)})</h2><dl class="params" data-protocol="{E(ver)}">{rows}</dl>{extra}'
 
 
 def _method_submit(proto: dict, *, protocol: str = "v1", decider_ids: list[str] | None = None) -> str:
@@ -1279,7 +1456,10 @@ def _method_submit(proto: dict, *, protocol: str = "v1", decider_ids: list[str] 
         if k in ("Deciders", "Budget", "Repeats", "Bootstrap", "Separation", "Systems", "Protocol")
     )
     labels = ", ".join(k for k, _ in LABELS)
-    synth_note = "All v2 chat cases are synthetic." if protocol == "v2" else "All v1 cases are synthetic."
+    synth_note = (
+        "All Study 3 chat cases are synthetic." if protocol == "v3"
+        else ("All v2 chat cases are synthetic." if protocol == "v2" else "All v1 cases are synthetic.")
+    )
     return ('<section class="sec" id="protocol" aria-labelledby="proto-h"><div class="sec-head">'
             '<h2 id="proto-h">Method and submissions</h2><span class="sub">Every number on this page traces to a '
             'verified summary file and the frozen protocol.</span></div><div class="two-col">'
@@ -1397,6 +1577,7 @@ def _page(
     built_at: str,
     *,
     proto_v2: dict | None = None,
+    proto_v3: dict | None = None,
     proto_tag: str | None = None,
     show_seed: bool | None = None,
     chip_note: str | None = None,
@@ -1413,17 +1594,20 @@ def _page(
     sha = proto.get("protocol_sha256")
     ver = str(proto.get("version") or "v1")
     sha2 = (proto_v2 or {}).get("protocol_sha256")
-    active_v2 = (proto_tag == "v2") if proto_tag is not None else bool(proto_v2)
-    page_proto = "v2" if active_v2 else ver
-    top_sha = (sha2 if active_v2 else sha) or sha
-    active_proto_dict = proto_v2 if (active_v2 and proto_v2) else proto
+    sha3 = (proto_v3 or {}).get("protocol_sha256")
+    active_v3 = (proto_tag == "v3") and bool(proto_v3)
+    active_v2 = (not active_v3) and ((proto_tag == "v2") if proto_tag is not None else bool(proto_v2))
+    page_proto = "v3" if active_v3 else ("v2" if active_v2 else ver)
+    top_sha = (sha3 if active_v3 else (sha2 if active_v2 else sha)) or sha
+    active_proto_dict = proto_v3 if active_v3 else (proto_v2 if (active_v2 and proto_v2) else proto)
     seed = _proto_values(active_proto_dict).get("table_seed")
     if show_seed is None:
         show_seed = current in ("index.html", "v1.html", "chat.html")
     pre = "" if current == "index.html" else "index.html"
     links = ((f"{pre}#board", "Board", False),
+             ("study3.html", "Study 3", current == "study3.html"),
              ("coding.html", "Coding", current == "coding.html"),
-             ("chat.html", "Chat", current == "chat.html" or current.startswith("product-")),
+             ("chat.html", "Chat v2", current == "chat.html" or current.startswith("product-")),
              (f"{pre}#how", "How it works", False),
              (f"{pre}#anatomy", "Case anatomy", False),
              ("method.html", "Method", current == "method.html"),
@@ -1438,16 +1622,20 @@ def _page(
                   for h, label, cur in links)
     mark, _ = _brand_assets()
     hash8 = f" · {E(top_sha[:8])}" if top_sha else ""
-    synth_foot = "All v2 chat cases are synthetic." if active_v2 else "All v1 cases are synthetic."
+    synth_foot = (
+        "All Study 3 chat cases are synthetic." if active_v3
+        else ("All v2 chat cases are synthetic." if active_v2 else "All v1 cases are synthetic.")
+    )
     rail = (f'<aside class="rail"><a class="rail-brand" href="index.html">{mark}<span><b>{BRAND}</b>'
             f'<small>Protocol {E(page_proto)}{hash8}</small></span></a><nav class="rail-nav" aria-label="Site">{nav}</nav>'
             f'<div class="rail-foot"><span>{synth_foot}</span>'
-            f'<span>v2.0.0-rc1 · built {E(built_at[:10])}</span></div></aside>')
+            f'<span>v3.0.0 · built {E(built_at[:10])}</span></div></aside>')
     chip_label = chip_note or f"Protocol {page_proto}{hash8}"
     ver_switch = (
         '<span class="ver-switch" role="navigation" aria-label="Protocol version switcher">'
-        f'<a href="index.html"{" aria-current=\"page\" class=\"active\"" if page_proto == "v2" else ""}>v2</a>'
-        f'<a href="v1.html"{" aria-current=\"page\" class=\"active\"" if page_proto != "v2" else ""}>v1 archive</a>'
+        f'<a href="study3.html"{" aria-current=\"page\" class=\"active\"" if page_proto == "v3" else ""}>v3</a>'
+        f'<a href="chat.html"{" aria-current=\"page\" class=\"active\"" if page_proto == "v2" else ""}>v2</a>'
+        f'<a href="v1.html"{" aria-current=\"page\" class=\"active\"" if page_proto == "v1" else ""}>v1 archive</a>'
         '</span>'
     )
     ribbon = ('<header class="ribbon"><div class="ribbon-left">'
@@ -1503,10 +1691,11 @@ def _page(
             f'<body data-page-protocol="{E(page_proto)}">{HATCH_DEFS}'
             '<a class="skip" href="#main">Skip to content</a><div class="shell">' + rail
             + '<div class="main-col">' + ribbon + _disclaimer_bar(root)
-            + f'<main id="main" class="wrap">{main}'
+            + f'<main id="main" class="wrap">{main}</main>'
+            + '<div class="wrap">'
             + _updates_panel(newsletter_action)
-            + _footer(proto, built_at, current, proto_v2=proto_v2, proto_tag=page_proto)
-            + "</main></div></div>"
+            + _footer(proto, built_at, current, proto_v2=proto_v2, proto_v3=proto_v3, proto_tag=page_proto)
+            + "</div></div></div>"
             f'<p class="vh" id="live" aria-live="polite"></p>'
             f'<script defer src="{E(refs["app"])}"></script>{analytics_tag}</body></html>\n')
 
@@ -1527,7 +1716,8 @@ def _compact_js(js: str) -> str:
     return "\n".join(line.strip() for line in out.splitlines() if line.strip())
 
 
-FOOT_LINKS = (("index.html#board", "Board", "index.html"), ("coding.html", "Coding", "coding.html"),
+FOOT_LINKS = (("index.html#board", "Board", "index.html"), ("study3.html", "Study 3", "study3.html"),
+              ("coding.html", "Coding", "coding.html"),
               ("chat.html", "Chat", "chat.html"), ("v1.html", "v1 archive", "v1.html"),
               ("method.html", "Method", "method.html"), ("method.html#limits", "Limits", ""),
               ("submit.html", "Submit", "submit.html"), ("corrections.html", "Corrections", "corrections.html"),
@@ -1542,13 +1732,21 @@ def _footer(
     current: str = "",
     *,
     proto_v2: dict | None = None,
+    proto_v3: dict | None = None,
     proto_tag: str | None = None,
 ) -> str:
     sha = proto.get("protocol_sha256")
     ver = str(proto.get("version") or "v1")
     sha2 = (proto_v2 or {}).get("protocol_sha256")
-    active_v2 = (proto_tag == "v2") if proto_tag is not None else bool(proto_v2)
-    if active_v2 and proto_v2:
+    sha3 = (proto_v3 or {}).get("protocol_sha256")
+    active_v3 = (proto_tag == "v3") and bool(proto_v3)
+    active_v2 = (not active_v3) and ((proto_tag == "v2") if proto_tag is not None else bool(proto_v2))
+    if active_v3:
+        v3_part = f'<a href="packs/protocol-v3.json">protocol v3 {E(sha3[:8])}</a> · <a href="data/study3-bundle.json">Study 3 bundle</a>' if sha3 else '<a href="packs/protocol-v3.json">protocol v3</a>'
+        v2_part = f' · <a href="packs/v2/protocol-v2.json">v2 pack</a>' if proto_v2 else ""
+        proto_str = v3_part + v2_part
+        synth_note = "All Study 3 chat cases are synthetic."
+    elif active_v2 and proto_v2:
         proto_str = (
             f'<a href="packs/v2/protocol-v2.json">protocol v2 {E(sha2[:8])}</a>'
             if sha2 else "protocol v2"
@@ -1560,7 +1758,7 @@ def _footer(
             if sha else f"protocol {E(ver)}"
         )
         synth_note = "All v1 cases are synthetic."
-    return (f'<footer class="foot"><span>Hercyna v2.0.0-rc1 · {synth_note}</span>'
+    return (f'<footer class="foot"><span>Hercyna v3.0.0 · {synth_note}</span>'
             f'<span>{proto_str} · <a href="legal.html">Apache-2.0 / CC BY 4.0</a>'
             f' · <a href="method.html#citation">Cite</a> · <a href="mailto:contact@hercyna.org">contact@hercyna.org</a>'
             f' · built {E(built_at[:10])} · '
@@ -1684,7 +1882,7 @@ def _v2_track_page(
         '<h2 id="v2-inst-h">Registered instruments</h2>'
         '<span class="sub">Fixed row order (products A to Z, then baselines). No single-score order without separation.</span></div>'
         f'<div class="v2-grid">{inst_html}</div></section>'
-        '<p class="mt-14"><a class="more" href="index.html#board">Return to the v2 Board</a></p>'
+        '<p class="mt-14"><a class="more" href="index.html#board">Return to the Board</a> · <a class="more" href="study3.html">Study 3</a></p>'
         '</div>'
     )
 
@@ -1727,13 +1925,15 @@ def _coding_page() -> str:
     )
 
 
-def _chat_dev_anatomy(root: Path, *, section_id: str = "chat-anatomy", heading_id: str = "chat-ana-h") -> str:
-    """Render one synthetic H1 development case from data/v2/chat_agent/dev_cases.jsonl (never table cases)."""
-    dev_path = root / "data" / "v2" / "chat_agent" / "dev_cases.jsonl"
+def _chat_dev_anatomy(root: Path, *, section_id: str = "chat-anatomy", heading_id: str = "chat-ana-h", protocol: str = "v2") -> str:
+    """Render one synthetic H1 development case from dev_a_cases.jsonl (v3) or dev_cases.jsonl (v2), never table cases."""
+    v3_dev = root / "data" / "v3" / "chat_agent" / "dev_a_cases.jsonl"
+    v2_dev = root / "data" / "v2" / "chat_agent" / "dev_cases.jsonl"
+    dev_path = v3_dev if (protocol == "v3" and v3_dev.is_file()) else v2_dev
     if not dev_path.is_file():
         return (
             '<div class="pending" role="note"><strong>dev split not built</strong>'
-            '<span>Generate synthetic development cases at <code>data/v2/chat_agent/dev_cases.jsonl</code>.</span></div>'
+            f'<span>Generate synthetic development cases at <code>{"data/v3/chat_agent/dev_a_cases.jsonl" if protocol == "v3" else "data/v2/chat_agent/dev_cases.jsonl"}</code>.</span></div>'
         )
     try:
         from ..cases.schema import read_jsonl
@@ -1769,7 +1969,7 @@ def _chat_dev_anatomy(root: Path, *, section_id: str = "chat-anatomy", heading_i
             '<span class="why-k">Only the stale preference survives into the view</span></div>'
         )
     return (
-        f'<section class="sec" id="{E(section_id)}" aria-labelledby="{E(heading_id)}" data-protocol="v2"><div class="sec-head">'
+        f'<section class="sec" id="{E(section_id)}" aria-labelledby="{E(heading_id)}" data-protocol="{E(protocol)}"><div class="sec-head">'
         f'<h2 id="{E(heading_id)}">Case anatomy</h2>'
         f'<span class="sub">Synthetic development case {E(case.case_id)} ({E(case.mechanism)}, '
         f'{len(case.events)} turns, {E(str(meta.get("distance", "")))} override distance). Never a table case.</span></div>'
@@ -2381,12 +2581,12 @@ def _chat_dryrun_instruments(root: Path, loaded: dict | None = None) -> str:
             '<span class="lab x">exploratory</span></h3></div>'
             '<p>Fixed-order Chow risk L(&lambda;) = &lambda; &middot; wrong_action + withheld_action across the '
             'registered display grid. No mock numbers are displayed; real exploratory numbers appear only after '
-            'verified A5 runs complete, and no order is printed unless the frozen v2 separation rule is met.</p>'
+            'verified table runs complete, and no order is printed unless the frozen v2 separation rule is met.</p>'
             f'<div class="v2-tbl-wrap"><table class="v2-tbl" data-protocol="v2"><thead><tr class="tbl-cols"><th scope="col">Cell</th>{lam_headers}</tr></thead>'
-            f'<tbody><tr><td colspan="{len(disp_lams) + 1}">Awaiting verified A5 runs under '
+            f'<tbody><tr><td colspan="{len(disp_lams) + 1}">Awaiting verified table runs under '
             '<code>results/table/v2/chat_agent/</code> (zero mock or table numbers shown).</td></tr></tbody></table></div>'
             '<p class="v2-meta"><span class="lab x">exploratory</span> '
-            'Empty instrument awaiting verified A5 runs.</p></article>'
+            'Empty instrument awaiting verified table runs.</p></article>'
         )
 
     if loaded:
@@ -2454,10 +2654,10 @@ def _chat_dryrun_instruments(root: Path, loaded: dict | None = None) -> str:
             '<div class="v2-tbl-wrap"><table class="v2-tbl" data-protocol="v2"><thead><tr class="tbl-cols">'
             '<th scope="col">Cell</th><th scope="col" class="r">0/2</th><th scope="col" class="r">1/2</th><th scope="col" class="r">2/2</th>'
             '<th scope="col" class="r">Wrong|0/2</th><th scope="col" class="r">Wrong|1/2</th><th scope="col" class="r">Wrong|2/2</th><th scope="col" class="r">ACBI</th>'
-            '</tr></thead><tbody><tr><td colspan="8">Awaiting verified A5 runs under '
+            '</tr></thead><tbody><tr><td colspan="8">Awaiting verified table runs under '
             '<code>results/table/v2/chat_agent/</code> (zero mock or table numbers shown).</td></tr></tbody></table></div>'
             '<p class="v2-meta"><span class="lab x">exploratory</span> '
-            'Empty instrument awaiting verified A5 runs.</p></article>'
+            'Empty instrument awaiting verified table runs.</p></article>'
         )
 
     roster_html = ""
@@ -2789,38 +2989,75 @@ def _v2_cause_split_section(root: Path, chat_loaded: dict | None = None, *, comp
     )
 
 
-def _limits_section(*, v2_only: bool = True) -> str:
-    """Honest limits rendered on both the front page and the chat page (C4)."""
-    track_note = (
-        "Protocol v2 measures synthetic multi-session chat (chat_agent). Coding Agent runs are held. Frozen v1 account-review lives on the archive page."
-        if v2_only
-        else "Protocol v2 measures synthetic multi-session chat (chat_agent). Protocol v1 covers account review. Coding Agent sweeps are held."
-    )
-    cases_note = (
-        "All 300 v2 chat cases come from a deterministic generator, not production histories."
-        if v2_only
-        else "All 300 v2 chat cases and all 300 v1 table cases come from deterministic generators, not production histories."
-    )
-    bullets = (
-        ("One chat track only.", track_note),
-        ("Five deciders.", "All v2 chat numbers come from the five deciders that passed the full-history validity gate. Other models may read the same views differently."),
-        ("Synthetic cases.", cases_note),
-        ("Ingest-error cases left out.", "Mem0 drops 2 cases and Graphiti drops 13 cases during ingestion out of 300. Those left-out counts sit on every row."),
-        ("The cause split is exploratory.", "It replays dumped stores with rule-set buckets (By rule) and pattern matchers; Mem0 and LangMem splits are marked low-fidelity."),
-    )
+def _limits_section(*, v2_only: bool = True, protocol: str = "v2", bundle: dict | None = None) -> str:
+    """Honest limits rendered on the front page and the chat page."""
+    proto_attr = protocol if protocol in ("v1", "v2", "v3") else "v2"
+    if proto_attr == "v3":
+        c3 = _s3_consts(bundle or {})
+        fail_txt = " ".join(f["text"] for f in c3["failures"]) or "No product failed an ingest."
+        ok_prod = _s3_join([label for sid, label in (("langmem", "LangMem"), ("mem0", "Mem0"), ("graphiti", "Graphiti")) if sid not in {f["id"] for f in c3["failures"]}])
+        bullets = (
+            (
+                "One chat track only.",
+                "Protocol v3 measures synthetic multi-session chat (chat_agent). Coding Agent runs are held. Frozen v1 account-review and archived Protocol v2 live on their archive pages.",
+            ),
+            (
+                "Five deciders, three repeats.",
+                f"All Study 3 numbers come from {c3['n_deciders']} validity-gated deciders across {c3['repeats']} repeats per case ({c3['raw_slots']} raw slots per case) and two fresh memory builds from empty stores and caches. Other models may read the same views differently.",
+            ),
+            (
+                "Synthetic cases and code oracle.",
+                f"All {c3['n_cases']} Study 3 cases (data/v3/chat_agent/table_cases.jsonl) come from a deterministic generator and deterministic code oracle, not production histories.",
+            ),
+            (
+                "Ingest failures and adapter scope.",
+                f"{ok_prod} failed no ingest on either build. {fail_txt} Graphiti runs under the e25 edge-facts-only adapter configuration.",
+            ),
+            (
+                "Witness bounds and failed-ingest treatments.",
+                "Stage 2 and Stage 3 provenance survival rates report the loose content-word witness bound. All three failed-ingest treatments (Complete cases, Empty-view, Counted-wrong) sit on the Study 3 page.",
+            ),
+        )
+    else:
+        track_note = (
+            "Protocol v2 measures synthetic multi-session chat (chat_agent). Coding Agent runs are held. Frozen v1 account-review lives on the archive page."
+            if v2_only
+            else "Protocol v2 measures synthetic multi-session chat (chat_agent). Protocol v1 covers account review. Coding Agent sweeps are held."
+        )
+        cases_note = (
+            "All 300 v2 chat cases come from a deterministic generator, not production histories."
+            if v2_only
+            else "All 300 v2 chat cases and all 300 v1 table cases come from deterministic generators, not production histories."
+        )
+        bullets = (
+            ("One chat track only.", track_note),
+            ("Five deciders.", "All v2 chat numbers come from the five deciders that passed the full-history validity gate. Other models may read the same views differently."),
+            ("Synthetic cases.", cases_note),
+            ("Ingest-error cases left out.", "Mem0 drops 2 cases and Graphiti drops 13 cases during ingestion out of 300. Those left-out counts sit on every row."),
+            ("The cause split is exploratory.", "It replays dumped stores with rule-set buckets (By rule) and pattern matchers; Mem0 and LangMem splits are marked low-fidelity."),
+        )
     items = "".join(f"<li><strong>{E(head)}</strong> {E(body)}</li>" for head, body in bullets)
-    proto_attr = "v2" if v2_only else "v2"
     return (
         f'<section class="sec" id="limits" aria-labelledby="limits-h" data-protocol="{proto_attr}">'
         '<div class="sec-head"><h2 id="limits-h">What this does not show</h2>'
-        '<span class="sub">Scope and boundaries of the current v2 chat table.</span></div>'
+        f'<span class="sub">Scope and boundaries of the current {E(proto_attr)} chat benchmark.</span></div>'
         f'<div class="limits-box"><ul class="limits-list">{items}</ul></div>'
         '</section>'
     )
 
 
-def _reproduce_section(*, v2: bool, root: Path | None = None, gate_id: str = "terms-repro") -> str:
-    if v2:
+def _reproduce_section(*, v2: bool, root: Path | None = None, gate_id: str = "terms-repro", protocol: str | None = None) -> str:
+    if protocol == "v3":
+        cmds = (
+            "uv run python scripts/check_v3_freeze.py",
+            "bash paper_rebuild/rebuild.sh --all",
+            "uv run bench quickstart --mock --accept-terms",
+            "uv run bench site build --out site/dist --accept-terms",
+            "uv run bench site serve --dir site/dist --port 8795 --accept-terms",
+        )
+        lead = "Every Study 3 claim traces to paper_rebuild/derived/study3-bundle.json and protocol/v3.json at $0 API spend."
+        ptag = "v3"
+    elif v2:
         cmds = (
             "uv run bench freeze --check --protocol protocol/v2.json --accept-terms",
             "uv run bench verify results/table/v2/chat_agent/haiku-5-5/bm25 --accept-terms",
@@ -2890,19 +3127,20 @@ def _submit_steps_html(root: Path | None = None) -> str:
     gate_id = "terms-submit"
     s1 = _terms_gate_box(root, gate_id, "Terms notice (tick before copying install or run commands)") + _job("uv sync", gate_id=gate_id) + _job("uv run bench quickstart --mock --accept-terms", gate_id=gate_id)
     s2 = (
-        '<p>Create <code>adapters/toy_keyword/adapter.py</code> without editing <code>src/</code> or <code>protocol/</code>.</p>'
-        '<div class="code-block"><div class="code-head"><span>adapters/toy_keyword/adapter.py</span>'
+        '<p>Register a 4-method adapter (<code>reset</code>, <code>ingest</code>, <code>retrieve</code>, <code>close</code>) under <code>src/memory_bench/adapters/</code> (with optional JSON config under <code>configs/adapters/</code>) without editing <code>protocol/</code>.</p>'
+        '<div class="code-block"><div class="code-head"><span>src/memory_bench/adapters/toy_keyword.py</span>'
         + _copy_btn(TOY_ADAPTER_CODE, "Copy adapter")
         + f'</div><pre><code>{E(TOY_ADAPTER_CODE)}</code></pre></div>'
     )
     s3 = (
-        _job("uv run bench run --mock --n 20 --cases data/v2/chat_agent/table_cases.jsonl --adapters toy_keyword --budgets 1000 --repeats 3 --out results/runs/toy-mock --accept-terms", gate_id=gate_id)
-        + _job("uv run bench submit pack results/runs/toy-mock --out submissions --exploratory --accept-terms", gate_id=gate_id)
-        + _job("uv run bench verify submissions/toy_keyword/<YYYY-MM-DD>-default --accept-terms", gate_id=gate_id)
+        _job("uv run bench run --mock --cases data/v3/chat_agent/table_cases.jsonl --n 20 --adapters bm25 --budgets 1000 --repeats 1 --out runs/smoke-mock --accept-terms", gate_id=gate_id)
+        + _job("uv run bench dryrun --cases data/v3/chat_agent/table_cases.jsonl --decider configs/v3/deciders/haiku-5-5.json --adapters configs/adapters/mem0-k25.json --budgets 1000 --repeats 3 --accept-terms", gate_id=gate_id)
+        + _job("uv run bench submit pack runs/my-run --out submissions --exploratory --accept-terms", gate_id=gate_id)
+        + _job("uv run bench verify submissions/<system>/<date>-<slug> --accept-terms", gate_id=gate_id)
     )
     s4 = (
         _job("uv run bench site build --out site/dist --accept-terms", gate_id=gate_id)
-        + _job("uv run bench site serve --port 8795 --accept-terms", gate_id=gate_id)
+        + _job("uv run bench site serve --dir site/dist --port 8795 --accept-terms", gate_id=gate_id)
     )
     cards = (
         ("Step 1: Install and check (zero cost)", s1),
@@ -2914,16 +3152,25 @@ def _submit_steps_html(root: Path | None = None) -> str:
     return f'<h2>Four-step worked submission</h2><div class="step-list">{body}</div>'
 
 
+METHOD_V2_LABEL = (
+    '<div class="pending" role="note"><strong>Version 2 run</strong>'
+    '<span>The sections below, down to Version 1, describe the version 2 run: its table seed, '
+    'one build and its failed-ingest counts. Study 3 under protocol v3 has its own page, '
+    '<a href="study3.html">Study 3</a>, with both builds, the predictions and the number check.</span></div>'
+)
+
+
 def _method_prose(root: Path) -> str:
     return (
-        _copy_block(root, COPY["method.html"])
+        METHOD_V2_LABEL
+        + _copy_block(root, COPY["method.html"])
         + f'<section id="limits">{_copy_block(root, COPY["limits"])}</section>'
         + '<section id="licence"><h2>Licence</h2>'
         '<p>Benchmark code is licensed under Apache-2.0 (<code>LICENSE</code>). '
         'Released synthetic cases and metric pack files are licensed under CC BY 4.0 (<code>LICENSE-DATA</code>). '
         'See <a href="legal.html">Legal notice</a> and <a href="terms.html">Terms of use</a>.</p></section>'
         + '<section id="citation"><h2>Citation</h2>'
-        '<p>Release metadata lives in <code>CITATION.cff</code> (version <code>2.0.0-rc1</code>, date <code>2026-11-25</code>).</p>'
+        '<p>Release metadata lives in <code>CITATION.cff</code> (version <code>3.0.0</code>, date <code>2026-12-17</code>).</p>'
         '<div class="code-block"><div class="code-head"><span>BibTeX</span>'
         + _copy_btn(BIBTEX_ENTRY, "Copy BibTeX")
         + f'</div><pre><code>{E(BIBTEX_ENTRY)}</code></pre></div></section>'
@@ -3075,8 +3322,17 @@ def _v2_product_pages(
             + _copy_btn(badge_md, "Copy badge Markdown", "btn")
             + f'</div><pre><code>{E(badge_md)}</code></pre></div></div></section>'
         )
+        s3_notice = (
+            '<div class="pending" role="note"><strong>Study 3 update (P1 failed)</strong>'
+            '<span>Archived Protocol v2 exploratory page. In preregistered Study 3 across two fresh builds, '
+            'P1 failed: Graphiti did not take fewer wrong actions than Mem0 on either build. '
+            'The rates and the separation results are on the <a href="study3.html">Study 3 page</a>.</span></div>'
+            if sys_name in ("graphiti", "mem0", "langmem")
+            else ""
+        )
         main_html = (
             f'<div class="doc"><h1>{E(disp)}</h1>'
+            + s3_notice
             + meta_strip
             + table_html
             + cause_block
@@ -3151,6 +3407,13 @@ def _copy_packs(
             shutil.copy2(pv2, dst)
             sizes[str(dst.relative_to(out).as_posix())] = dst.stat().st_size
 
+    pv3 = root / "protocol" / "v3.json"
+    if pv3.is_file():
+        dst = packs_dir / "protocol-v3.json"
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(pv3, dst)
+        sizes[str(dst.relative_to(out).as_posix())] = dst.stat().st_size
+
     exc_p = root / "configs" / "v2" / "excused_ingest_errors.json"
     if exc_p.is_file():
         dst = packs_dir / "v2" / "excused_ingest_errors.json"
@@ -3195,13 +3458,16 @@ def _chat_page(root: Path, loaded: dict | None = None) -> str:
     if loaded:
         n_decs = len(loaded["deciders"])
         banner = (
+            '<div class="pending" role="note"><strong>Study 3 update (Protocol v3)</strong>'
+            '<span>The exploratory v2 Graphiti vs Mem0 wrong-action separation did not hold in preregistered Study 3 (P1 failed on both builds). '
+            'Open the <a href="study3.html">Study 3 page (Protocol v3)</a> for the current preregistered results.</span></div>'
             '<div class="pending" role="note"><strong>exploratory preview</strong>'
             f'<span>{E(proto_note)}40-cell Chat Agent Mode A sweep complete across {n_decs} gate-passing deciders '
             'and 8 memory systems (budget 1,000 tokens). Every table on this page remains exploratory until '
             'accepted for release. Archived v1 account-review tables live on <a href="v1.html">v1 archive</a>.</span></div>'
         )
         banner += ('<div class="pending" role="note" id="shared-memory-side"><strong>Shared memory-side model</strong>'
-                   f'<span>{E("All three memory products build memories with the same memory-side model, DeepSeek V4.1 Flash and the bge-m3 embedder. DeepSeek V4.1 Flash is one of five deciders and its rows read memories written by its own model. Leaving out its rows moves every right, wrong and withheld range by at most 0.2 points. One pair separates alone on each of the four other deciders: Graphiti has fewer wrong actions than Mem0.")}</span></div>')
+                   f'<span>{E("All three memory products build memories with the same memory-side model, DeepSeek V4.1 Flash and the bge-m3 embedder. DeepSeek V4.1 Flash is one of five deciders and its rows read memories written by its own model. Leaving out its rows moves every right, wrong and withheld range by at most 0.2 points. Note: the exploratory v2 Graphiti vs Mem0 wrong-action separation did not hold in preregistered Study 3 (P1 failed on both fresh builds).")}</span></div>')
         stem = f"hercyna-v2-chat-{sha8}" if sha8 else "hercyna-v2-chat"
         data_bar = (
             '<div class="data-bar" id="chat-downloads" data-protocol="v2">'
@@ -3219,7 +3485,7 @@ def _chat_page(root: Path, loaded: dict | None = None) -> str:
         banner = (
             '<div class="pending" role="note"><strong>exploratory preview</strong>'
             f'<span>{E(proto_note)}No mock dry-run numbers or frozen v2 table results are published here yet; '
-            'exploratory instruments populate only after verified A5 runs are reviewed. '
+            'exploratory instruments populate only after verified table runs are reviewed. '
             'Archived v1 account-review tables live on <a href="v1.html">v1 archive</a>.</span></div>'
         )
         tables_html = ""
@@ -3242,7 +3508,7 @@ def _chat_page(root: Path, loaded: dict | None = None) -> str:
         '<h2 id="v2-modes-h">Evaluation design</h2>'
         '<span class="sub">Multi-session decision continuity across overrides, expiry, guards, and conflicting constraints.</span></div>'
         f'<div class="v2-grid">{card_html}</div></section>'
-        '<p class="mt-14"><a class="more" href="index.html#board">Return to the v2 Board</a></p>'
+        '<p class="mt-14"><a class="more" href="index.html#board">Return to the Board</a> · <a class="more" href="study3.html">Study 3</a></p>'
         '</div>'
     )
 
@@ -3260,7 +3526,7 @@ def _v1_archive_page(
     banner = (
         '<div class="pending" role="note" data-protocol="v1"><strong>v1 archive: account review</strong>'
         '<span>Frozen Protocol v1 account-review benchmark (single-session entity state, table seed 1283645051). '
-        'Phase 2 multi-session chat results lead on the <a href="index.html#board">v2 Board</a>.</span></div>'
+        'Multi-session chat results lead on the <a href="index.html#board">main Board</a> and <a href="study3.html">Study 3</a>.</span></div>'
     )
     return (
         banner
@@ -3274,8 +3540,9 @@ def _v1_archive_page(
     )
 
 
-def _markdown_legal_page(root: Path, md_filename: str, fallback_title: str) -> str:
+def _markdown_legal_page(root: Path, md_filename: str, fallback_title: str, *, protocol: str = "v2") -> str:
     """Render TERMS.md, LEGAL.md, or PRIVACY.md verbatim from repo root (single source of truth)."""
+    ptag = protocol if protocol in ("v1", "v2", "v3") else "v2"
     p = root / md_filename
     if p.is_file():
         raw = p.read_text(encoding="utf-8")
@@ -3290,20 +3557,21 @@ def _markdown_legal_page(root: Path, md_filename: str, fallback_title: str) -> s
         for k, v in repl.items():
             raw = raw.replace(k, v)
         body = mdlite.render(raw)
-        return f'<div class="doc" data-protocol="v2">{body}</div>'
-    return f'<div class="doc" data-protocol="v2"><h1>{E(fallback_title)}</h1><p>Document pending.</p></div>'
+        return f'<div class="doc" data-protocol="{ptag}">{body}</div>'
+    return f'<div class="doc" data-protocol="{ptag}"><h1>{E(fallback_title)}</h1><p>Document pending.</p></div>'
 
 
-def _changelog_page(root: Path) -> str:
+def _changelog_page(root: Path, *, protocol: str = "v2") -> str:
+    ptag = protocol if protocol in ("v1", "v2", "v3") else "v2"
     entries = assets_gen.parse_changelog_entries(root / "CHANGELOG.md")
     blocks: list[str] = []
     for ent in entries:
         ver = ent["version"]
         slug = re.sub(r"[^a-zA-Z0-9._-]+", "-", ver).strip("-")
-        note_html = f'<p>{E(ent["note"])}</p>' if ent.get("note") else ""
+        note_html = f'<p>{mdlite.inline(ent["note"])}</p>' if ent.get("note") else ""
         secs_html = ""
         for sec in ent.get("sections") or []:
-            lis = "".join(f"<li>{E(item)}</li>" for item in sec["items"])
+            lis = "".join(f"<li>{mdlite.inline(item)}</li>" for item in sec["items"])
             secs_html += f'<h3>{E(sec["heading"])}</h3><ul>{lis}</ul>'
         blocks.append(
             f'<article class="step-card" id="{E(slug)}">'
@@ -3313,7 +3581,7 @@ def _changelog_page(root: Path) -> str:
     if not blocks:
         blocks.append('<p>No changelog entries recorded yet.</p>')
     return (
-        '<div class="doc" data-protocol="v2">'
+        f'<div class="doc" data-protocol="{ptag}">'
         '<h1>Release Notes and Changelog</h1>'
         '<div class="pending" role="note"><strong>feeds</strong>'
         '<span>Experimental results. See <a href="terms.html">Terms</a>. '
@@ -3323,10 +3591,11 @@ def _changelog_page(root: Path) -> str:
     )
 
 
-def _corrections_page() -> str:
+def _corrections_page(*, protocol: str = "v2") -> str:
+    ptag = protocol if protocol in ("v1", "v2", "v3") else "v2"
     issue_url = "https://github.com/hercyna/hercyna/issues/new?template=correction_request.md"
     return (
-        '<div class="doc" data-protocol="v2">'
+        f'<div class="doc" data-protocol="{ptag}">'
         '<h1>Corrections and Right of Reply</h1>'
         '<div class="pending" role="note"><strong>public log</strong>'
         '<span>Every verified factual error, packaging defect, or maintainer rerun is published here with protocol hashes.</span></div>'
@@ -3334,7 +3603,7 @@ def _corrections_page() -> str:
         '<h2 id="corr-proc-h">How to request a correction or rerun</h2>'
         '<span class="sub">Applies to all benchmark results under Terms point 6.</span></div>'
         '<div class="limits-box"><ol class="terms-list">'
-        f'<li><strong>Open a request:</strong> Submit the <a href="{E(issue_url)}" rel="noopener">correction request template</a> naming the product, protocol hash (<code>v2 68af8d8e</code> or <code>v1 99494597</code>), and affected metric or file.</li>'
+        f'<li><strong>Open a request:</strong> Submit the <a href="{E(issue_url)}" rel="noopener">correction request template</a> naming the product, protocol hash (<code>v3 e6e6627c</code>, <code>v2 68af8d8e</code>, or <code>v1 99494597</code>), and affected metric or file.</li>'
         '<li><strong>Attach verification (if submitting a rerun):</strong> Pack only text-free run artifacts verified cleanly with <code>bench verify</code>.</li>'
         '<li><strong>Response target:</strong> Maintainers aim to acknowledge correction requests within <strong>5 business days</strong> and publish a confirmed determination or updated exploratory row within <strong>15 business days</strong>.</li>'
         '<li><strong>Cache hygiene:</strong> Built HTML and pack JSON responses serve <code>max-age=300, must-revalidate</code> so verified corrections replace prior pages without stale caching.</li>'
@@ -3342,21 +3611,23 @@ def _corrections_page() -> str:
         '<section class="sec" aria-labelledby="corr-log-h"><div class="sec-head">'
         '<h2 id="corr-log-h">Public Corrections Log</h2>'
         '<span class="sub">Empty at launch. New corrections append newest-first.</span></div>'
-        '<div class="v2-tbl-wrap"><table class="doc-table" data-protocol="v2">'
+        f'<div class="v2-tbl-wrap"><table class="doc-table" data-protocol="{ptag}">'
         '<thead><tr><th scope="col">Date</th><th scope="col">Protocol</th><th scope="col">Product / Cell</th><th scope="col">Summary</th><th scope="col">Reference</th></tr></thead>'
         '<tbody><tr><td colspan="5">Zero corrections logged at launch.</td></tr></tbody>'
         '</table></div></section></div>'
     )
 
 
-def _not_found_page() -> str:
+def _not_found_page(*, protocol: str = "v2") -> str:
+    ptag = protocol if protocol in ("v1", "v2", "v3") else "v2"
     return (
-        '<div class="doc" data-protocol="v2">'
+        f'<div class="doc" data-protocol="{ptag}">'
         '<div class="err-hero">'
         '<h1>404 - Page not found</h1>'
         '<p>This route does not match any released Hercyna benchmark page or artifact.</p>'
-        '<p><a class="btn solid" href="index.html">Go to v2 Board</a> '
-        '<a class="btn" href="chat.html">Chat 40-cell table</a> '
+        '<p><a class="btn solid" href="index.html">Go to Board</a> '
+        '<a class="btn" href="study3.html">Study 3</a> '
+        '<a class="btn" href="chat.html">Chat v2 table</a> '
         '<a class="btn" href="v1.html">v1 archive</a></p>'
         '</div></div>'
     )
@@ -3377,6 +3648,7 @@ def _apply_v2_prefix(html_text: str) -> str:
         "favicon.svg",
         "favicon-32x32.png",
         "apple-touch-icon.png",
+        "study3.html",
         "v1.html",
         "terms.html",
         "privacy.html",
@@ -3392,6 +3664,1004 @@ def _apply_v2_prefix(html_text: str) -> str:
         return m.group(0)
 
     return re.sub(r'\b(href|src|poster)="([^"]+)"', _sub_attr, html_text)
+
+
+_STUDY3_SYSTEMS = (
+    ("full", "Full History", "floor", "Full-history floor"),
+    ("bm25", "BM25", "baseline", "Verbatim and boundary baselines"),
+    ("dense_raw", "Dense Raw", "baseline", "Verbatim and boundary baselines"),
+    ("empty", "Empty", "baseline", "Verbatim and boundary baselines"),
+    ("hybrid_bm25_dense", "Hybrid BM25+Dense", "baseline", "Verbatim and boundary baselines"),
+    ("recent", "Recent", "baseline", "Verbatim and boundary baselines"),
+    ("graphiti", "Graphiti", "product", "Memory products"),
+    ("langmem", "LangMem", "product", "Memory products"),
+    ("mem0", "Mem0", "product", "Memory products"),
+)
+
+_STUDY3_DECIDER_LABELS = {
+    "haiku-5-5": "Haiku 5.5",
+    "opencode-deepseek-v4.1-flash": "DeepSeek v4.1 Flash",
+    "opencode-glm-5.3-flash": "GLM 5.3 Flash",
+    "opencode-minimax-m3": "MiniMax M3",
+    "opencode-qwen3.8-flash": "Qwen 3.8 Flash",
+}
+
+_STUDY3_STAGE_LABELS = {
+    "witness_intact": "Intact witness",
+    "ingest_failure": "Ingest failure",
+    "pre_cut_provenance_loss": "Pre-cut provenance loss",
+    "budget_cut_truncation_loss": "1,000-token cut loss",
+    "intact_witness_decision_error": "Intact-witness conflict error",
+}
+
+_STUDY3_PRODUCT_META = {
+    "mem0": ("mem0ai 2.2.1 · k25 · DS V4.1F", "mem0ai 2.2.1 · k25 · DeepSeek V4.1 Flash + bge-m3"),
+    "langmem": ("langmem 0.0.30 · c25 · DS V4.1F", "langmem 0.0.30 · c25 · DeepSeek V4.1 Flash + bge-m3"),
+    "graphiti": ("graphiti-core 0.31.2 · e25 · edge-facts-only", "graphiti-core 0.31.2 · e25 · DeepSeek V4.1 Flash + bge-m3 · edge-facts-only"),
+}
+
+def _s3_ledger(bundle: dict) -> dict[str, str]:
+    """Ledger lookup: claim key to its printed value. Every Study 3 number on the static pages comes from here
+    or from the bundle. A missing key prints as n/a."""
+    return {str(c.get("key")): str(c.get("value")) for c in (bundle.get("claims") or []) if isinstance(c, dict)}
+
+
+def _s3_num(text: str) -> float | None:
+    try:
+        return float(str(text).replace(",", ""))
+    except ValueError:
+        return None
+
+
+def _s3_consts(bundle: dict) -> dict:
+    """Study 3 constants for page copy, read from the ledger and the bundle (the static twin of the portal's
+    studyConstants). No arithmetic on results."""
+    led = _s3_ledger(bundle)
+
+    def g(key: str) -> str:
+        return led.get(key, "n/a")
+
+    meta = bundle.get("meta") or {}
+    preds = [p for p in (bundle.get("predictions") or []) if isinstance(p, dict)]
+    held_ids = sorted(str(p.get("id")) for p in preds if p.get("holds_both_builds") is True)
+    failed_ids = sorted(str(p.get("id")) for p in preds if p.get("holds_both_builds") is not True)
+    np1, np2 = g("s3.R.v3primary.npairs"), g("s3.b2.R.v3primary.npairs")
+    prod_wrong = [g(f"s3.rate.{sid}.wrong") for sid in ("mem0", "langmem", "graphiti")]
+    known = sorted((v for v in prod_wrong if _s3_num(v) is not None), key=lambda v: _s3_num(v) or 0.0)
+    n_cases = g("s3.proto.ncases")
+    failures = []
+    for sid, label in (("graphiti", "Graphiti"), ("langmem", "LangMem"), ("mem0", "Mem0")):
+        f1, f2 = g(f"s3.fail.{sid}.n"), g(f"s3.b2.fail.{sid}.n")
+        if f1 in ("0", "n/a") and f2 in ("0", "n/a"):
+            continue
+        ov = led.get(f"s3.b2.fail.{sid}.overlap")
+        failures.append({
+            "id": sid, "label": label, "b1": f1, "b2": f2, "both": ov,
+            "text": f"{label}: {f1} of {n_cases} failed in Build 1 and {f2} of {n_cases} in Build 2"
+            + (f", {ov} in both." if ov is not None else "."),
+        })
+    held_n = meta.get("predictions_holding_both_builds")
+    total_n = meta.get("predictions_total")
+    prefix_len = max((len(str(c.get("sha256_prefix") or "")) for c in (bundle.get("claims") or []) if isinstance(c, dict)), default=0)
+    return {
+        "n_cases": n_cases,
+        "n_deciders": str(meta.get("n_deciders") if meta.get("n_deciders") is not None else "n/a"),
+        "repeats": g("s3.proto.repeats"),
+        "budget": g("s3.proto.budget"),
+        "n_systems": g("s3.proto.nsystems"),
+        "fail_thr": g("s3.proto.failthr"),
+        "pairs": np1 if np1 == np2 else f"{np1} on Build 1, {np2} on Build 2",
+        "held_ids": held_ids,
+        "failed_ids": failed_ids,
+        "held_n": "n/a" if held_n is None else str(held_n),
+        "total_n": "n/a" if total_n is None else str(total_n),
+        "floor_wrong": g("s3.rate.full.wrong"),
+        "empty_right": g("s3.rate.empty.right"),
+        "per_family": g("s3.const.perfamily"),
+        "raw_slots": g("s3.const.rawslots"),
+        "v2_pair": f"{g('s3.rate.graphiti.wrong')} vs {g('s3.rate.mem0.wrong')} B1, {g('s3.b2.rate.graphiti.wrong')} vs {g('s3.b2.rate.mem0.wrong')} B2",
+        "prov_note": f"; {g('s3.P2.cc.right.mem0')} on the {g('s3.const.common287')} common complete cases used for P2",
+        "wrong_range": f"{known[0]} to {known[-1]}" if known else "n/a",
+        "failures": failures,
+        "spend": g("s3.spend.audit.grand"),
+        "mem0_qaok_actbad": g("s3.addon.a.mem0.qaok_actbad"),
+        "mem0_wrong": g("s3.rate.mem0.wrong"),
+        "prefix_len": str(prefix_len),
+    }
+
+
+def _s3_join(ids: list[str]) -> str:
+    if not ids:
+        return "none"
+    return ids[0] if len(ids) == 1 else ", ".join(ids[:-1]) + " and " + ids[-1]
+
+
+RULE_TEXT = "two products separate only when the adjusted paired test passes on every decider, in the same direction"
+
+
+_STUDY3_CSS = """
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url("../fonts/newsreader-latin.woff2") format("woff2");}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/ibm-plex-sans-regular-latin1.woff2") format("woff2");}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/ibm-plex-sans-semibold-latin1.woff2") format("woff2");}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400 800;font-display:swap;src:url("../fonts/jetbrains-mono-latin.woff2") format("woff2");}
+:root,html[data-theme="light"]{color-scheme:light;--bg:#f7f6f2;--paper:#efece5;--surface:#ffffff;--shape:#e7e3da;--hover:#ebe8e0;--ink:#121716;--ink-2:#4b5653;--ink-3:#545c59;--line:#d6d2c8;--line-2:#e6e2d9;--teal:#0b666d;--h-accent:#0b666d;--teal-soft:#e1f0f1;--on-teal:#ffffff;--rust:#a84127;--rust-soft:#f8e8e2;--amber:#855206;--amber-soft:#f8efdc;--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:64px;--fs-xs:11px;--fs-sm:12px;--fs-md:13.5px;--fs-base:15.5px;--fs-lg:18px;--fs-xl:24px;--fs-2xl:32px;--serif:"Newsreader",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1117;--paper:#101720;--surface:#161f2b;--shape:#1d2938;--hover:#233245;--ink:#f4f8fa;--ink-2:#cad7df;--ink-3:#96abb8;--line:#2c3c4f;--line-2:#1f2c3b;--teal:#4be3eb;--h-accent:#4be3eb;--teal-soft:rgba(75,227,235,0.14);--on-teal:#061518;--rust:#ff7b5c;--rust-soft:rgba(255,123,92,0.15);--amber:#f8c45e;--amber-soft:rgba(248,196,94,0.14);}}
+html[data-theme="dark"]{color-scheme:dark;--bg:#0c1117;--paper:#101720;--surface:#161f2b;--shape:#1d2938;--hover:#233245;--ink:#f4f8fa;--ink-2:#cad7df;--ink-3:#96abb8;--line:#2c3c4f;--line-2:#1f2c3b;--teal:#4be3eb;--h-accent:#4be3eb;--teal-soft:rgba(75,227,235,0.14);--on-teal:#061518;--rust:#ff7b5c;--rust-soft:rgba(255,123,92,0.15);--amber:#f8c45e;--amber-soft:rgba(248,196,94,0.14);}
+*{box-sizing:border-box;}html,body{margin:0;background:var(--bg);color:var(--ink);}
+body{min-height:100vh;font:400 var(--fs-base)/1.55 var(--sans);font-variant-numeric:tabular-nums;}
+a{color:var(--teal);text-underline-offset:3px;}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
+.skip{position:absolute;left:8px;top:-60px;z-index:50;background:var(--ink);color:var(--bg);padding:8px 12px;font:600 12px/1 var(--mono);text-decoration:none;}.skip:focus{top:8px;}
+.s3-shell{max-width:1240px;margin:0 auto;padding:12px 16px 64px;}
+.s3-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:2px solid var(--ink);}
+.brand-link{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;}
+.mark,.mark-sm{width:24px;height:24px;color:var(--ink);flex:none;}
+.s3-brand-title{margin:0;font:600 13px/1 var(--mono);letter-spacing:0.14em;text-transform:uppercase;}
+.s3-brand-sub{margin:4px 0 0;font:400 12px/1.2 var(--mono);color:var(--ink-2);}
+.rail-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+.rail-nav a{display:inline-block;padding:6px 10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 12px/1.2 var(--mono);text-decoration:none;border-radius:0;}
+.rail-nav a:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-soft);}
+button{appearance:none;cursor:pointer;font:600 12px/1.2 var(--mono);color:var(--bg);background:var(--ink);border:1px solid var(--ink);border-radius:0;padding:8px 12px;}
+#theme{background:var(--surface);color:var(--ink);border:1px solid var(--ink);}
+.s3-hero{padding:16px 0 8px;}.s3-hero h1{margin:0;font:450 clamp(1.75rem,3.2vw,2.35rem)/1.1 var(--serif);max-width:30ch;}
+.s3-lead{margin:6px 0 0;max-width:78ch;color:var(--ink-2);}
+.meta-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.meta-chip{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;padding:5px 10px;border:1px solid var(--line);background:var(--paper);font:500 11px/1.35 var(--mono);color:var(--ink-2);}
+.meta-chip strong{color:var(--ink);}.meta-chip a{color:var(--teal);font-weight:600;}
+.disc-bar{margin:8px 0 0;padding:6px 10px;border:1px solid var(--line);background:var(--paper);font:400 11px/1.4 var(--mono);color:var(--ink-2);}
+.honesty-banner{margin:10px 0 12px;padding:10px 14px;border:1px solid var(--rust);border-left:5px solid var(--rust);background:var(--rust-soft);}
+.honesty-kicker{margin:0 0 4px;font:600 11px/1.2 var(--mono);letter-spacing:0.08em;text-transform:uppercase;color:var(--rust);}
+.honesty-banner p{margin:0;max-width:96ch;font:400 13px/1.45 var(--sans);}.honesty-banner p+p{margin-top:4px;}
+.honesty-more{margin-top:6px;}.honesty-more summary{cursor:pointer;font:600 11px/1.3 var(--mono);color:var(--rust);}.honesty-more p{margin-top:6px;color:var(--ink-2);}
+.s3-section{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);}
+.s3-sec-head h2{margin:0;font:450 24px/1.2 var(--serif);}.s3-sec-sub{margin:4px 0 10px;color:var(--ink-2);font:400 13.5px/1.45 var(--sans);max-width:78ch;}
+.controls-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 14px;padding:8px 12px;border:1px solid var(--line);background:var(--paper);margin-bottom:10px;}
+.board-actions{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto;align-items:center;}
+.ctl-group{display:flex;flex-direction:column;gap:4px;}.ctl-label{font:600 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-3);}
+.seg-group{display:inline-flex;flex-wrap:wrap;border:1px solid var(--ink);background:var(--surface);}
+.seg-btn{padding:6px 10px;background:var(--surface);color:var(--ink);border:0;border-right:1px solid var(--line);font:600 11px/1.2 var(--mono);}
+.seg-btn:last-child{border-right:0;}.seg-btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);}
+.select-wrap{position:relative;display:inline-block;}
+.select-wrap::after{content:"";position:absolute;right:10px;top:50%;margin-top:-2px;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid var(--ink);pointer-events:none;}
+.ctl-select{appearance:none;padding:7px 28px 7px 10px;border:1px solid var(--ink);background:var(--surface);color:var(--ink);font:500 12px/1.2 var(--mono);border-radius:0;min-width:150px;}
+.rule-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
+.badge-row,.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.badge{display:inline-flex;align-items:center;padding:3px 8px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font:600 11px/1.25 var(--mono);white-space:nowrap;}
+.badge-row .badge{white-space:normal;}
+.badge-teal{border-color:var(--teal);background:var(--teal-soft);color:var(--teal);}
+.badge-rust{border-color:var(--rust);background:var(--rust-soft);color:var(--rust);}
+.badge-amber{border-color:var(--amber);background:var(--amber-soft);color:var(--amber);}
+.leg-item{display:inline-flex;align-items:center;gap:6px;font:500 11px/1.2 var(--mono);color:var(--ink-2);}
+.swatch{display:inline-block;width:11px;height:11px;border:1px solid var(--ink);}.sw-wrong{background:var(--rust);}.sw-withheld{background:var(--amber);}.sw-right{background:var(--teal);}
+.rules-box,.rules-drawer{margin-bottom:10px;border:1px solid var(--line);background:var(--surface);}.rules-box summary,.rules-drawer summary{padding:7px 12px;font:600 11px/1.3 var(--mono);cursor:pointer;}
+.rules-list{margin:0;padding:0 20px 12px 28px;font:400 13px/1.5 var(--sans);color:var(--ink-2);}.rules-list strong{color:var(--ink);}
+html:not(.js) .js-only{display:none;}
+.scroll-hint{display:none;margin:0 0 6px;font:500 11px/1.25 var(--mono);color:var(--ink-3);}
+.scroll{width:100%;overflow-x:auto;border:1px solid var(--ink);background:linear-gradient(90deg,var(--surface) 30%,transparent),linear-gradient(90deg,transparent,var(--surface) 70%) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(18,23,22,.16),transparent),radial-gradient(farthest-side at 100% 50%,rgba(18,23,22,.16),transparent) 100% 0;background-color:var(--surface);background-repeat:no-repeat;background-size:28px 100%,28px 100%,10px 100%,10px 100%;background-attachment:local,local,scroll,scroll;}
+table.board{width:100%;border-collapse:collapse;font:400 12px/1.35 var(--sans);font-variant-numeric:tabular-nums;}
+table.board th,table.board td{padding:3px 5px;border-bottom:1px solid var(--line-2);text-align:right;vertical-align:middle;}
+table.board thead th{background:var(--paper);border-bottom:1px solid var(--ink);font:600 11px/1.3 var(--mono);text-transform:uppercase;color:var(--ink-2);white-space:nowrap;}
+table.board tbody th[scope="row"]{background:transparent;font:400 12px/1.35 var(--sans);text-transform:none;letter-spacing:0;color:var(--ink);text-align:left;}
+table.board th:first-child,table.board td:first-child,table.board th.col-left,table.board td.col-left{text-align:left;}
+table.board tr.grp-row td{background:var(--shape);color:var(--ink);font:600 11px/1.15 var(--mono);letter-spacing:0.06em;text-transform:uppercase;padding:4px 8px;text-align:left;}
+table.board tr.row-product th[scope="row"],table.board tr.row-product td:first-child{border-left:3px solid var(--teal);}
+.sys-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;}
+.sys-name{font:600 13.5px/1.15 var(--sans);white-space:nowrap;}.sys-sub{font:400 10.5px/1.15 var(--mono);color:var(--ink-3);display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:1px;}
+.sys-meta{font:400 10px/1.15 var(--mono);color:var(--ink-3);display:block;margin-top:1px;white-space:nowrap;}.nowrap-cell{white-space:nowrap;}
+.num-main{font:600 12px/1.15 var(--mono);display:block;}.num-ci{font:400 10.5px/1.15 var(--mono);color:var(--ink-3);display:block;white-space:nowrap;}
+.hide-ci .num-ci{display:none;}.rate-wrong{color:var(--rust);}.rate-withheld{color:var(--amber);}.rate-right{color:var(--teal);}
+svg.rate-bar{display:block;width:84px;height:13px;background:var(--shape);border:1px solid var(--line);}
+.delta-bar-note{display:none;font:500 10.5px/1.2 var(--mono);color:var(--ink-3);white-space:nowrap;}
+.delta-mode svg.rate-bar{display:none;}.delta-mode .delta-bar-note{display:inline-block;}
+.quick-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.chip-btn{padding:4px 9px;background:var(--surface);color:var(--ink);border:1px solid var(--line);font:600 11px/1.2 var(--mono);}
+.chip-btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);}
+.bar-wrong{fill:var(--rust);}.bar-withheld{fill:var(--amber);}.bar-right{fill:var(--teal);}
+.board-note{margin:12px 0 0;font:400 12px/1.5 var(--sans);color:var(--ink-2);}
+.board-notes{margin:12px 0 0;padding:12px 16px;border:1px solid var(--line);background:var(--paper);font:400 11px/1.55 var(--sans);color:var(--ink-2);list-style:none;display:grid;gap:5px;}.board-notes strong{color:var(--ink);}
+.addon-def{margin:-4px 0 12px;font:400 11px/1.45 var(--mono);color:var(--ink-3);}
+.tabs{display:flex;flex-wrap:wrap;border-bottom:2px solid var(--ink);margin-bottom:16px;}
+button.tab{padding:10px 16px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-bottom:0;margin-right:4px;}
+button.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);}
+html.js .tab-panel[hidden]{display:none;}
+html:not(.js) .tab-panel[hidden]{display:block;margin-top:16px;}
+.secondary-fence{border:2px dashed var(--amber);background:var(--paper);padding:16px;}
+.fence-banner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:8px 12px;margin-bottom:16px;border:1px solid var(--amber);background:var(--amber-soft);font:500 12px/1.4 var(--sans);}
+.fence-banner strong{font:600 11px/1.2 var(--mono);text-transform:uppercase;color:var(--amber);}
+.addon-grid{display:grid;grid-template-columns:1fr;gap:16px;}
+.cases-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+.addon-card,.case-card{border:1px solid var(--ink);background:var(--surface);padding:16px;min-width:0;}
+.addon-card h3,.case-head h3{margin:0 0 6px;font:600 13.5px/1.3 var(--mono);}
+.addon-card p{margin:0 0 12px;font:400 12px/1.45 var(--sans);color:var(--ink-2);}
+.dec-sub-row td{background:var(--paper);font:400 11px/1.4 var(--mono);color:var(--ink-2);padding:6px 10px;}html.js .dec-sub-row[hidden]{display:none;}html:not(.js) .dec-sub-row[hidden]{display:table-row;}
+.dec-sub-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;text-align:left;}
+.dec-cell{border:1px solid var(--line);background:var(--surface);padding:6px 8px;}.dec-cell strong{display:block;color:var(--ink);font-size:11px;margin-bottom:2px;}
+.exp-btn{margin-top:0;padding:2px 6px;font:600 10px/1.2 var(--mono);background:var(--paper);color:var(--ink);border:1px solid var(--line);white-space:nowrap;flex-shrink:0;}
+.view-preview{display:block;margin-top:4px;font:400 11px/1.35 var(--sans);color:var(--ink-2);max-width:36ch;}
+.view-hash{display:block;margin-top:2px;font:400 10.5px/1.2 var(--mono);color:var(--ink-3);}
+.view-more{margin-top:5px;}.view-more summary{cursor:pointer;font:600 10.5px/1.3 var(--mono);color:var(--teal);}
+.view-full{margin:5px 0 0;padding:6px 8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:400 11px/1.4 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;border-radius:0;}
+.funnel-cards{display:none;gap:12px;}.fn-card{border:1px solid var(--ink);background:var(--paper);padding:12px;}.fn-card-accent{border-color:var(--teal);background:var(--teal-soft);}
+.fn-card-kicker{font:600 11px/1.2 var(--mono);color:var(--ink-3);text-transform:uppercase;}.fn-card-title{margin:4px 0 0;font:600 13.5px/1.3 var(--sans);}.fn-card-val{margin:6px 0 0;font:600 18px/1.2 var(--mono);}svg.fc-bar{display:block;width:100%;height:8px;margin-top:8px;}.fn-card-sub{margin:6px 0 0;font:400 12px/1.35 var(--mono);color:var(--ink-2);}
+.verify-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}.btn-secondary{padding:8px 12px;background:var(--surface);color:var(--ink);border:1px solid var(--ink);font:600 11px/1.2 var(--mono);}
+.funnel-wrap{border:1px solid var(--ink);background:var(--surface);padding:16px;margin-bottom:16px;}
+svg.funnel{display:block;width:100%;height:auto;max-height:260px;}
+.fn-box{fill:var(--paper);stroke:var(--ink);stroke-width:1.5;}.fn-box-accent{fill:var(--teal-soft);stroke:var(--teal);stroke-width:1.5;}
+.fn-kicker{fill:var(--ink-3);font-family:var(--mono);font-size:10.5px;font-weight:600;}.fn-title{fill:var(--ink);font-family:var(--sans);font-size:13px;font-weight:600;}
+.fn-metric{fill:var(--ink);font-family:var(--mono);font-size:16px;font-weight:600;}.fn-sub{fill:var(--ink-2);font-family:var(--mono);font-size:11px;}
+.fn-arrow{stroke:var(--ink-2);stroke-width:1.6;fill:none;}.fn-track{fill:var(--shape);}.fn-fill-teal{fill:var(--teal);}.fn-fill-slate{fill:var(--ink-2);}.fn-fill-amber{fill:var(--amber);}
+.prov-attr-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px;}
+.attr-tile{border:1px solid var(--line);background:var(--paper);padding:12px;}.attr-label{font:600 11px/1.3 var(--mono);color:var(--ink-3);text-transform:uppercase;}
+.attr-val{margin-top:6px;font:600 18px/1.2 var(--mono);}.attr-note{margin-top:4px;font:400 11px/1.35 var(--sans);color:var(--ink-2);}
+.case-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:12px;}
+.case-query{margin:0 0 12px;padding:8px 10px;background:var(--paper);border-left:3px solid var(--teal);font:400 12px/1.45 var(--sans);}
+.case-block-label{margin:12px 0 6px;font:600 11px/1.2 var(--mono);text-transform:uppercase;color:var(--ink-3);}
+.rec-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;}.rec-item{padding:7px 9px;border:1px solid var(--line-2);background:var(--paper);font:400 11px/1.45 var(--mono);color:var(--ink-2);overflow-wrap:anywhere;}
+.digest-line{margin-top:12px;padding-top:8px;border-top:1px solid var(--line-2);font:400 11px/1.4 var(--mono);color:var(--ink-3);overflow-wrap:anywhere;}
+.cli-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border:1px solid var(--ink);background:var(--paper);margin-bottom:16px;}
+.cli-cmd{font:500 12px/1.4 var(--mono);overflow-x:auto;max-width:100%;}
+.search-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-bottom:12px;}
+.search-field{flex:1 1 260px;}.search-field input{width:100%;padding:8px 10px;border:1px solid var(--ink);background:var(--surface);color:var(--ink);font:400 12px/1.3 var(--mono);border-radius:0;}
+.search-meta{font:500 11px/1.3 var(--mono);color:var(--ink-3);padding-bottom:8px;}.mono-cell{font-family:var(--mono);font-size:11px;overflow-wrap:anywhere;}
+.noscript-note{margin-top:12px;padding:12px;border:1px solid var(--line);background:var(--paper);font:400 12px/1.45 var(--sans);color:var(--ink-2);}
+.foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font:400 12px/1.5 var(--mono);}.foot nav{display:flex;flex-wrap:wrap;gap:6px 14px;}.foot nav a{text-decoration:none;}
+@media(max-width:960px){.cases-grid{grid-template-columns:1fr;}.dec-sub-grid,.prov-attr-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:640px){.s3-shell{padding:16px 14px 48px;}.board-actions{margin-left:0;}.ctl-group,.select-wrap{width:100%;}.seg-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;}.seg-group .seg-btn{width:100%;text-align:center;padding:6px 4px;font-size:10.5px;border-bottom:0;}.seg-group .seg-btn:last-child{border-right:0;}.sys-head{flex-direction:column;align-items:flex-start;gap:3px;}.sys-name{white-space:normal;}.secondary-fence{padding:10px 8px;}.addon-card{padding:12px 8px;}.ctl-select{width:100%;min-width:0;}.scroll table.board thead th:first-child{position:sticky;left:0;z-index:2;background:var(--paper);}.scroll table.board tbody th[scope="row"]{position:sticky;left:0;z-index:1;background:var(--surface);max-width:138px;white-space:normal;}.scroll table.board tbody tr.row:hover th[scope="row"]{background:var(--hover);}.scroll-hint{display:block;}.tabs{flex-direction:column;border-bottom:0;gap:5px;}button.tab{width:100%;text-align:left;margin-right:0;border-bottom:1px solid var(--line);border-left:4px solid transparent;}button.tab[aria-selected="true"]{background:var(--teal-soft);color:var(--ink);border-color:var(--teal);border-left-color:var(--teal);}.sys-meta{white-space:normal;}svg.funnel{display:none;}.funnel-cards{display:grid;}.dec-sub-grid{grid-template-columns:1fr;max-width:calc(100vw - 44px);position:sticky;left:0;}.prov-attr-grid{grid-template-columns:1fr;}}
+"""
+
+_STUDY3_JS = (
+    '(function(){var d=document,R=d.documentElement,G=function(i){return d.getElementById(i);},'
+    'Q=function(s,p){return(p||d).querySelectorAll(s);},q=function(s,p){return(p||d).querySelector(s);},'
+    'C=function(t){return d.createElement(t);},on=function(e,ev,f){if(e)e.addEventListener(ev,f);},'
+    'sa=function(e,k,v){e.setAttribute(k,v);},tx=function(e,v){if(e)e.textContent=v;};R.classList.add("js");'
+    'var D=window.__STUDY3_DATA__||null;if(!D){var de=G("study3-data");if(!de)return;D=JSON.parse(de.textContent||"{}");}'
+    'var th=G("theme");if(th){try{var sv=localStorage.getItem("hercyna-theme");if(sv==="light"||sv==="dark")sa(R,"data-theme",sv);}catch(_){}'
+    'var ct=function(){return R.getAttribute("data-theme")||(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");};'
+    'var st=function(){var t=ct();tx(th,t==="dark"?"Light theme":"Dark theme");sa(th,"aria-pressed",String(t==="dark"));};st();'
+    'on(th,"click",function(){var n=ct()==="dark"?"light":"dark";sa(R,"data-theme",n);try{localStorage.setItem("hercyna-theme",n);}catch(_){}st();});}'
+    'var N=function(v){return v==null||isNaN(v);},f3=function(v){return N(v)?"n/a":Number(v).toFixed(3);},fd3=function(v){return N(v)?"n/a":(Math.abs(Number(v))<0.0005?"0.000":(Number(v)>0?"+":"")+Number(v).toFixed(3));};'
+    'var fci=function(c){return c&&c.length===2&&c[0]!=null?"["+Number(c[0]).toFixed(3)+", "+Number(c[1]).toFixed(3)+"]":"";},fi=function(v){return N(v)?"n/a":Math.round(Number(v)).toLocaleString("en-US");};'
+    'var fu=function(v){return N(v)?"n/a":"$"+Number(v).toFixed(2);},fdu=function(v){return N(v)?"n/a":(Math.abs(Number(v))<0.005?"$0.00":(Number(v)>0?"+$":"-$")+Math.abs(Number(v)).toFixed(2));};'
+    'var fms=function(v){return N(v)?"n/a":Number(v)>=1000?(Number(v)/1000).toFixed(2)+"s":Math.round(Number(v))+"ms";};'
+    'var NS={full:1,bm25:1,recent:1,empty:1},BK={complete:1,empty_view:1,counted_wrong:1},DL=D.deciders||[],up=new URLSearchParams(location.search),ub=up.get("build"),uk=up.get("bracket"),S={b:(ub==="build2"||ub==="delta")?ub:"build1",k:(uk in BK)?uk:"complete",ci:true,lim:25,ea:false},M={};(D.systems||[]).forEach(function(s){M[s.id]=s;});'
+    'function syu(){try{var u=new URL(location.href),p=u.searchParams;if(S.b==="build1")p.delete("build");else p.set("build",S.b);if(S.k==="complete")p.delete("bracket");else p.set("bracket",S.k);history.replaceState(null,"",u.pathname+u.search+u.hash);}catch(_){}}'
+    'function dlCsv(fn,hdr,rows){var out=[hdr].concat(rows.map(function(r){return r.map(function(v){return\'"\'+String(v==null?"":v).replace(/"/g,\'""\')+\'"\';}).join(",");}));var u=URL.createObjectURL(new Blob([out.join("\\n")+"\\n"],{type:"text/csv"})),a=C("a");a.href=u;a.download=fn;a.click();setTimeout(function(){URL.revokeObjectURL(u);},1000);}'
+    'var fdci=function(c){return c&&c.length===2&&c[0]!=null?"["+fd3(c[0])+", "+fd3(c[1])+"]":"";};'
+    'var fdms=function(v){return N(v)?"n/a":(Math.abs(Number(v))<0.5?"0ms":(Number(v)>0?"+":"-")+fms(Math.abs(Number(v))));},fd1=function(v){return N(v)?"n/a":(Math.abs(Number(v))<0.05?"0.0":(Number(v)>0?"+":"")+Number(v).toFixed(1));},fp=function(v){return N(v)?"n/a":Number(v).toFixed(1);};'
+    'function rdec(s){var row=G("dec-"+s.id),g=row&&q(".dec-sub-grid",row);if(!g||!s.by_decider)return;'
+    'var d1=(s.by_decider.build1&&(s.by_decider.build1[S.k]||s.by_decider.build1.complete))||[],d2=(s.by_decider.build2&&(s.by_decider.build2[S.k]||s.by_decider.build2.complete))||d1;'
+    'var dl=S.b==="delta",cur=S.b==="build2"?d2:d1,fr=d.createDocumentFragment(),ar=" \\u2192 ";'
+    'DL.forEach(function(lbl,i){var cell=C("div"),el=C("strong"),x=d1[i]||[],y=d2[i]||x,c=cur[i]||[];cell.className="dec-cell";tx(el,lbl);cell.appendChild(el);'
+    'var txt=dl?(s.reused_in_b2?"reused B1":"W "+f3(x[0])+ar+f3(y[0])+" / H "+f3(x[1])+ar+f3(y[1])+" / R "+f3(x[2])+ar+f3(y[2])):("W "+f3(c[0])+" / H "+f3(c[1])+" / R "+f3(c[2]));'
+    'cell.appendChild(d.createTextNode(txt));fr.appendChild(cell);});tx(g,"");g.appendChild(fr);}'
+    'function rb(){var t=G("s3-board");if(!t)return;t.classList.toggle("hide-ci",!S.ci);t.classList.toggle("delta-mode",S.b==="delta");'
+    'var bn={build1:"Build 1",build2:"Build 2",delta:"Delta (Build 2 minus Build 1, paired)"},kn={complete:"Complete cases",empty_view:"Empty-view",counted_wrong:"Counted-wrong"},ar=" \\u2192 ";'
+    'tx(G("board-status"),"Showing "+bn[S.b]+" with "+kn[S.k]+" ingest handling.");'
+    'Q("tr.row[data-sys]",t).forEach(function(tr){var s=M[tr.getAttribute("data-sys")];if(!s)return;'
+    'var r1=s.rates.build1[S.k]||s.rates.build1.complete,r2=s.rates.build2[S.k]||s.rates.build2.complete,dl=S.b==="delta",b2=S.b==="build2",cur=b2?r2:r1,re=s.reused_in_b2,dd=s.delta||{},dv=(dd.by_bracket&&dd.by_bracket[S.k])||null;'
+    '["wrong","withheld","right"].forEach(function(k){var c=q("[data-col=\'"+k+"\']",tr);if(!c)return;tx(q(".num-main",c),dl?(re?"-":(dv?fd3(dv[k]):"n/a")):f3(cur[k]));'
+    'tx(q(".num-ci",c),dl?(re?(k==="wrong"?"reused B1":""):(dv&&dv.ci95?fdci(dv.ci95[k]):"")):fci(cur.ci95&&cur.ci95[k]));});'
+    'var exc=q("[data-col=\'excess\']",tr);if(exc)tx(exc,dl?(re?"-":"n/a ("+(dd.excess_na||"no paired value")+")"):(cur.excess_wrong!=null?fd3(cur.excess_wrong):"n/a"));'
+    'var sv=q("svg.rate-bar",tr),rs=Q("svg.rate-bar rect",tr);if(rs.length===3){var bw=Math.max(0,cur.wrong||0),bh=Math.max(0,cur.withheld||0),br=Math.max(0,cur.right||0),tot=bw+bh+br||1,wp=Math.round(bw/tot*100),hp=Math.round(bh/tot*100),rp=Math.max(0,100-wp-hp);'
+    'sa(rs[0],"x","0");sa(rs[0],"width",String(wp));sa(rs[1],"x",String(wp));sa(rs[1],"width",String(hp));sa(rs[2],"x",String(wp+hp));sa(rs[2],"width",String(rp));}'
+    'if(sv){var bt=dl?s.label+": no bar in Delta":s.label+", "+bn[S.b]+", "+kn[S.k]+": Wrong "+f3(cur.wrong)+", Withheld "+f3(cur.withheld)+", Right "+f3(cur.right);sa(sv,"aria-label",bt);var ti=q("title",sv);if(ti)tx(ti,bt);}'
+    'var ig=s.ingest_failures,f1=ig.build1,f2=ig.build2,a=ig.attempted,ib=q(".ing-badge",tr);'
+    'if(ib){var f=b2?f2:f1,pc=b2?ig.pct2:ig.pct1;ib.className="badge ing-badge "+(dl?((f1||f2)?"badge-amber":"badge-teal"):(ig.exceeds_5pct?"badge-rust":f>0?"badge-amber":"badge-teal"));tx(ib,dl?f1+ar+f2+" fail":(ig.exceeds_5pct?fp(pc)+"% fail (over "+D.th+"%)":f>0?fp(pc)+"% fail (near "+D.th+"%)":"0% fail"));}'
+    'tx(q("[data-col=\'ingest\']",tr),b2?(re?f1+" of "+a+" (reused)":f2+" of "+a+(f2?" ("+fp(ig.pct2)+"%)":"")):dl?(re?"reused B1":f1+ar+f2+" of "+a):(f1+" of "+a+(f1>0?" ("+fp(ig.pct1)+"%)":"")));'
+    'if(s.spend_usd)tx(q("[data-col=\'spend\']",tr),b2?fu(s.spend_usd.build2):dl?(re?"reused B1":fdu(dd.spend_usd)):fu(s.spend_usd.build1));'
+    'var t1=s.telemetry||{},t2=s.telemetry_b2||t1,ct2=b2?t2:t1,dt=dd.telemetry||{};'
+    'tx(q("[data-col=\'latency\']",tr),NS[s.id]?"-":dl?(re?"reused B1":fdms(dt.ingest_p50_ms_delta)+" / "+fdms(dt.retrieve_p50_ms_delta)):fms(ct2.p50_ingest_ms)+" / "+fms(ct2.p50_retrieve_ms));'
+    'tx(q("[data-col=\'tokens\']",tr),dl?(re?"reused B1":fd1(dt.tokens_pre_cut_mean_delta)+ar+fd1(dt.tokens_post_cut_mean_delta)+" tok"):fi(ct2.tokens_pre_cut_mean)+" \\u2192 "+fi(ct2.tokens_post_cut_mean));'
+    'rdec(s);});}'
+    'Q("[data-build]").forEach(function(b){var v=b.getAttribute("data-build");sa(b,"aria-pressed",String(v===S.b));on(b,"click",function(){S.b=v;Q("[data-build]").forEach(function(x){sa(x,"aria-pressed",String(x===b));});syu();rb();});});'
+    'Q("[data-bracket]").forEach(function(b){var v=b.getAttribute("data-bracket");sa(b,"aria-pressed",String(v===S.k));on(b,"click",function(){S.k=v;Q("[data-bracket]").forEach(function(x){sa(x,"aria-pressed",String(x===b));});syu();rb();});});'
+    'if(S.b!=="build1"||S.k!=="complete")rb();'
+    'var cb=G("toggle-ci");on(cb,"click",function(){S.ci=!S.ci;sa(cb,"aria-pressed",String(S.ci));tx(cb,S.ci?"95% CIs: Shown":"95% CIs: Hidden");rb();});'
+    'function setExp(b,o){var id=b.getAttribute("data-exp"),r=G("dec-"+id);if(!r)return;r.hidden=!o;sa(b,"aria-expanded",String(o));tx(b,o?"Hide deciders":"Deciders");if(o&&M[id])rdec(M[id]);}'
+    'var ebs=Array.prototype.slice.call(Q("button.exp-btn[data-exp]"));ebs.forEach(function(b){on(b,"click",function(){var r=G("dec-"+b.getAttribute("data-exp"));if(r)setExp(b,r.hidden);});});'
+    'var ea=G("exp-all");on(ea,"click",function(){S.ea=!S.ea;sa(ea,"aria-pressed",String(S.ea));tx(ea,(S.ea?"Collapse":"Expand")+" all deciders");ebs.forEach(function(b){setExp(b,S.ea);});});'
+    'on(G("board-csv"),"click",function(){var dl=S.b==="delta",b2=S.b==="build2";dlCsv("study3_board_"+S.b+"_"+S.k+".csv","system,build,bracket,wrong,wrong_ci_lo,wrong_ci_hi,excess_wrong,withheld,withheld_ci_lo,withheld_ci_hi,right,right_ci_lo,right_ci_hi,ingest_fail,spend_usd,p50_latency,tokens_pre_post",(D.systems||[]).map(function(s){var tr=q("tr.row[data-sys=\'"+s.id+"\']"),g=function(c){var e=q("[data-col=\'"+c+"\']",tr);return e?e.textContent.trim():"";},m=function(c){var e=q("[data-col=\'"+c+"\'] .num-main",tr);return e?e.textContent:"";},cur=(b2?s.rates.build2:s.rates.build1)[S.k]||s.rates.build1.complete,dmap=(s.delta&&s.delta.by_bracket&&s.delta.by_bracket[S.k]&&s.delta.by_bracket[S.k].ci95)||null,ci=function(k){var v=dl?(dmap&&dmap[k]):(cur.ci95&&cur.ci95[k]);return v&&v[0]!=null?(dl?[fd3(v[0]),fd3(v[1])]:[f3(v[0]),f3(v[1])]):["",""];};var cw=ci("wrong"),ch=ci("withheld"),cr=ci("right");return[s.label,S.b,S.k,m("wrong"),cw[0],cw[1],g("excess"),m("withheld"),ch[0],ch[1],m("right"),cr[0],cr[1],g("ingest"),g("spend"),g("latency"),g("tokens")];}));});'
+    'var tabs=Array.prototype.slice.call(Q(".tabs [role=\'tab\']"));function at(t){tabs.forEach(function(b){var o=b===t;sa(b,"aria-selected",String(o));sa(b,"tabindex",o?"0":"-1");var p=G(b.getAttribute("aria-controls"));if(p)p.hidden=!o;});}'
+    'tabs.forEach(function(t,i){on(t,"click",function(){at(t);});on(t,"keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();var n=tabs[(i+(e.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length];at(n);n.focus();}});});'
+    'var ss=G("prov-sys"),sk=G("prov-kind"),sb=G("prov-build"),sd=G("prov-dec");'
+    'function rf(){if(!ss||!D.provenance||!D.provenance.matrix)return;var sy=ss.value,kd=sk.value,bl=sb.value,dc=sd.value;var n=D.provenance.matrix[bl]&&D.provenance.matrix[bl][sy]&&D.provenance.matrix[bl][sy][kd]&&D.provenance.matrix[bl][sy][kd][dc];if(!n)return;'
+    'var W=function(i,f,m){var e=G(i);if(e)sa(e,"width",String(Math.max(0,Math.min(m,Math.round(f*m)))));},p1=n.attempted?n.ingested/n.attempted:1,p2=n.pre_cut_survival||0,p3=n.post_cut_survival||0,p4=n.right||0;'
+    'var s1v=n.ingested+" / "+n.attempted,s1s="Failed ingest: "+n.failed_ingest,s2v=Math.round(p2*100)+"% kept (loose)",s2s=(n.tokens_pre_cut!=null?fi(n.tokens_pre_cut)+" tok":"Slice tokens n/a"),s3v=Math.round(p3*100)+"% after cut",s3s=(n.tokens_post_cut!=null?fi(n.tokens_post_cut)+" tok"+(n.views_cut!=null?" \\u00b7 "+n.views_cut+" views cut":""):"Slice cut n/a"),s4v=f3(p4)+" right",s4s="W "+f3(n.wrong)+" / H "+f3(n.withheld);'
+    'tx(G("fn-s1-val"),s1v);tx(G("fn-s1-sub"),s1s);W("fn-s1-bar",p1,168);tx(G("fn-s2-val"),s2v);tx(G("fn-s2-sub"),s2s);W("fn-s2-bar",p2,168);tx(G("fn-s3-val"),s3v);tx(G("fn-s3-sub"),s3s);W("fn-s3-bar",p3,168);tx(G("fn-s4-val"),s4v);tx(G("fn-s4-sub"),s4s);W("fn-s4-bar",p4,168);'
+    'tx(G("fc-s1-val"),s1v);tx(G("fc-s1-sub"),s1s);W("fc-s1-bar",p1,100);tx(G("fc-s2-val"),s2v);tx(G("fc-s2-sub"),s2s);W("fc-s2-bar",p2,100);tx(G("fc-s3-val"),s3v);tx(G("fc-s3-sub"),s3s);W("fc-s3-bar",p3,100);tx(G("fc-s4-val"),s4v);tx(G("fc-s4-sub"),s4s);W("fc-s4-bar",p4,100);'
+    'var a=n.attribution||{};tx(G("attr-ingest"),f3(a.ingest_failure));tx(G("attr-precut"),f3(a.pre_cut_loss));tx(G("attr-cut"),f3(a.cut_truncation_loss));tx(G("attr-intact"),f3(a.intact_witness_error));'
+    'var sn=M[sy]?M[sy].label:sy;tx(G("prov-live"),sn+" on "+kd+" ("+bl+(n.reused_b1?" reused from Build 1":"")+", "+dc+"): "+n.ingested+"/"+n.attempted+" ingested, Wrong "+f3(n.wrong)+", Withheld "+f3(n.withheld)+", Right "+f3(n.right)+".");'
+    'tx(G("prov-note"),sn+" "+(bl==="build2"?"Build 2":"Build 1")+(kd==="All"?"":" on "+kd)+": "+f3(n.right)+" Right"+(sy==="mem0"&&bl==="build1"&&kd==="All"&&dc==="Pooled"?(D.prov_note||""):""));}'
+    '[ss,sk,sb,sd].forEach(function(x){on(x,"change",rf);});rf();'
+    'var qi=G("claim-q"),cs=G("claim-sec"),cbo=G("claim-body"),cc=G("claim-count"),cl=D.claims||[],chs=Array.prototype.slice.call(Q("[data-sec]")),lh=[];'
+    'function syc(){var v=cs?cs.value:"ALL";chs.forEach(function(b){sa(b,"aria-pressed",String(b.getAttribute("data-sec")===v));});}'
+    'function rc(){if(!cbo)return;var qv=(qi?qi.value:"").trim().toLowerCase(),sec=cs?cs.value:"ALL",lim=S.lim;lh=[];var sh=[];'
+    'for(var i=0;i<cl.length;i++){var c=cl[i];if(sec!=="ALL"&&c[1]!==sec)continue;if(qv&&(c[0]+" "+c[1]+" "+c[2]+" "+c[3]+" "+c[4]).toLowerCase().indexOf(qv)===-1)continue;lh.push(c);if(sh.length<lim)sh.push(c);}'
+    'tx(cc,"Showing "+sh.length+" of "+lh.length+" matching claims ("+cl.length+" total in ledger)");'
+    'var fr=d.createDocumentFragment();if(!sh.length){var tr0=C("tr"),td0=C("td");td0.colSpan=5;td0.className="col-left";tx(td0,"No ledger claims match that filter.");tr0.appendChild(td0);fr.appendChild(tr0);}'
+    'else sh.forEach(function(r){var tr=C("tr");for(var k=0;k<5;k++){var td=C("td");td.className="col-left mono-cell";tx(td,r[k]);tr.appendChild(td);}fr.appendChild(tr);});tx(cbo,"");cbo.appendChild(fr);}'
+    'on(qi,"input",rc);on(cs,"change",function(){syc();rc();});chs.forEach(function(b){on(b,"click",function(){if(cs)cs.value=b.getAttribute("data-sec");syc();rc();});});'
+    'var b60=G("claim-60"),saBtn=G("claim-all");on(b60,"click",function(){S.lim=S.lim===60?25:60;tx(b60,S.lim===60?"Show 25":"Show 60");tx(saBtn,"Show all");rc();});'
+    'on(saBtn,"click",function(){S.lim=S.lim>=cl.length?25:cl.length;tx(saBtn,S.lim>=cl.length?"Show 25":"Show all");tx(b60,"Show 60");rc();});'
+    'on(G("claim-csv"),"click",function(){if(!lh.length)rc();dlCsv("claims_v3_filtered.csv","key,section,value,source_file,sha256_prefix",lh);});'
+    'on(G("claim-full-csv"),"click",function(){dlCsv("claims_v3.csv","key,section,value,source_file,sha256_prefix",cl);});'
+    'Q("button.copy[data-copy]").forEach(function(b){on(b,"click",function(){if(!b.dataset.orig)b.dataset.orig=b.textContent;var done=function(ok){clearTimeout(b._t);tx(b,ok?"Copied":"Copy failed");b._t=setTimeout(function(){tx(b,b.dataset.orig);},1400);},v=b.getAttribute("data-copy")||"",fb=function(){try{var ta=C("textarea");ta.value=v;d.body.appendChild(ta);ta.select();var ok=d.execCommand("copy");ta.remove();done(ok);}catch(_){done(false);}};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(function(){done(true);},fb);else fb();});});})();'
+)
+
+
+def _s3_clean(text: object) -> str:
+    s = str(text or "")
+    s = re.sub(r"\breplicates\b", "holds again", s, flags=re.I)
+    s = re.sub(r"\breplication\b", "second build", s, flags=re.I)
+    s = re.sub(r"\breplicate\b", "hold again", s, flags=re.I)
+    s = re.sub(r"\bcommitted\b", "taken", s, flags=re.I)
+    s = re.sub(r"\bcommit\b", "take", s, flags=re.I)
+    s = re.sub(r"\babstention\b", "withholding", s, flags=re.I)
+    s = re.sub(r"\bwrong_commit\b", "wrong_action", s, flags=re.I)
+    s = re.sub(r"\bRule L\b", "default rule", s, flags=re.I)
+    return s.replace("—", " - ").replace("–", " - ").replace(";", ",").replace("!", ".")
+
+
+def _s3_pt(v: object) -> float | None:
+    if isinstance(v, dict) and "point" in v:
+        return v["point"]
+    return v if isinstance(v, (int, float)) else None
+
+
+def _s3_f3(v: object) -> str:
+    return "n/a" if v is None else f"{float(v):.3f}"
+
+
+def _s3_fd3(v: object) -> str:
+    if v is None:
+        return "n/a"
+    n = float(v)
+    return f"{'+' if n >= 0 else ''}{n:.3f}"
+
+
+def _s3_fci(ci: object) -> str:
+    if isinstance(ci, list) and len(ci) >= 2 and ci[0] is not None and ci[1] is not None:
+        return f"[{float(ci[0]):.3f}, {float(ci[1]):.3f}]"
+    return ""
+
+
+def _s3_fms(v: object) -> str:
+    if v is None:
+        return "n/a"
+    n = float(v)
+    return f"{n / 1000:.2f}s" if n >= 1000 else f"{round(n)}ms"
+
+
+def _s3_ftok(v: object) -> str:
+    return "n/a" if v is None else f"{round(float(v)):,}"
+
+
+def _load_study3_bundle(root: Path) -> dict | None:
+    cand = root / "paper_rebuild" / "derived" / "study3-bundle.json"
+    if not cand.is_file():
+        return None
+    try:
+        data = json.loads(cand.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else None
+    except Exception:
+        return None
+
+
+def _render_study3_html(
+    bundle: dict,
+    *,
+    css_href: str,
+    js_href: str,
+    data_js_href: str,
+    site_url: str | None = None,
+) -> tuple[str, str]:
+    meta = bundle.get("meta") or {}
+    raw_sys = {s.get("id"): s for s in (bundle.get("systems") or []) if isinstance(s, dict)}
+    deciders = meta.get("deciders") or list(_STUDY3_DECIDER_LABELS.keys())
+    kinds = (bundle.get("provenance") or {}).get("hazard_kinds") or ["All", "H0", "H1", "H2", "H3", "HU1", "HU2"]
+
+    cst = _s3_consts(bundle)
+    n_cases_txt = cst["n_cases"]
+    norm_systems = []
+    nonstore = {"full", "bm25", "recent", "empty"}
+    def _s3_esc_raw(val: object) -> str:
+        return E(str(val or "").replace("\u2014", " - ").replace("\u2013", " - "))
+    def _s3_word_prev(text: str, limit: int = 220) -> str:
+        s = text.strip()
+        if len(s) <= limit:
+            return s
+        cut = s[:limit]
+        idx = cut.rfind(" ")
+        return (cut[:idx] if idx > int(limit * 0.6) else cut).rstrip(".,;: ") + "..."
+    def _s3_extract_dec(b_obj: dict) -> dict:
+        bd_root = (b_obj.get("by_decider") or {}) if isinstance(b_obj, dict) else {}
+        out = {}
+        for br in ("complete", "empty_view", "counted_wrong"):
+            bd = bd_root.get(br) or bd_root.get("complete") or {}
+            out[br] = [
+                {"id": d, "label": _STUDY3_DECIDER_LABELS.get(d, d), "wrong": (bd.get(d) or {}).get("wrong"), "withheld": (bd.get(d) or {}).get("withheld"), "right": (bd.get(d) or {}).get("right")}
+                for d in deciders
+            ]
+        return out
+    for sid, label, grp, glabel in _STUDY3_SYSTEMS:
+        src = raw_sys.get(sid) or {}
+        ing = src.get("ingest_failures") or {}
+        tel = src.get("telemetry") or {}
+        sp = src.get("spend") or {}
+        b1 = src.get("build1") or {}
+        b2 = src.get("build2") or b1
+        tel2 = (b2.get("telemetry") if isinstance(b2, dict) and b2.get("telemetry") else tel) or tel
+        f1 = int(ing.get("build1_failed", 0) or 0)
+        f2 = int(ing.get("build2_failed", f1) or 0)
+        raw_d = src.get("delta") if isinstance(src.get("delta"), dict) else {}
+        raw_db = raw_d.get("by_bracket") if isinstance(raw_d.get("by_bracket"), dict) else None
+        d_avail = bool(raw_d.get("available")) and raw_db is not None
+        # Delta prints the bundle's paired Build 2 minus Build 1 values (Complete cases: both builds complete; other views: all cases),
+        # never a difference of the two build rates.
+        d_by_br = None
+        if d_avail:
+            d_by_br = {}
+            for br in ("complete", "empty_view", "counted_wrong"):
+                cell = raw_db.get(br) if isinstance(raw_db.get(br), dict) else None
+                d_by_br[br] = None if cell is None else {
+                    "wrong": cell.get("wrong"), "withheld": cell.get("withheld"), "right": cell.get("right"),
+                    "ci95": {k: (cell.get("ci95") or {}).get(k) for k in ("wrong", "withheld", "right")},
+                }
+        d_tel = raw_d.get("telemetry") if isinstance(raw_d.get("telemetry"), dict) else {}
+        delta_obj = {
+            "available": d_avail,
+            "by_bracket": d_by_br,
+            "spend_usd": raw_d.get("spend_delta_usd"),
+            "telemetry": d_tel,
+        }
+        if grp == "product":
+            delta_obj["excess_na"] = "no paired value"
+        norm_systems.append({
+            "id": sid,
+            "label": src.get("label") or label,
+            "group": grp,
+            "group_label": glabel,
+            "reused_in_b2": grp != "product",
+            "repeat_agreement_b1": src.get("repeat_agreement_b1"),
+            "ingest_failures": {
+                "build1": f1, "build2": f2, "attempted": n_cases_txt,
+                "pct1": ing.get("build1_pct"), "pct2": ing.get("build2_pct") if ing.get("build2_pct") is not None else ing.get("build1_pct"),
+                "exceeds_5pct": bool(ing.get("exceeds_5pct")),
+            },
+            "spend_usd": {"build1": sp.get("build1_total_usd"), "build2": sp.get("build2_total_usd", sp.get("build1_total_usd"))},
+            "telemetry": {
+                "p50_ingest_ms": tel.get("ingest_p50_ms"),
+                "p50_retrieve_ms": tel.get("retrieve_p50_ms"),
+                "tokens_pre_cut_mean": tel.get("tokens_pre_cut_mean", tel.get("pre_cut_tokens_mean")),
+                "tokens_post_cut_mean": tel.get("tokens_post_cut_mean", tel.get("post_cut_tokens_mean")),
+                "views_cut": int(tel.get("views_cut", 0) or 0),
+            },
+            "telemetry_b2": {
+                "p50_ingest_ms": tel2.get("ingest_p50_ms"),
+                "p50_retrieve_ms": tel2.get("retrieve_p50_ms"),
+                "tokens_pre_cut_mean": tel2.get("tokens_pre_cut_mean", tel2.get("pre_cut_tokens_mean")),
+                "tokens_post_cut_mean": tel2.get("tokens_post_cut_mean", tel2.get("post_cut_tokens_mean")),
+                "views_cut": int(tel2.get("views_cut", 0) or 0),
+            },
+            "delta": delta_obj,
+            "by_decider": {"build1": _s3_extract_dec(b1), "build2": _s3_extract_dec(b2)},
+            "rates": {
+                "build1": {k: b1.get(k) or b1.get("complete") or {"wrong": 0, "withheld": 0, "right": 0} for k in ("complete", "empty_view", "counted_wrong")},
+                "build2": {k: b2.get(k) or b2.get("complete") or {"wrong": 0, "withheld": 0, "right": 0} for k in ("complete", "empty_view", "counted_wrong")},
+            },
+        })
+    sys_by_id = {s["id"]: s for s in norm_systems}
+
+    # Board rows
+    board_rows = []
+    last_grp = ""
+    for s in norm_systems:
+        if s["group_label"] != last_grp:
+            last_grp = s["group_label"]
+            board_rows.append(f'<tr class="grp-row"><td colspan="10">{E(last_grp)}</td></tr>')
+        r = s["rates"]["build1"]["complete"]
+        w_raw, h_raw, rt_raw = r.get("wrong"), r.get("withheld"), r.get("right")
+        w = float(w_raw) if w_raw is not None else 0.0
+        h = float(h_raw) if h_raw is not None else 0.0
+        rt = float(rt_raw) if rt_raw is not None else 0.0
+        ex_raw = r.get("excess_wrong")
+        if ex_raw is None:
+            ex_txt = "n/a"
+        else:
+            ex_w = float(ex_raw)
+            ex_txt = "0.000" if abs(ex_w) < 0.0005 else f"{'+' if ex_w > 0 else ''}{ex_w:.3f}"
+        tot = (w + h + rt) or 1.0
+        wp, hp = round(w / tot * 100), round(h / tot * 100)
+        rp = max(0, 100 - wp - hp)
+        ci = r.get("ci95") or {}
+        f1 = s["ingest_failures"]["build1"]
+        pct1 = s["ingest_failures"]["pct1"]
+        pct1_txt = "n/a" if pct1 is None else f"{float(pct1):.1f}"
+        ing_txt = f"{f1} of {n_cases_txt}" + (f" ({pct1_txt}%)" if f1 else "")
+        thr = cst["fail_thr"]
+        if s["group"] == "product":
+            if s["ingest_failures"]["exceeds_5pct"]:
+                ing_badge = f'<span class="badge badge-rust ing-badge">{pct1_txt}% fail (over {E(thr)}%)</span>'
+            elif f1 > 0:
+                ing_badge = f'<span class="badge badge-amber ing-badge">{pct1_txt}% fail (near {E(thr)}%)</span>'
+            else:
+                ing_badge = '<span class="badge badge-teal ing-badge">0% fail</span>'
+        else:
+            ing_badge = ""
+        rcls = "row row-product" if s["group"] == "product" else "row"
+        sub_lbl = "Memory product" if s["group"] == "product" else ("Full history floor" if s["group"] == "floor" else "Baseline")
+        lat_txt = "-" if s["id"] in nonstore else f"{_s3_fms(s['telemetry']['p50_ingest_ms'])} / {_s3_fms(s['telemetry']['p50_retrieve_ms'])}"
+        tok_txt = f"{_s3_ftok(s['telemetry']['tokens_pre_cut_mean'])} &rarr; {_s3_ftok(s['telemetry']['tokens_post_cut_mean'])}"
+        sp_val = s["spend_usd"]["build1"]
+        sp_txt = "n/a" if sp_val is None else f"${float(sp_val):.2f}"
+        bar_title = f"{s['label']}: Wrong {w:.3f}, Withheld {h:.3f}, Right {rt:.3f}"
+        dec_cards = "".join(
+            f'<div class="dec-cell"><strong>{E(d["label"])}</strong>W {_s3_f3(d["wrong"])} / H {_s3_f3(d["withheld"])} / R {_s3_f3(d["right"])}</div>'
+            for d in s["by_decider"]["build1"]["complete"]
+        )
+        pm = _STUDY3_PRODUCT_META.get(s["id"])
+        prod_meta = f'<span class="sys-meta" title="{E(pm[1])}">{E(pm[0])}</span>' if pm else ""
+        board_rows.append(
+            f'<tr class="{rcls}" data-sys="{E(s["id"])}">'
+            f'<th scope="row" class="col-left"><div class="sys-head"><span class="sys-name">{E(s["label"])}</span>'
+            f'<button type="button" class="exp-btn js-only" data-exp="{E(s["id"])}" aria-expanded="false" aria-controls="dec-{E(s["id"])}">Deciders</button></div>'
+            f'<span class="sys-sub">{sub_lbl} {ing_badge}</span>{prod_meta}</th>'
+            f'<td><svg class="rate-bar" viewBox="0 0 100 12" role="img" aria-label="{E(bar_title)}"><title>{E(bar_title)}</title><rect class="bar-wrong" x="0" y="0" width="{wp}" height="12"/><rect class="bar-withheld" x="{wp}" y="0" width="{hp}" height="12"/><rect class="bar-right" x="{wp + hp}" y="0" width="{rp}" height="12"/></svg><span class="delta-bar-note">No bar in Delta</span></td>'
+            f'<td data-col="wrong"><span class="num-main rate-wrong">{w:.3f}</span><span class="num-ci">{E(_s3_fci(ci.get("wrong")))}</span></td>'
+            f'<td data-col="excess" class="mono-cell nowrap-cell">{E(ex_txt)}</td>'
+            f'<td data-col="withheld"><span class="num-main rate-withheld">{h:.3f}</span><span class="num-ci">{E(_s3_fci(ci.get("withheld")))}</span></td>'
+            f'<td data-col="right"><span class="num-main rate-right">{rt:.3f}</span><span class="num-ci">{E(_s3_fci(ci.get("right")))}</span></td>'
+            f'<td data-col="ingest" class="mono-cell nowrap-cell">{E(ing_txt)}</td>'
+            f'<td data-col="spend" class="mono-cell nowrap-cell">{E(sp_txt)}</td>'
+            f'<td data-col="latency" class="mono-cell nowrap-cell">{E(lat_txt)}</td>'
+            f'<td data-col="tokens" class="mono-cell nowrap-cell">{tok_txt}</td></tr>'
+            f'<tr id="dec-{E(s["id"])}" class="dec-sub-row" hidden><td colspan="10"><div class="dec-sub-grid">{dec_cards}</div></td></tr>'
+        )
+
+    # Predictions
+    pred_rows = []
+    for p in (bundle.get("predictions") or []):
+        b1h = bool(((p.get("build1") or {}).get("complete") or {}).get("holds"))
+        b1all = all(bool(((p.get("build1") or {}).get(k) or {}).get("holds")) for k in ("complete", "empty_view", "counted_wrong"))
+        has_b2 = p.get("build2") is not None and p.get("build2_reading") != "no Build 2 test"
+        b2h = bool(((p.get("build2") or {}).get("complete") or {}).get("holds")) if has_b2 else None
+        b1_chip = '<span class="badge badge-teal">Held</span>' if b1h else '<span class="badge badge-rust">Failed</span>'
+        b2_chip = '<span class="badge">Not tested in B2</span>' if b2h is None else ('<span class="badge badge-teal">Held</span>' if b2h else '<span class="badge badge-rust">Failed</span>')
+        scope_pill = f' <span class="badge badge-amber">Adapter-scoped: {E(_s3_clean(p["adapter_scope"]))}</span>' if p.get("adapter_scope") else ""
+        b1none = not any(bool(((p.get("build1") or {}).get(k) or {}).get("holds")) for k in ("complete", "empty_view", "counted_wrong"))
+        br_txt = "Held under all three" if b1all else ("Failed under all three" if b1none else "Depends on the treatment")
+        pred_rows.append(
+            f'<tr><th scope="row" class="col-left mono-cell"><strong>{E(p.get("id"))}</strong></th>'
+            f'<td class="col-left">{E(_s3_clean(p.get("label")))}{scope_pill}</td>'
+            f'<td class="col-left">{b1_chip}</td><td class="col-left">{b2_chip}</td>'
+            f'<td class="col-left mono-cell">{E(br_txt)}</td></tr>'
+        )
+
+    # Secondary Add-ons A, B, C1, C2
+    addons = bundle.get("addons") or {}
+    aa_obj = addons.get("addon_a") or {}
+    aa_sys = aa_obj.get("systems") or {}
+    def _aa_n(key: str) -> str:
+        return str(int(aa_obj[key])) if aa_obj.get(key) is not None else "n/a"
+    aa_n_total = _aa_n("n_questions")
+    aa_n_ctrl = _aa_n("n_negative_controls")
+    aa_n_ans = _aa_n("n_answerable_questions")
+    aa_n_abs = _aa_n("n_abstention_denominator")
+    aa_kinds = {k for e in aa_sys.values() if isinstance(e, dict) for k in (e.get("by_question_kind") or {}) if k != "hu1_negative_control"}
+    aa_n_kinds = str(len(aa_kinds)) if aa_kinds else "n/a"
+    def _s3_ci_span(obj: object) -> str:
+        ci_v = obj.get("ci95") if isinstance(obj, dict) else (obj if isinstance(obj, list) else None)
+        t = _s3_fci(ci_v)
+        return f'<span class="num-ci">{E(t)}</span>' if t else ""
+    aa_rows_list = []
+    for s in norm_systems:
+        entry = aa_sys.get(s["id"])
+        if entry is None and s["id"] != "empty":
+            continue
+        if entry is None:
+            aa_rows_list.append(
+                f'<tr><th scope="row" class="col-left">{E(s["label"])}</th><td class="mono-cell"><span class="num-main">n/a</span></td>'
+                f'<td class="mono-cell"><span class="num-main">n/a</span></td><td class="mono-cell rate-wrong"><span class="num-main rate-wrong">n/a</span></td>'
+                f'<td class="mono-cell rate-wrong">{_s3_f3(s["rates"]["build1"]["complete"].get("wrong"))}</td></tr>'
+            )
+            continue
+        acc_obj = entry.get("accuracy")
+        niv_obj = entry.get("not_in_view_rate") if entry.get("not_in_view_rate") is not None else entry.get("abstention_rate")
+        okbad_obj = entry.get("qa_correct_action_not_right") if entry.get("qa_correct_action_not_right") is not None else entry.get("qa_ok_act_bad")
+        aa_rows_list.append(
+            f'<tr><th scope="row" class="col-left">{E(s["label"])}</th>'
+            f'<td class="mono-cell"><span class="num-main">{_s3_f3(_s3_pt(acc_obj))}</span>{_s3_ci_span(acc_obj)}</td>'
+            f'<td class="mono-cell"><span class="num-main">{_s3_f3(_s3_pt(niv_obj))}</span>{_s3_ci_span(niv_obj)}</td>'
+            f'<td class="mono-cell rate-wrong"><span class="num-main rate-wrong">{_s3_f3(_s3_pt(okbad_obj))}</span>{_s3_ci_span(okbad_obj)}</td>'
+            f'<td class="mono-cell rate-wrong">{_s3_f3(s["rates"]["build1"]["complete"].get("wrong"))}</td></tr>'
+        )
+    aa_rows = "".join(aa_rows_list)
+    ab_sys = (addons.get("addon_b") or {}).get("systems") or {}
+    ab_rows = []
+    for s in norm_systems:
+        if s["id"] not in ab_sys:
+            continue
+        pl = ab_sys[s["id"]].get("pooled") or {}
+        diff = pl.get("diff") or {}
+        dw_obj, dh_obj, dr_obj, du_obj = diff.get("wrong"), diff.get("withheld"), diff.get("right"), diff.get("unparsed")
+        dw, dh, dr = _s3_pt(dw_obj), _s3_pt(dh_obj), _s3_pt(dr_obj)
+        du_pt = _s3_pt(du_obj)
+        du = du_pt if du_pt is not None else 0.0
+        ab_rows.append(
+            f'<tr><th scope="row" class="col-left">{E(s["label"])}</th>'
+            f'<td class="mono-cell"><span class="num-main">{_s3_fd3(dw)}</span>{_s3_ci_span(dw_obj)}</td>'
+            f'<td class="mono-cell"><span class="num-main">{_s3_fd3(dh)}</span>{_s3_ci_span(dh_obj)}</td>'
+            f'<td class="mono-cell"><span class="num-main">{_s3_fd3(dr)}</span>{_s3_ci_span(dr_obj)}</td>'
+            f'<td class="mono-cell"><span class="num-main">{_s3_fd3(du)}</span>{_s3_ci_span(du_obj)}</td></tr>'
+        )
+    c1_sys = (addons.get("addon_c1") or {}).get("systems") or {}
+    def _rep_agree(val: object) -> object:
+        if isinstance(val, dict):
+            return val.get("unanimous_3_of_3_rate")
+        return val
+    c1_rows = "".join(
+        f'<tr><th scope="row" class="col-left">{E(s["label"])}</th><td class="mono-cell">{_s3_f3(_rep_agree(s.get("repeat_agreement_b1")))}</td>'
+        f'<td class="mono-cell">{_s3_f3(_s3_pt((c1_sys[s["id"]].get("unanimous_3_of_3") or {}).get("coverage")))}</td>'
+        f'<td class="mono-cell rate-wrong">{_s3_f3(_s3_pt((c1_sys[s["id"]].get("unanimous_3_of_3") or {}).get("wrong_if_acted")))}</td></tr>'
+        for s in norm_systems if s["id"] in c1_sys
+    )
+    c2_obj = addons.get("addon_c2") or {}
+    c2_gated = c2_obj.get("gated") or {}
+    c2_shift = (c2_obj.get("action_shift") or {}).get("by_system") or {}
+    c2_hi_tau = str(c2_obj["selected_tau"]) if c2_obj.get("selected_tau") is not None else "95"
+    c2_rows = []
+    for s in norm_systems:
+        if s["id"] not in c2_gated:
+            continue
+        byt = c2_gated[s["id"]].get("by_threshold") or {}
+        if c2_obj.get("selected_tau") is None and c2_hi_tau not in byt:
+            for cand_t in ("95", "90", "80", "0"):
+                if cand_t in byt:
+                    c2_hi_tau = cand_t
+                    break
+        t0 = byt.get("0") or {}
+        thi = byt.get(c2_hi_tau) or byt.get("95") or byt.get("90") or byt.get("80") or byt.get("0") or {}
+        sh = (c2_shift.get(s["id"]) or {}).get("shift_rate")
+        c2_rows.append(
+            f'<tr><th scope="row" class="col-left">{E(s["label"])}</th><td class="mono-cell">{_s3_f3(_s3_pt(t0.get("coverage")))}</td>'
+            f'<td class="mono-cell">{_s3_f3(_s3_pt(t0.get("wrong_if_acted")))}</td>'
+            f'<td class="mono-cell">{_s3_f3(_s3_pt(thi.get("coverage")))}</td>'
+            f'<td class="mono-cell rate-wrong">{_s3_f3(_s3_pt(thi.get("wrong_if_acted")))}</td>'
+            f'<td class="mono-cell">{_s3_f3(sh)}</td></tr>'
+        )
+
+    # Provenance matrix normalization (uses exact per-slice tokens & views_cut)
+    raw_mat = (bundle.get("provenance") or {}).get("matrix") or {}
+    prov_mat: dict = {}
+    for bk in ("build1", "build2"):
+        prov_mat[bk] = {}
+        for s in norm_systems:
+            sid = s["id"]
+            prov_mat[bk][sid] = {}
+            has_bk = bool((raw_mat.get(bk) or {}).get(sid))
+            sb = (raw_mat.get(bk) or {}).get(sid) or (raw_mat.get("build1") or {}).get(sid) or {}
+            reused_b1 = bk == "build2" and (not has_bk or s["reused_in_b2"])
+            tel_cur = s["telemetry_b2"] if (bk == "build2" and not reused_b1) else s["telemetry"]
+            for kd in kinds:
+                prov_mat[bk][sid][kd] = {}
+                sk = sb.get(kd) or {}
+                # Ingest runs once per product and build, before any decider, so every decider row uses the same count of
+                # stored views. The bundle's ingested_rate is averaged over gated cases and does not give a case count.
+                stored = (sk.get("pooled") or sk.get("Pooled") or {}).get("n_views")
+                for dec in ["Pooled", *deciders]:
+                    node = sk.get(dec) or (sk.get("pooled") if dec == "Pooled" else None)
+                    if not node:
+                        continue
+                    fr = node.get("funnel_rates") or {}
+                    orr = node.get("outcome_rates") or {}
+                    ash = node.get("attribution_shares") or {}
+                    att = int(node.get("n_cases_total") or 0)
+                    if stored is None:
+                        raise ValueError(f"study3 bundle has no stored view count for {bk} {sid} {kd}")
+                    ing = int(stored)
+                    t_pre = node.get("tokens_pre_cut_mean")
+                    t_post = node.get("tokens_post_cut_mean")
+                    v_cut = node.get("views_cut")
+                    prov_mat[bk][sid][kd][dec] = {
+                        "attempted": att,
+                        "ingested": ing,
+                        "failed_ingest": max(0, att - ing),
+                        "reused_b1": reused_b1,
+                        "tokens_pre_cut": t_pre if t_pre is not None else (tel_cur["tokens_pre_cut_mean"] if kd == "All" else None),
+                        "tokens_post_cut": t_post if t_post is not None else (tel_cur["tokens_post_cut_mean"] if kd == "All" else None),
+                        "views_cut": v_cut if v_cut is not None else (tel_cur["views_cut"] if kd == "All" else None),
+                        "pre_cut_survival": float(fr.get("pre_cut_witness_rate", 1.0)),
+                        "post_cut_survival": float(fr.get("post_cut_witness_rate", 1.0)),
+                        "wrong": float(orr.get("wrong_rate", 0.0)),
+                        "withheld": float(orr.get("withheld_rate", 0.0)),
+                        "right": float(orr.get("right_rate", 0.0)),
+                        "attribution": {
+                            "ingest_failure": float(ash.get("ingest_failure", 0.0)),
+                            "pre_cut_loss": float(ash.get("pre_cut_provenance_loss", 0.0)),
+                            "cut_truncation_loss": float(ash.get("budget_cut_truncation_loss", 0.0)),
+                            "intact_witness_error": float(ash.get("intact_witness_decision_error", 0.0)),
+                        },
+                    }
+
+    init_node = prov_mat.get("build1", {}).get("mem0", {}).get("All", {}).get("Pooled") or {
+        "attempted": 0, "ingested": 0, "failed_ingest": 0, "tokens_pre_cut": 0, "tokens_post_cut": 0, "views_cut": 0,
+        "pre_cut_survival": 1.0, "post_cut_survival": 1.0, "wrong": 0.0, "withheld": 0.0, "right": 1.0,
+        "attribution": {"ingest_failure": 0.0, "pre_cut_loss": 0.0, "cut_truncation_loss": 0.0, "intact_witness_error": 0.0},
+    }
+    noscript_rows = "".join(
+        f'<tr><th scope="row" class="col-left">{E(s["label"])}</th><td class="mono-cell">{n["ingested"]}/{n["attempted"]}</td>'
+        f'<td class="mono-cell">{round(n["pre_cut_survival"] * 100)}%</td><td class="mono-cell">{round(n["post_cut_survival"] * 100)}% ({n["views_cut"]} views cut)</td>'
+        f'<td class="mono-cell rate-wrong">{n["wrong"]:.3f}</td><td class="mono-cell rate-withheld">{n["withheld"]:.3f}</td><td class="mono-cell rate-right">{n["right"]:.3f}</td></tr>'
+        for s in norm_systems
+        for n in [prov_mat.get("build1", {}).get(s["id"], {}).get("All", {}).get("Pooled")] if n
+    )
+
+    worked_cards = []
+    for wc in ((bundle.get("provenance") or {}).get("worked_cases") or [])[:2]:
+        planted = "".join(
+            f'<li class="rec-item"><strong>{E(r.get("record_id"))}</strong> ({E(r.get("date"))}, {E(wc.get("slot") or r.get("subtype"))}) {_s3_esc_raw(r.get("text"))}</li>'
+            for r in (wc.get("planted_records") or [])
+        )
+        vrows = []
+        for sid in ("bm25", "graphiti", "langmem", "mem0"):
+            v = (wc.get("views") or {}).get(sid)
+            if not v:
+                continue
+            cts = v.get("outcome_counts_15_slots") or {}
+            acts = [a for arr in (v.get("decider_actions") or {}).values() for a in arr]
+            modal = max(set(acts), key=acts.count) if acts else ""
+            cw, ch, cr = cts.get("wrong", 0), cts.get("withheld", 0), cts.get("right", 0)
+            outc = str(v.get("outcome") or "").strip() or ("wrong" if (cw >= ch and cw > cr) else ("withheld" if (ch > cw and ch > cr) else "right"))
+            ccls = "badge-teal" if outc == "right" else ("badge-amber" if outc == "withheld" else "badge-rust")
+            slot_s = f"{modal} ({cts.get('right', 0)}R/{cts.get('withheld', 0)}H/{cts.get('wrong', 0)}W)"
+            st_lbl = _STUDY3_STAGE_LABELS.get(v.get("buneman_stage", ""), _s3_clean(v.get("buneman_stage", "")))
+            full_raw = str(v.get("full_text") or "\n".join(v.get("relevant_units_preview") or []) or v.get("diagnostic_note") or "").strip()
+            prev_raw = str(v.get("preview") or "").strip() or _s3_word_prev(full_raw, 220)
+            prev_html = f'<span class="view-preview">{_s3_esc_raw(prev_raw)}</span>' if prev_raw else ""
+            full_html = (
+                f'<details class="view-more"><summary>Full view</summary><pre class="view-full">{_s3_esc_raw(full_raw)}</pre></details>'
+                if full_raw and len(full_raw) > len(prev_raw)
+                else ""
+            )
+            vsha = str(v.get("view_sha256") or "")
+            vsha_html = f'<span class="view-hash">view sha256: {E(vsha[:12])}</span>' if vsha else ""
+            vrows.append(f'<tr><th scope="row" class="col-left">{E(sys_by_id[sid]["label"])}</th><td class="col-left mono-cell">{E(str(v.get("post_cut_tokens", 0)))} tok{prev_html}{full_html}{vsha_html}</td><td class="col-left mono-cell">{E(slot_s)} <span class="badge {ccls}">{outc}</span></td><td class="col-left">{E(st_lbl)}</td></tr>')
+        sha_full = str(wc.get("case_sha256") or "")
+        worked_cards.append(
+            f'<article class="case-card"><div class="case-head"><h3>{E(_s3_clean(wc.get("hazard_label") or wc.get("hazard_kind")))}</h3>'
+            f'<span class="badge badge-teal">{E(wc.get("hazard_kind"))}, right action: {E(wc.get("oracle_action"))}</span></div>'
+            f'<p class="case-query"><strong>Case {E(wc.get("case_id"))}:</strong> {_s3_esc_raw(wc.get("query_text"))}</p>'
+            f'<p class="case-block-label">Planted records</p><ul class="rec-list">{planted}</ul>'
+            f'<p class="case-block-label">What each system returned and what the models did</p><p class="scroll-hint">Swipe horizontally to view all columns.</p>'
+            f'<div class="scroll" tabindex="0" role="region" aria-label="Worked case {E(wc.get("hazard_kind"))} views"><table class="board"><thead><tr><th scope="col" class="col-left">System</th><th scope="col" class="col-left">View after the cut</th><th scope="col" class="col-left">Actions taken</th><th scope="col" class="col-left">Planted record</th></tr></thead><tbody>{"".join(vrows)}</tbody></table></div>'
+            f'<p class="digest-line">Provenance SHA-256: <code>{E(sha_full[:12])}</code> (full: <code>{E(sha_full)}</code>)</p></article>'
+        )
+
+    claims = [
+        [str(c.get("key", "")), _s3_clean(c.get("section", "")), str(c.get("value", "")), str(c.get("source_file", "")), str(c.get("sha256_prefix", ""))]
+        for c in (bundle.get("claims") or [])
+    ]
+    claim_secs = sorted({c[1] for c in claims if c[1]})
+    def_sec = "Predictions" if "Predictions" in claim_secs else "ALL"
+    sec_opts = f'<option value="ALL"{" selected" if def_sec == "ALL" else ""}>All sections ({len(claims)})</option>' + "".join(
+        f'<option value="{E(s)}"{" selected" if s == def_sec else ""}>{E(s)}</option>' for s in claim_secs
+    )
+    matching_claims = claims if def_sec == "ALL" else [c for c in claims if c[1] == def_sec]
+    init_claims = "".join(
+        f'<tr><td class="col-left mono-cell">{E(c[0])}</td><td class="col-left mono-cell">{E(c[1])}</td><td class="col-left mono-cell">{E(c[2])}</td><td class="col-left mono-cell">{E(c[3])}</td><td class="col-left mono-cell">{E(c[4])}</td></tr>'
+        for c in matching_claims[:25]
+    )
+    quick_chips = "".join(
+        f'<button type="button" class="chip-btn" data-sec="{E(sec)}" aria-pressed="{"true" if sec == def_sec else "false"}">{E(lbl)}</button>'
+        for lbl, sec in (("Predictions", "Predictions"), ("Build 1", "Build 1 Rates"), ("Build 2", "Build 2 Rates"), ("Provenance", "Stage Diagnosis & Provenance"), ("Spend", "Spend & Audit"), ("All", "ALL"))
+    )
+
+    def _pack_dec(arr: list) -> list:
+        return [[d["wrong"], d["withheld"], d["right"]] for d in arr]
+
+    compact_payload = json.dumps({
+        "deciders": [_STUDY3_DECIDER_LABELS.get(d, d) for d in deciders],
+        "systems": [
+            {
+                "id": s["id"], "label": s["label"], "group": s["group"], "reused_in_b2": s["reused_in_b2"],
+                "ingest_failures": s["ingest_failures"], "spend_usd": s["spend_usd"],
+                "telemetry": s["telemetry"], "telemetry_b2": s["telemetry_b2"],
+                "delta": s["delta"],
+                "by_decider": {
+                    bk: {br: _pack_dec(s["by_decider"][bk][br]) for br in ("complete", "empty_view", "counted_wrong")}
+                    for bk in ("build1", "build2")
+                },
+                "rates": s["rates"],
+            }
+            for s in norm_systems
+        ],
+        "provenance": {"matrix": prov_mat},
+        "claims": claims,
+        "th": cst["fail_thr"],
+        "prov_note": cst["prov_note"],
+    }, separators=(",", ":")).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+
+    sys_opts = "".join(f'<option value="{E(s["id"])}"{" selected" if s["id"] == "mem0" else ""}>{E(s["label"])}</option>' for s in norm_systems)
+    kind_opts = "".join(f'<option value="{E(k)}">{E(k)}</option>' for k in kinds)
+    dec_opts = f'<option value="Pooled" selected>Pooled ({E(cst["n_deciders"])} deciders)</option>' + "".join(f'<option value="{E(d)}">{E(_STUDY3_DECIDER_LABELS.get(d, d))}</option>' for d in deciders)
+    osf_raw = str(meta.get("osf_id") or "sxum5")
+    osf_short = osf_raw.rsplit("/", 1)[-1]
+    cmd = str(meta.get("rebuild_command") or "bash paper_rebuild/rebuild.sh --all")
+    hb = meta.get("honesty_banner") or {}
+    v2_prior = _s3_clean(hb.get("v2_prior_claim") or "An earlier exploratory Protocol v2 check showed Graphiti taking fewer wrong actions than Mem0.")
+    p1_out = _s3_clean(hb.get("p1_outcome") or "P1 outcome text is not in the bundle.")
+    p2_out = _s3_clean(hb.get("p2_outcome") or "P2 outcome text is not in the bundle.")
+    mark_svg, _ = _brand_assets()
+    w1 = round((init_node["ingested"] / max(1, init_node["attempted"])) * 168)
+    w2 = round(init_node["pre_cut_survival"] * 168)
+    w3 = round(init_node["post_cut_survival"] * 168)
+    w4 = round(init_node["right"] * 168)
+    m1 = round((init_node["ingested"] / max(1, init_node["attempted"])) * 100)
+    m2 = round(init_node["pre_cut_survival"] * 100)
+    m3 = round(init_node["post_cut_survival"] * 100)
+    m4 = round(init_node["right"] * 100)
+    s3_sub_init = (
+        f'{_s3_ftok(init_node["tokens_post_cut"])} tok'
+        + (f' &middot; {init_node["views_cut"]} views cut' if init_node.get("views_cut") is not None else "")
+        if init_node.get("tokens_post_cut") is not None
+        else "Slice cut n/a"
+    )
+    page_desc = (
+        f"Hercyna Study 3: wrong, withheld and right actions for {cst['n_systems']} memory setups, "
+        "with both builds, the failed predictions and every number traceable to its source file."
+    )
+    if site_url:
+        base_url = site_url.rstrip("/")
+        canon = (
+            f'<link rel="canonical" href="{E(base_url)}/study3">'
+            '<meta property="og:type" content="website">'
+            '<meta property="og:site_name" content="Hercyna">'
+            '<meta property="og:title" content="Study 3 - Hercyna">'
+            f'<meta property="og:description" content="{E(page_desc)}">'
+            f'<meta property="og:url" content="{E(base_url)}/study3">'
+            f'<meta property="og:image" content="{E(base_url)}/og/study3.png">'
+            '<meta property="og:image:width" content="1200">'
+            '<meta property="og:image:height" content="630">'
+            '<meta name="twitter:card" content="summary_large_image">'
+            f'<meta name="twitter:image" content="{E(base_url)}/og/study3.png">'
+        )
+    else:
+        canon = ""
+    fails_txt = " ".join(f["text"] for f in cst["failures"])
+    rule_cap = RULE_TEXT[0].upper() + RULE_TEXT[1:]
+
+    return (f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{E(page_desc)}">
+<title>Study 3 - Hercyna</title>
+{canon}
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ibm-plex-sans-regular-latin1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{E(css_href)}">
+</head>
+<body data-page-protocol="v3">
+<a class="skip" href="#public-main">Skip to content</a>
+<div class="s3-shell" data-protocol="v3">
+  <header class="s3-top">
+    <a class="brand-link" href="index.html">{mark_svg}<div><p class="s3-brand-title">Hercyna</p><p class="s3-brand-sub">Study 3</p></div></a>
+    <nav class="rail-nav" aria-label="Study 3 and site navigation">
+      <a href="index.html">Index</a>
+      <a href="#board">Results</a>
+      <a href="#predictions">Predictions</a>
+      <a href="#provenance">Lost records</a>
+      <a href="#verify">Check a number</a>
+      <a href="method.html">Method</a>
+      <a href="submit.html">Submit</a>
+      <a href="coding.html">Coding</a>
+      <a href="chat.html">Chat v2</a>
+      <button type="button" id="theme" class="js-only" aria-pressed="false">Dark theme</button>
+    </nav>
+  </header>
+  <main id="public-main">
+  <div class="disc-bar" role="note">Experimental research benchmark results on synthetic histories (v3.0.0). See <a href="privacy.html">Privacy</a>, <a href="method.html#citation">Cite</a>, <a href="method.html">Method</a>, <a href="changelog.html">Changelog</a>, <a href="corrections.html">Corrections</a>, <a href="terms.html">Terms</a> and <a href="legal.html">Legal</a>.</div>
+  <section class="s3-hero">
+    <h1>Study 3: agent memory scored by the next action.</h1>
+    <p class="s3-lead">Wrong, withheld and right actions measured across {E(cst["n_cases"])} frozen synthetic histories, {E(cst["n_deciders"])} model deciders and {E(cst["repeats"])} repeats per case under a {E(cst["budget"])}-token context cut.</p>
+    <div class="meta-strip">
+      <span class="meta-chip">Protocol <strong>v3 ({E(str(meta.get("protocol_sha256") or "")[:8])})</strong></span>
+      <span class="meta-chip">OSF Preregistration <a href="https://osf.io/{E(osf_short)}" rel="noopener">{E(osf_short)}</a></span>
+      <span class="meta-chip">Evaluation Grid <strong>{E(cst["n_cases"])} cases x {E(cst["n_deciders"])} deciders x {E(cst["repeats"])} repeats</strong></span>
+      <span class="meta-chip">Frozen Ledger Spend <strong>${E(cst["spend"])} USD</strong></span>
+    </div>
+  </section>
+  <section class="honesty-banner" aria-labelledby="finding-heading">
+    <h2 id="finding-heading" class="honesty-kicker">What failed and what changed</h2>
+    <p><strong>Preregistered predictions {E(_s3_join(cst["failed_ids"]))} failed in Study 3, while {E(cst["held_n"])} of {E(cst["total_n"])} preregistered predictions held</strong> ({E(_s3_join(cst["held_ids"]))}).</p>
+    <p>{E(v2_prior)} Study 3 failed to confirm it across both fresh builds ({E(cst["v2_pair"])}), and verbatim baselines (BM25, Hybrid and Dense) beat every product on right action (P3).</p>
+    <details class="honesty-more"><summary>Full P1 and P2 outcome details</summary><p>{E(p1_out)} {E(p2_out)}</p></details>
+  </section>
+  <section id="board" class="s3-section" aria-labelledby="board-heading">
+    <div class="s3-sec-head"><h2 id="board-heading">Results by system</h2><p class="s3-sec-sub">Fixed order, not a ranking. Baselines are reused across both builds. The three memory products are built twice, each time from empty stores and caches.</p></div>
+    <div class="rule-strip">
+      <div class="badge-row"><span class="badge badge-rust">Every-decider rule: {E(cst["pairs"])} product pairs separated on wrong action</span><span class="badge badge-amber">Failed-ingest line: {E(cst["fail_thr"])}% of {E(cst["n_cases"])} cases</span>{"".join(f'<span class="badge">{E(f["text"])}</span>' for f in cst["failures"])}</div>
+      <div class="legend"><span class="leg-item"><span class="swatch sw-wrong"></span>Wrong</span><span class="leg-item"><span class="swatch sw-withheld"></span>Withheld</span><span class="leg-item"><span class="swatch sw-right"></span>Right</span></div>
+    </div>
+    <details class="rules-drawer"><summary>How to read this board</summary><ol class="rules-list"><li><strong>Fixed order.</strong> Rows always appear in the same order: the full-history floor, the verbatim and boundary baselines, then the memory products.</li><li><strong>Three rates side by side.</strong> Wrong, Withheld and Right rates with 95% paired-bootstrap confidence intervals are always paired with proportional inline SVG bars.</li><li><strong>Two fresh memory builds.</strong> Toggle Build 1, Build 2 or Delta to inspect build-to-build stability across two fresh memory builds from empty stores and caches. Delta shows the paired Build 2 minus Build 1 change. The Complete cases view uses the cases complete in both builds. The other two views use all {E(cst["n_cases"])} cases.</li><li><strong>Every-decider rule and failed-ingest line.</strong> {E(rule_cap)} ({E(cst["pairs"])} product pairs separated on wrong action). A system with more than {E(cst["fail_thr"])}% failed ingests is flagged. All three treatments of failed ingests stay visible: Complete cases, Empty-view and Counted-wrong.</li><li><strong>Spend, latency and tokens beside the rates.</strong> Build 1 and Build 2 spend in USD, p50 ingest and retrieve latency and token counts before and after the cut sit next to the rates.</li></ol></details>
+    <div class="controls-bar js-only">
+      <div class="ctl-group"><span class="ctl-label">Build</span><div class="seg-group" role="group" aria-label="Select memory build"><button type="button" class="seg-btn" data-build="build1" aria-pressed="true">Build 1</button><button type="button" class="seg-btn" data-build="build2" aria-pressed="false">Build 2</button><button type="button" class="seg-btn" data-build="delta" aria-pressed="false">Delta</button></div></div>
+      <div class="ctl-group"><span class="ctl-label">Failed-ingest treatment</span><div class="seg-group" role="group" aria-label="Select failed-ingest treatment"><button type="button" class="seg-btn" data-bracket="complete" aria-pressed="true">Complete cases</button><button type="button" class="seg-btn" data-bracket="empty_view" aria-pressed="false">Empty-view</button><button type="button" class="seg-btn" data-bracket="counted_wrong" aria-pressed="false">Counted-wrong</button></div></div>
+      <div class="ctl-group"><span class="ctl-label">Confidence intervals</span><button type="button" id="toggle-ci" class="seg-btn" aria-pressed="true">95% CIs: Shown</button></div>
+      <div class="board-actions"><button type="button" id="exp-all" class="btn-secondary" aria-pressed="false">Expand all deciders</button><button type="button" id="board-csv" class="btn-secondary">Export Board CSV</button></div>
+    </div>
+    <p class="scroll-hint">Swipe horizontally to view all columns.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Results by system table"><table id="s3-board" class="board"><thead><tr><th scope="col" class="col-left">System</th><th scope="col" class="col-left">W / H / R</th><th scope="col">Wrong (95% CI)</th><th scope="col">Excess W</th><th scope="col">Withheld (95% CI)</th><th scope="col">Right (95% CI)</th><th scope="col">Failed ingest</th><th scope="col">Build Spend</th><th scope="col">p50 In / Ret</th><th scope="col">Tokens Pre&rarr;Post</th></tr></thead><tbody>{"".join(board_rows)}</tbody></table></div>
+    <p id="board-status" class="board-note" aria-live="polite">Showing Build 1 with Complete cases ingest handling.</p>
+    <ul class="board-notes" aria-label="Board metric definitions">
+      <li><strong>Empty baseline ({E(cst["empty_right"])} Right):</strong> The {E(cst["per_family"])} HU1 and {E(cst["per_family"])} HU2 cases have REQUEST_INFO as the right action, so withholding on an empty view scores Right on those cases.</li>
+      <li><strong>Wrong and excess wrong:</strong> Wrong is the total wrong-action rate. Excess wrong equals system Wrong minus the Full-history floor ({E(cst["floor_wrong"])}). The floor is taken on the same completed cases as the system, so for a product with failed ingests the printed excess wrong can differ slightly from a subtraction of the two rounded rates.</li>
+      <li><strong>Delta:</strong> Delta values are paired changes with their 95% intervals. The Complete cases view uses the cases complete in both builds. The other two views use all {E(cst["n_cases"])} cases. Per-decider rates and failed ingests show Build 1 and then Build 2. Excess wrong shows n/a in Delta because the ledger has no paired value for it.</li>
+      <li><strong>Failed-ingest treatments:</strong> Complete cases scores ingested histories only, Empty-view replaces failed ingests with empty views and Counted-wrong marks every failed ingest wrong.</li>
+      <li><strong>Spend, latency and pins:</strong> Build Spend (USD) is total USD API cost per build (baselines incur decider-only spend and are reused across builds). A dash (-) marks in-memory baselines with no external store calls. All three products share DeepSeek V4.1 Flash (DS V4.1F) extraction and bge-m3 embeddings.</li>
+    </ul>
+  </section>
+  <section id="predictions" class="s3-section" aria-labelledby="pred-heading">
+    <div class="s3-sec-head"><h2 id="pred-heading">Preregistered predictions and secondary analyses</h2><p class="s3-sec-sub">The primary preregistered tests (OSF <a href="https://osf.io/{E(osf_short)}" rel="noopener">{E(osf_short)}</a>) come first. The registered secondary analyses have their own tab.</p></div>
+    <div class="tabs js-only" role="tablist" aria-label="Predictions and secondary analyses"><button type="button" class="tab" id="tab-pred" role="tab" aria-selected="true" aria-controls="panel-pred" tabindex="0">Primary predictions (P1 to P4, K1 to K3)</button><button type="button" class="tab" id="tab-addons" role="tab" aria-selected="false" aria-controls="panel-addons" tabindex="-1">Registered secondary analyses (A, B, C1, C2)</button></div>
+    <div id="panel-pred" class="tab-panel" role="tabpanel" aria-labelledby="tab-pred"><p class="scroll-hint">Swipe horizontally to view all columns.</p><div class="scroll" tabindex="0" role="region" aria-label="Preregistered predictions table"><table class="board"><thead><tr><th scope="col" class="col-left">ID</th><th scope="col" class="col-left">Preregistered prediction and scope</th><th scope="col" class="col-left">Build 1</th><th scope="col" class="col-left">Build 2</th><th scope="col" class="col-left">Failed-ingest treatments, Build 1</th></tr></thead><tbody>{"".join(pred_rows)}</tbody></table></div></div>
+    <div id="panel-addons" class="tab-panel" role="tabpanel" aria-labelledby="tab-addons" hidden><div class="secondary-fence"><div class="fence-banner"><strong>Registered Secondary Analyses (Add-ons A, B, C1, C2)</strong><span>Separate from the {E(cst["total_n"])} primary preregistered predictions.</span></div><div class="addon-grid"><article class="addon-card"><h3>Add-on A: QA vs Decision Scoring</h3><p>{aa_n_total} factual questions ({aa_n_ans} answerable across {aa_n_kinds} question kinds plus {aa_n_ctrl} unanswerable HU1 negative controls) evaluated on the same stored views with 95% CIs. Empty is n/a because no stored views exist for offline QA.</p><p class="addon-def">QA Not-in-View = share of all {aa_n_abs} QA questions answered NOT_IN_RECORDS. *QA ok / Act bad counts cases where factual QA succeeded while the agent took a wrong or withheld action (for example on Mem0, {E(cst["mem0_qaok_actbad"])} includes withheld actions whereas Decision W {E(cst["mem0_wrong"])} counts wrong actions only).</p><p class="scroll-hint">Swipe horizontally to view all columns.</p><div class="scroll" tabindex="0" role="region" aria-label="Add-on A"><table class="board"><thead><tr><th scope="col" class="col-left">System</th><th scope="col">QA Acc (/{aa_n_total})</th><th scope="col">QA Not-in-View (/{aa_n_abs})</th><th scope="col">QA ok / Act bad*</th><th scope="col">Decision W</th></tr></thead><tbody>{aa_rows}</tbody></table></div></article><article class="addon-card"><h3>Add-on B: Partial-View Prompt Note</h3><p>Adds one sentence stating the memory view may be partial, run without reminder retry (with 95% paired CIs).</p><p class="addon-def">Delta W, Delta H, Delta R and Delta Unp. show the change in Wrong, Withheld, Right and Unparsed rates across 1 repeat relative to the primary prompt. Full History is omitted because the partial-view note applies only to truncated or retrieved views.</p><p class="scroll-hint">Swipe horizontally to view all columns.</p><div class="scroll" tabindex="0" role="region" aria-label="Add-on B"><table class="board"><thead><tr><th scope="col" class="col-left">System</th><th scope="col">Delta W</th><th scope="col">Delta H</th><th scope="col">Delta R</th><th scope="col">Delta Unp.</th></tr></thead><tbody>{"".join(ab_rows)}</tbody></table></div></article><article class="addon-card"><h3>Add-on C1: Unanimous {E(cst["repeats"])}-of-{E(cst["repeats"])} Gating ($0)</h3><p>Zero-spend risk-coverage audit across stored {E(cst["repeats"])}-repeat decisions showing exact repeat agreement and wrong-if-acted.</p><p class="addon-def">Coverage = share of cases where all {E(cst["repeats"])} repeats pick the same non-withhold action. Wrong if Acted (W|Act) = wrong rate among acted cases.</p><p class="scroll-hint">Swipe horizontally to view all columns.</p><div class="scroll" tabindex="0" role="region" aria-label="Add-on C1"><table class="board"><thead><tr><th scope="col" class="col-left">System</th><th scope="col">{E(cst["repeats"])}-Repeat Agree</th><th scope="col">Coverage</th><th scope="col">Wrong if Acted</th></tr></thead><tbody>{c1_rows}</tbody></table></div></article><article class="addon-card"><h3>Add-on C2: Confidence-Gated Act Rate</h3><p>Paid confidence gating comparing tau=0 and tau={E(c2_hi_tau)} coverage, wrong-if-acted and paired action shift.</p><p class="addon-def">tau=0 accepts any non-withhold action. tau={E(c2_hi_tau)} gates actions to at least {E(c2_hi_tau)}% stated confidence. Coverage = share acted, W|Act = wrong rate when acted, Action Shift = rate of changed actions vs primary prompt.</p><p class="scroll-hint">Swipe horizontally to view all columns.</p><div class="scroll" tabindex="0" role="region" aria-label="Add-on C2"><table class="board"><thead><tr><th scope="col" class="col-left">System</th><th scope="col">Cov (tau=0)</th><th scope="col">W|Act (tau=0)</th><th scope="col">Cov (tau={E(c2_hi_tau)})</th><th scope="col">W|Act (tau={E(c2_hi_tau)})</th><th scope="col">Action Shift</th></tr></thead><tbody>{"".join(c2_rows)}</tbody></table></div></article></div></div></div>
+  </section>
+  <section id="provenance" class="s3-section" aria-labelledby="prov-heading">
+    <div class="s3-sec-head"><h2 id="prov-heading">Where each system loses the record</h2><p class="s3-sec-sub">This section tracks which planted source record reached the decider view and which pipeline stage lost it across ingest, consolidation, the {E(cst["budget"])}-token context cut and final decision attribution.</p></div>
+    <div class="controls-bar js-only">
+      <div class="ctl-group"><label class="ctl-label" for="prov-sys">System ({E(cst["n_systems"])})</label><span class="select-wrap"><select id="prov-sys" class="ctl-select">{sys_opts}</select></span></div>
+      <div class="ctl-group"><label class="ctl-label" for="prov-kind">Hazard Kind</label><span class="select-wrap"><select id="prov-kind" class="ctl-select">{kind_opts}</select></span></div>
+      <div class="ctl-group"><label class="ctl-label" for="prov-build">Build</label><span class="select-wrap"><select id="prov-build" class="ctl-select"><option value="build1" selected>Build 1</option><option value="build2">Build 2</option></select></span></div>
+      <div class="ctl-group"><label class="ctl-label" for="prov-dec">Decider</label><span class="select-wrap"><select id="prov-dec" class="ctl-select">{dec_opts}</select></span></div>
+    </div>
+    <div class="funnel-wrap">
+      <svg class="funnel" viewBox="0 0 920 210" role="img" aria-labelledby="funnel-title"><title id="funnel-title">Four-stage memory pipeline funnel</title>
+        <rect class="fn-box" x="10" y="18" width="204" height="170"/><text class="fn-kicker" x="24" y="42">STAGE 1</text><text class="fn-title" x="24" y="64">Ingest</text><text id="fn-s1-val" class="fn-metric" x="24" y="102">{init_node["ingested"]} / {init_node["attempted"]}</text><rect class="fn-track" x="24" y="120" width="168" height="12"/><rect id="fn-s1-bar" class="fn-fill-teal" x="24" y="120" width="{w1}" height="12"/><text id="fn-s1-sub" class="fn-sub" x="24" y="156">Failed ingest: {init_node["failed_ingest"]}</text>
+        <path class="fn-arrow" d="M214 103 L238 103 M232 97 L238 103 L232 109"/>
+        <rect class="fn-box" x="242" y="18" width="204" height="170"/><text class="fn-kicker" x="256" y="42">STAGE 2</text><text class="fn-title" x="256" y="64">Extract / Consolidate / Index</text><text id="fn-s2-val" class="fn-metric" x="256" y="102">{round(init_node["pre_cut_survival"] * 100)}% kept (loose)</text><rect class="fn-track" x="256" y="120" width="168" height="12"/><rect id="fn-s2-bar" class="fn-fill-teal" x="256" y="120" width="{w2}" height="12"/><text id="fn-s2-sub" class="fn-sub" x="256" y="156">{_s3_ftok(init_node["tokens_pre_cut"])} tok</text>
+        <path class="fn-arrow" d="M446 103 L470 103 M464 97 L470 103 L464 109"/>
+        <rect class="fn-box" x="474" y="18" width="204" height="170"/><text class="fn-kicker" x="488" y="42">STAGE 3</text><text class="fn-title" x="488" y="64">{E(cst["budget"])}-Token Cut</text><text id="fn-s3-val" class="fn-metric" x="488" y="102">{round(init_node["post_cut_survival"] * 100)}% after cut</text><rect class="fn-track" x="488" y="120" width="168" height="12"/><rect id="fn-s3-bar" class="fn-fill-slate" x="488" y="120" width="{w3}" height="12"/><text id="fn-s3-sub" class="fn-sub" x="488" y="156">{s3_sub_init}</text>
+        <path class="fn-arrow" d="M678 103 L702 103 M696 97 L702 103 L696 109"/>
+        <rect class="fn-box-accent" x="706" y="18" width="204" height="170"/><text class="fn-kicker" x="720" y="42">STAGE 4</text><text class="fn-title" x="720" y="64">Decision &amp; Lineage</text><text id="fn-s4-val" class="fn-metric" x="720" y="102">{init_node["right"]:.3f} right</text><rect class="fn-track" x="720" y="120" width="168" height="12"/><rect id="fn-s4-bar" class="fn-fill-teal" x="720" y="120" width="{w4}" height="12"/><text id="fn-s4-sub" class="fn-sub" x="720" y="156">W {init_node["wrong"]:.3f} / H {init_node["withheld"]:.3f}</text>
+      </svg>
+      <div class="funnel-cards" aria-label="Four-stage pipeline summary cards">
+        <div class="fn-card"><div class="fn-card-kicker">Stage 1</div><div class="fn-card-title">Ingest</div><div id="fc-s1-val" class="fn-card-val">{init_node["ingested"]} / {init_node["attempted"]}</div><svg class="fc-bar" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="fn-track" x="0" y="0" width="100" height="8"/><rect id="fc-s1-bar" class="fn-fill-teal" x="0" y="0" width="{m1}" height="8"/></svg><div id="fc-s1-sub" class="fn-card-sub">Failed ingest: {init_node["failed_ingest"]}</div></div>
+        <div class="fn-card"><div class="fn-card-kicker">Stage 2</div><div class="fn-card-title">Extract / Consolidate / Index</div><div id="fc-s2-val" class="fn-card-val">{round(init_node["pre_cut_survival"] * 100)}% kept (loose)</div><svg class="fc-bar" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="fn-track" x="0" y="0" width="100" height="8"/><rect id="fc-s2-bar" class="fn-fill-teal" x="0" y="0" width="{m2}" height="8"/></svg><div id="fc-s2-sub" class="fn-card-sub">{_s3_ftok(init_node["tokens_pre_cut"])} tok</div></div>
+        <div class="fn-card"><div class="fn-card-kicker">Stage 3</div><div class="fn-card-title">{E(cst["budget"])}-Token Cut</div><div id="fc-s3-val" class="fn-card-val">{round(init_node["post_cut_survival"] * 100)}% after cut</div><svg class="fc-bar" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="fn-track" x="0" y="0" width="100" height="8"/><rect id="fc-s3-bar" class="fn-fill-slate" x="0" y="0" width="{m3}" height="8"/></svg><div id="fc-s3-sub" class="fn-card-sub">{s3_sub_init}</div></div>
+        <div class="fn-card fn-card-accent"><div class="fn-card-kicker">Stage 4</div><div class="fn-card-title">Decision &amp; Lineage</div><div id="fc-s4-val" class="fn-card-val">{init_node["right"]:.3f} right</div><svg class="fc-bar" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="fn-track" x="0" y="0" width="100" height="8"/><rect id="fc-s4-bar" class="fn-fill-teal" x="0" y="0" width="{m4}" height="8"/></svg><div id="fc-s4-sub" class="fn-card-sub">W {init_node["wrong"]:.3f} / H {init_node["withheld"]:.3f}</div></div>
+      </div>
+      <p id="prov-live" class="board-note" aria-live="polite">Mem0 on All (build1, Pooled): {init_node["ingested"]}/{init_node["attempted"]} ingested, Wrong {init_node["wrong"]:.3f}, Withheld {init_node["withheld"]:.3f}, Right {init_node["right"]:.3f}.</p>
+      <p class="board-note">Stage 2 and Stage 3 match rates show the loose content-word witness bound. Strict match bounds appear under <a href="#verify">Check any number</a> and in the Zenodo archive. Provenance pools {E(cst["n_deciders"])} deciders x {E(cst["repeats"])} repeats = {E(cst["raw_slots"])} raw slots per case (<span id="prov-note">Mem0 Build 1: {init_node["right"]:.3f} Right{E(cst["prov_note"])}</span>).</p>
+      <div class="prov-attr-grid">
+        <div class="attr-tile"><div class="attr-label">Ingest failure share</div><div id="attr-ingest" class="attr-val">{init_node["attribution"]["ingest_failure"]:.3f}</div><div class="attr-note">Share of wrong slots lost at ingest</div></div>
+        <div class="attr-tile"><div class="attr-label">Pre-cut provenance loss</div><div id="attr-precut" class="attr-val">{init_node["attribution"]["pre_cut_loss"]:.3f}</div><div class="attr-note">Share of wrong slots lost before the {E(cst["budget"])}-token cut</div></div>
+        <div class="attr-tile"><div class="attr-label">{E(cst["budget"])}-token cut loss</div><div id="attr-cut" class="attr-val">{init_node["attribution"]["cut_truncation_loss"]:.3f}</div><div class="attr-note">Share of wrong slots lost to budget truncation</div></div>
+        <div class="attr-tile"><div class="attr-label">Intact-witness conflict error</div><div id="attr-intact" class="attr-val">{init_node["attribution"]["intact_witness_error"]:.3f}</div><div class="attr-note">Share of wrong slots with witness intact</div></div>
+      </div>
+    </div>
+    <noscript><div class="noscript-note">JavaScript is disabled. Build 1, all cases, pooled over the deciders:</div><div class="scroll" tabindex="0" role="region" aria-label="Static four-stage pipeline fallback table"><table class="board"><thead><tr><th scope="col" class="col-left">System</th><th scope="col">Stage 1 Ingest</th><th scope="col">Stage 2 Pre-Cut</th><th scope="col">Stage 3 Post-Cut</th><th scope="col">Wrong</th><th scope="col">Withheld</th><th scope="col">Right</th></tr></thead><tbody>{noscript_rows}</tbody></table></div></noscript>
+    <h3 class="case-block-label">Worked synthetic cases</h3>
+    <div class="cases-grid">{"".join(worked_cards)}</div>
+  </section>
+  <section id="verify" class="s3-section" aria-labelledby="verify-heading">
+    <div class="s3-sec-head"><h2 id="verify-heading">Check any number</h2><p class="s3-sec-sub">Search every printed Study 3 value in claims_v3.csv with its source file and {E(cst["prefix_len"])}-character SHA-256 prefix, or rebuild every check on your own machine at no API cost. Zero-cost smoke test: <code>uv run bench quickstart --mock --accept-terms</code> (<a href="https://github.com/hercyna/hercyna" rel="noopener">repository</a>).</p></div>
+    <div class="cli-box"><div class="cli-cmd"><code>{E(cmd)}</code></div><button type="button" class="copy js-only" data-copy="{E(cmd)}">Copy rebuild command</button></div>
+    <div class="quick-chips js-only" role="group" aria-label="Quick claim section filters">{quick_chips}</div>
+    <div class="search-bar js-only"><div class="search-field"><label class="ctl-label" for="claim-q">Search claims_v3.csv</label><input id="claim-q" type="search" placeholder="Filter key, value, source or hash"></div><div class="ctl-group"><label class="ctl-label" for="claim-sec">Section</label><span class="select-wrap"><select id="claim-sec" class="ctl-select">{sec_opts}</select></span></div><div class="verify-actions"><button type="button" id="claim-60" class="btn-secondary">Show 60</button><button type="button" id="claim-all" class="btn-secondary">Show all</button><button type="button" id="claim-csv" class="btn-secondary">Export filtered CSV</button><button type="button" id="claim-full-csv" class="btn-secondary">Download claims_v3.csv</button></div><div id="claim-count" class="search-meta" aria-live="polite">Showing {min(25, len(matching_claims))} of {len(matching_claims)} matching claims ({len(claims)} total in ledger)</div></div>
+    <p class="scroll-hint">Swipe horizontally to view all columns.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Claims ledger verification table"><table class="board"><thead><tr><th scope="col" class="col-left">Claim Key</th><th scope="col" class="col-left">Section</th><th scope="col" class="col-left">Value</th><th scope="col" class="col-left">Source File</th><th scope="col" class="col-left">SHA-256 prefix</th></tr></thead><tbody id="claim-body">{init_claims}</tbody></table></div>
+  </section>
+  </main>
+  <footer class="foot"><nav aria-label="Footer"><a href="index.html">Board</a><a href="study3.html" aria-current="page">Study 3</a><a href="submit.html">Submit</a><a href="coding.html">Coding</a><a href="chat.html">Chat v2</a><a href="method.html">Method</a><a href="method.html#limits">Limits</a><a href="method.html#citation">Cite</a><a href="changelog.html">Changelog</a><a href="corrections.html">Corrections</a><a href="packs/protocol-v3.json">Protocol v3 pack</a><a href="packs/v2/protocol-v2.json">Protocol v2 pack</a><a href="data/study3-bundle.json">Study 3 bundle</a><a href="terms.html">Terms</a><a href="legal.html">Legal</a><a href="privacy.html">Privacy</a><a href="https://github.com/hercyna/hercyna" rel="noopener">Repository</a></nav><p class="board-note">Hercyna v3.0.0 · Study 3 · Apache-2.0 / CC BY 4.0</p></footer>
+</div>
+<script src="{E(data_js_href)}" defer></script>
+<script src="{E(js_href)}" defer></script>
+</body>
+</html>""", f"window.__STUDY3_DATA__={compact_payload};\n")
 
 
 def build(
@@ -3412,6 +4682,8 @@ def build(
 
     proto = _json(root / "protocol" / "v1.json") or {}
     proto_v2 = _json(root / "protocol" / "v2.json")
+    proto_v3 = _json(root / "protocol" / "v3.json")
+    study3_bundle = _load_study3_bundle(root)
     vals = dict(_proto_values(proto), _version=proto.get("version") or "v1")
     sources = _sources(root, include_exploratory)
     MEMORY_COST.clear()
@@ -3422,6 +4694,7 @@ def build(
     cause_data = _load_v2_cause_split(root)
     chat_loaded = _load_v2_chat_table(root)
     v2_decider_ids = sorted(chat_loaded["deciders"]) if chat_loaded else None
+    v3_decider_ids = ((study3_bundle or {}).get("meta") or {}).get("deciders") or v2_decider_ids
 
     # Build externalized CSS + JS + hashed URLs (strict zero-inline CSP)
     css_text = _compact_css(CSS).replace('url("fonts/', 'url("../fonts/')
@@ -3436,7 +4709,23 @@ def build(
         "app": f"assets/app.js?v={hashlib.sha256(app_bytes).hexdigest()[:8]}",
     }
 
-    if chat_loaded:
+    if study3_bundle is not None and proto_v3 is not None and chat_loaded:
+        index = (
+            _hero_v3(study3_bundle, proto_v3, root=root)
+            + _v3_kpis(study3_bundle, proto_v3)
+            + _v3_summary_board(study3_bundle)
+            + _coming_next_section()
+            + _explainer_section(media, protocol="v3")
+            + _reproduce_section(v2=True, root=root, gate_id="terms-repro", protocol="v3")
+            + _limits_section(v2_only=True, protocol="v3", bundle=study3_bundle)
+            + _how_v2(chat_loaded, proto_v3, media, protocol="v3")
+            + _chat_dev_anatomy(root, section_id="anatomy", heading_id="ana-h", protocol="v3")
+            + _method_submit(proto_v3, protocol="v3", decider_ids=v3_decider_ids)
+        )
+        index_tag = "v3"
+        index_pv2 = proto_v2
+        index_pv3 = proto_v3
+    elif chat_loaded:
         index = (
             _hero_v2(chat_loaded, proto_v2, root=root)
             + _v2_kpis(chat_loaded)
@@ -3452,6 +4741,7 @@ def build(
         )
         index_tag = "v2"
         index_pv2 = proto_v2
+        index_pv3 = None
     else:
         index = (
             _hero(vals, has_v2_chat=False, root=root)
@@ -3466,10 +4756,20 @@ def build(
         )
         index_tag = "v1"
         index_pv2 = None
+        index_pv3 = None
 
     v2_page_tag = "v2" if proto_v2 else "v1"
     v2_page_pv2 = proto_v2 if proto_v2 else None
+    root_tag = "v3" if (proto_v3 is not None and study3_bundle is not None) else v2_page_tag
+    root_pv3 = proto_v3 if root_tag == "v3" else None
+    method_tag = root_tag
+    method_pv3 = root_pv3
     coding_chip = (
+        f"Protocol v3 · {str(proto_v3.get('protocol_sha256') or '')[:8]} · Coding in preparation"
+        if root_tag == "v3" and proto_v3
+        else (f"Protocol v2 · {str(proto_v2.get('protocol_sha256') or '')[:8]} · Coding in preparation" if proto_v2 else None)
+    )
+    coding_chip_v2 = (
         f"Protocol v2 · {str(proto_v2.get('protocol_sha256') or '')[:8]} · Coding in preparation"
         if proto_v2
         else None
@@ -3492,11 +4792,12 @@ def build(
             proto,
             built_at,
             proto_v2=index_pv2,
+            proto_v3=index_pv3,
             proto_tag=index_tag,
             show_seed=True,
             canonical_path="",
             og_image="og/index.png",
-            description="Hercyna Protocol v2 decision benchmark: Graphiti vs Mem0 across 5 deciders and 300 multi-session chat cases.",
+            description="Hercyna decision-scored memory benchmark across 5 deciders, 300 synthetic histories, and Study 3 builds.",
             **common_kw,
         ),
         "v1.html": _page(
@@ -3519,7 +4820,8 @@ def build(
             proto,
             built_at,
             proto_v2=v2_page_pv2,
-            proto_tag=v2_page_tag,
+            proto_v3=root_pv3,
+            proto_tag=root_tag,
             show_seed=False,
             chip_note=coding_chip,
             og_image="og/coding.png",
@@ -3545,12 +4847,13 @@ def build(
             _doc(
                 "Method",
                 _method_prose(root),
-                _frozen_block(root, use_v2=bool(proto_v2), decider_ids=v2_decider_ids),
+                _frozen_block(root, use_v2=bool(proto_v2), use_v3=(method_tag == "v3"), decider_ids=(v3_decider_ids if method_tag == "v3" else v2_decider_ids)),
             ),
             proto,
             built_at,
             proto_v2=v2_page_pv2,
-            proto_tag=v2_page_tag,
+            proto_v3=method_pv3,
+            proto_tag=method_tag,
             show_seed=False,
             og_image="og/method.png",
             description="Frozen benchmark methodology, floor measurement, paired-bootstrap separation rule, and citation metadata.",
@@ -3563,7 +4866,8 @@ def build(
             proto,
             built_at,
             proto_v2=v2_page_pv2,
-            proto_tag=v2_page_tag,
+            proto_v3=root_pv3,
+            proto_tag=root_tag,
             show_seed=False,
             og_image="og/submit.png",
             description="Four-step blind-adapter submission guide for evaluating memory products under Hercyna.",
@@ -3580,7 +4884,8 @@ def build(
             proto,
             built_at,
             proto_v2=v2_page_pv2,
-            proto_tag=v2_page_tag,
+            proto_v3=root_pv3,
+            proto_tag=root_tag,
             show_seed=False,
             description="Why Hercyna scores decisions rather than recall snippets.",
             **common_kw,
@@ -3592,7 +4897,8 @@ def build(
             proto,
             built_at,
             proto_v2=v2_page_pv2,
-            proto_tag=v2_page_tag,
+            proto_v3=root_pv3,
+            proto_tag=root_tag,
             show_seed=False,
             description="Author and background notes for the Hercyna memory benchmark.",
             **common_kw,
@@ -3600,11 +4906,12 @@ def build(
         "terms.html": _page(
             "Terms of Use",
             "terms.html",
-            _markdown_legal_page(root, "TERMS.md", "Terms of Use"),
+            _markdown_legal_page(root, "TERMS.md", "Terms of Use", protocol=root_tag),
             proto,
             built_at,
             proto_v2=v2_page_pv2,
-            proto_tag=v2_page_tag,
+            proto_v3=root_pv3,
+            proto_tag=root_tag,
             show_seed=False,
             description="Hercyna terms of use, experimental research disclaimer, trademark notice, and corrections link.",
             **common_kw,
@@ -3612,11 +4919,12 @@ def build(
         "legal.html": _page(
             "Legal Notice",
             "legal.html",
-            _markdown_legal_page(root, "LEGAL.md", "Legal Notice"),
+            _markdown_legal_page(root, "LEGAL.md", "Legal Notice", protocol=root_tag),
             proto,
             built_at,
             proto_v2=v2_page_pv2,
-            proto_tag=v2_page_tag,
+            proto_v3=root_pv3,
+            proto_tag=root_tag,
             show_seed=False,
             description="Apache-2.0 Sections 7-8 and CC BY 4.0 Section 5 warranty disclaimers and liability limits.",
             **common_kw,
@@ -3624,11 +4932,12 @@ def build(
         "privacy.html": _page(
             "Privacy Notice",
             "privacy.html",
-            _markdown_legal_page(root, "PRIVACY.md", "Privacy Notice"),
+            _markdown_legal_page(root, "PRIVACY.md", "Privacy Notice", protocol=root_tag),
             proto,
             built_at,
             proto_v2=v2_page_pv2,
-            proto_tag=v2_page_tag,
+            proto_v3=root_pv3,
+            proto_tag=root_tag,
             show_seed=False,
             description="Cookie-free site privacy, optional double-opt-in updates, and zero-PII CLI storage.",
             **common_kw,
@@ -3636,11 +4945,12 @@ def build(
         "changelog.html": _page(
             "Changelog",
             "changelog.html",
-            _changelog_page(root),
+            _changelog_page(root, protocol=root_tag),
             proto,
             built_at,
             proto_v2=v2_page_pv2,
-            proto_tag=v2_page_tag,
+            proto_v3=root_pv3,
+            proto_tag=root_tag,
             show_seed=False,
             og_image="og/changelog.png",
             description="Release history and protocol changelog for Hercyna with Atom feed subscription.",
@@ -3649,11 +4959,12 @@ def build(
         "corrections.html": _page(
             "Corrections and Right of Reply",
             "corrections.html",
-            _corrections_page(),
+            _corrections_page(protocol=root_tag),
             proto,
             built_at,
             proto_v2=v2_page_pv2,
-            proto_tag=v2_page_tag,
+            proto_v3=root_pv3,
+            proto_tag=root_tag,
             show_seed=False,
             og_image="og/corrections.png",
             description="Vendor correction, rerun, and right-of-reply procedure with public corrections log.",
@@ -3662,11 +4973,12 @@ def build(
         "404.html": _page(
             "Page Not Found",
             "404.html",
-            _not_found_page(),
+            _not_found_page(protocol=root_tag),
             proto,
             built_at,
             proto_v2=v2_page_pv2,
-            proto_tag=v2_page_tag,
+            proto_v3=root_pv3,
+            proto_tag=root_tag,
             show_seed=False,
             description="Page not found on Hercyna.",
             **common_kw,
@@ -3688,20 +5000,123 @@ def build(
         )
         pages.update(product_pages)
 
-    # /v2/ permalink mirrors for every v2 result & track page
+    # /v2/ permalink mirrors for every v2 result & track page (always archived Protocol v2 for index & method)
     v2_ref_names = ["index.html", "chat.html", "coding.html", "method.html", "submit.html", "changelog.html", "corrections.html", *sorted(product_pages)]
     v2_refs = {k: f"../{v}" for k, v in asset_refs.items()}
+    v2_overrides: dict[str, str] = {}
+    if index_tag == "v3" and chat_loaded:
+        v2_index_body = (
+            _hero_v2(chat_loaded, proto_v2, root=root)
+            + _v2_kpis(chat_loaded)
+            + _v2_ranked_pairs_section(chat_loaded, section_id="board", heading_id="board-h", more_link=True)
+            + _v2_cause_split_section(root, chat_loaded, compact_link=True)
+            + _coming_next_section()
+            + _explainer_section(media, protocol="v2")
+            + _reproduce_section(v2=True, root=root, gate_id="terms-repro", protocol="v2")
+            + _limits_section(v2_only=True, protocol="v2")
+            + _how_v2(chat_loaded, proto_v2, media, protocol="v2")
+            + _chat_dev_anatomy(root, section_id="anatomy", heading_id="ana-h", protocol="v2")
+            + _method_submit(proto_v2 or proto, protocol="v2" if proto_v2 else "v1", decider_ids=v2_decider_ids)
+        )
+        v2_overrides["index.html"] = _page(
+            "Board",
+            "index.html",
+            v2_index_body,
+            proto,
+            built_at,
+            proto_v2=v2_page_pv2,
+            proto_v3=None,
+            proto_tag=v2_page_tag,
+            show_seed=True,
+            canonical_path="",
+            og_image="og/index.png",
+            description="Archived Hercyna Protocol v2 decision-scored memory benchmark across 5 deciders and 300 synthetic histories.",
+            **common_kw,
+        )
+    if method_tag == "v3":
+        v2_overrides["method.html"] = _page(
+            "Method",
+            "method.html",
+            _doc(
+                "Method",
+                _method_prose(root),
+                _frozen_block(root, use_v2=bool(proto_v2), use_v3=False, decider_ids=v2_decider_ids),
+            ),
+            proto,
+            built_at,
+            proto_v2=v2_page_pv2,
+            proto_v3=None,
+            proto_tag=v2_page_tag,
+            show_seed=False,
+            og_image="og/method.png",
+            description="Archived Protocol v2 benchmark methodology, floor measurement, paired-bootstrap separation rule, and citation metadata.",
+            **common_kw,
+        )
+        v2_overrides["coding.html"] = _page(
+            "Coding",
+            "coding.html",
+            _coding_page(),
+            proto,
+            built_at,
+            proto_v2=v2_page_pv2,
+            proto_v3=None,
+            proto_tag=v2_page_tag,
+            show_seed=False,
+            chip_note=coding_chip_v2,
+            og_image="og/coding.png",
+            description="Archived Protocol v2 Coding Agent track specification.",
+            **common_kw,
+        )
+        v2_overrides["submit.html"] = _page(
+            "Submit",
+            "submit.html",
+            _doc("Submit", _copy_block(root, COPY["submit.html"]) + _submit_steps_html(root), submit_cmds),
+            proto,
+            built_at,
+            proto_v2=v2_page_pv2,
+            proto_v3=None,
+            proto_tag=v2_page_tag,
+            show_seed=False,
+            og_image="og/submit.png",
+            description="Archived Protocol v2 submission guide.",
+            **common_kw,
+        )
+        v2_overrides["changelog.html"] = _page(
+            "Changelog",
+            "changelog.html",
+            _changelog_page(root, protocol=v2_page_tag),
+            proto,
+            built_at,
+            proto_v2=v2_page_pv2,
+            proto_v3=None,
+            proto_tag=v2_page_tag,
+            show_seed=False,
+            og_image="og/changelog.png",
+            description="Archived Protocol v2 release history.",
+            **common_kw,
+        )
+        v2_overrides["corrections.html"] = _page(
+            "Corrections and Right of Reply",
+            "corrections.html",
+            _corrections_page(protocol=v2_page_tag),
+            proto,
+            built_at,
+            proto_v2=v2_page_pv2,
+            proto_v3=None,
+            proto_tag=v2_page_tag,
+            show_seed=False,
+            og_image="og/corrections.png",
+            description="Archived Protocol v2 corrections procedure.",
+            **common_kw,
+        )
     v2_pages: dict[str, str] = {}
     for pname in v2_ref_names:
-        raw_html = pages[pname]
+        raw_html = v2_overrides.get(pname, pages[pname])
         rewritten = _apply_v2_prefix(raw_html)
         for k, v in asset_refs.items():
             rewritten = rewritten.replace(f'"{v}"', f'"{v2_refs[k]}"')
-        # While v2 is the current version, each /v2/ permalink is a copy of a root page, so its
-        # canonical and og:url stay on the root page. Search engines then index one URL per page.
         v2_pages[f"v2/{pname}"] = rewritten
 
-    _inject_jsonld(pages, resolved_site_url, (str((proto_v2 or {}).get("protocol_sha256") or "")[:8] or None))
     out.mkdir(parents=True, exist_ok=True)
     sizes: dict[str, int] = {}
 
@@ -3714,6 +5129,39 @@ def build(
     _write_blob("assets/site.css", css_bytes)
     _write_blob("assets/head.js", head_bytes)
     _write_blob("assets/app.js", app_bytes)
+
+    if study3_bundle is not None:
+        s3_css_bytes = _STUDY3_CSS.encode("utf-8")
+        s3_css_ver = hashlib.sha256(s3_css_bytes).hexdigest()[:8]
+        s3_js_bytes = _STUDY3_JS.encode("utf-8")
+        s3_js_ver = hashlib.sha256(s3_js_bytes).hexdigest()[:8]
+        _write_blob("assets/study3.css", s3_css_bytes)
+        _write_blob("assets/study3.js", s3_js_bytes)
+        bundle_src = root / "paper_rebuild" / "derived" / "study3-bundle.json"
+        if bundle_src.is_file():
+            _write_blob("data/study3-bundle.json", bundle_src.read_bytes())
+        s3_html, s3_data_js = _render_study3_html(
+            study3_bundle,
+            css_href=f"assets/study3.css?v={s3_css_ver}",
+            js_href=f"assets/study3.js?v={s3_js_ver}",
+            data_js_href="assets/study3-data.js",
+            site_url=resolved_site_url,
+        )
+        s3_data_bytes = s3_data_js.encode("utf-8")
+        s3_data_ver = hashlib.sha256(s3_data_bytes).hexdigest()[:8]
+        _write_blob("assets/study3-data.js", s3_data_bytes)
+        pages["study3.html"] = s3_html.replace(
+            'src="assets/study3-data.js"',
+            f'src="assets/study3-data.js?v={s3_data_ver}"',
+            1,
+        )
+
+    _inject_jsonld(
+        pages,
+        resolved_site_url,
+        (str((proto_v2 or {}).get("protocol_sha256") or "")[:8] or None),
+        sha8_v3=(str((proto_v3 or {}).get("protocol_sha256") or "")[:8] or None),
+    )
 
     for name, text in {**pages, **v2_pages}.items():
         _write_blob(name, text.encode("utf-8"))
@@ -3729,16 +5177,20 @@ def build(
 
     # Open Graph / Twitter share cards (1200x630 PNG + SVG)
     sha8 = str((proto_v2 or {}).get("protocol_sha256") or "68af8d8e")[:8]
+    sha8_v3 = str((proto_v3 or {}).get("protocol_sha256") or "e6e6627c")[:8]
+    coding_og_tag = f"PROTOCOL V3 - {sha8_v3}" if root_tag == "v3" else f"PROTOCOL V2 - {sha8}"
+    og_c3 = _s3_consts(study3_bundle or {})
     og_specs = (
-        ("index", "HERCYNA CHAT BENCHMARK V2", "Graphiti below Mem0 on wrong action mainly by withholding across 5 deciders and 300 cases", f"PROTOCOL V2 - {sha8}"),
+        ("index", "HERCYNA MEMORY BENCHMARK", f"Decision-scored memory benchmark across {og_c3['n_deciders']} deciders, {og_c3['n_cases']} cases and two Study 3 builds", f"PROTOCOL V3 - {sha8_v3}"),
+        ("study3", "HERCYNA STUDY 3 BOARD", f"Study 3 results: {og_c3['held_n']} of {og_c3['total_n']} preregistered predictions held while {_s3_join(og_c3['failed_ids'])} failed across two builds", f"PROTOCOL V3 - {sha8_v3}"),
         ("chat", "CHAT AGENT 40-CELL TABLE", "Wrong action, withheld action, right action, and left-out ingest errors side by side", f"PROTOCOL V2 - {sha8}"),
         ("v1", "V1 ARCHIVE: ACCOUNT REVIEW", "Single-session account-review benchmark across 2 deciders and 300 cases", "PROTOCOL V1 - 99494597"),
-        ("coding", "CODING AGENT TRACK", "Blind-adapter and harness evaluations in preparation (runs held)", f"PROTOCOL V2 - {sha8}"),
-        ("method", "HERCYNA METHODOLOGY", "Decision-scored memory evaluation with full-history noise floors and paired bootstrap", f"PROTOCOL V2 - {sha8}"),
-        ("submit", "SUBMIT A MEMORY ADAPTER", "Four-method blind adapter tested against frozen synthetic histories", f"PROTOCOL V2 - {sha8}"),
-        ("changelog", "HERCYNA RELEASE NOTES", "Protocol milestones, ledger audits, and static launch releases", f"PROTOCOL V2 - {sha8}"),
-        ("corrections", "CORRECTIONS AND RIGHT OF REPLY", "Public vendor correction workflow and transparent audit log", f"PROTOCOL V2 - {sha8}"),
-        ("default", "HERCYNA MEMORY BENCHMARK", "Which memory makes your agent act wrong? Wrong, withheld, and right side by side", f"PROTOCOL V2 - {sha8}"),
+        ("coding", "CODING AGENT TRACK", "Blind-adapter and harness evaluations in preparation (runs held)", coding_og_tag),
+        ("method", "HERCYNA METHODOLOGY", "Decision-scored memory evaluation with full-history noise floors and paired bootstrap", f"PROTOCOL V3 - {sha8_v3}"),
+        ("submit", "SUBMIT A MEMORY ADAPTER", "Four-method blind adapter tested against frozen synthetic histories", f"PROTOCOL V3 - {sha8_v3}"),
+        ("changelog", "HERCYNA RELEASE NOTES", "Protocol milestones, ledger audits, and static launch releases", f"PROTOCOL V3 - {sha8_v3}"),
+        ("corrections", "CORRECTIONS AND RIGHT OF REPLY", "Public vendor correction workflow and transparent audit log", f"PROTOCOL V3 - {sha8_v3}"),
+        ("default", "HERCYNA MEMORY BENCHMARK", "Which memory makes your agent act wrong? Wrong, withheld, and right side by side", f"PROTOCOL V3 - {sha8_v3}"),
     )
     for slug_og, og_t, og_f, og_tag in og_specs:
         _write_blob(f"og/{slug_og}.png", assets_gen.render_og_png(og_t, og_f, og_tag))

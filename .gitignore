@@ -19,3 +19,8 @@ results/v2/*/private/
 results/v2/diagnostics/*/private/
 results/v2/dryrun-pack/
 results/v2/cache/
+results/v3/*/private/
+results/v3/**/private/
+results/v3/cache/
+results/v3/**/cache/
+paper_rebuild/ledger_out/

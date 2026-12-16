@@ -1,0 +1,57 @@
+{
+  "by_adapter": {
+    "graphiti": {
+      "cached_calls": 0,
+      "calls": 893,
+      "input_tokens": 1355346,
+      "output_tokens": 420125,
+      "usd": 0.400772
+    }
+  },
+  "by_decider": {
+    "opencode-qwen3.8-flash": {
+      "cached_calls": 0,
+      "calls": 893,
+      "input_tokens": 1355346,
+      "output_tokens": 420125,
+      "usd": 0.400772
+    }
+  },
+  "by_stage": {
+    "floor": {
+      "cached_calls": 0,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0
+    },
+    "gate": {
+      "cached_calls": 0,
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0
+    },
+    "view": {
+      "cached_calls": 0,
+      "calls": 893,
+      "input_tokens": 1355346,
+      "output_tokens": 420125,
+      "usd": 0.400772
+    }
+  },
+  "cached_calls": 0,
+  "cached_input_tokens": 0,
+  "cached_output_tokens": 0,
+  "calls": 893,
+  "cap_usd": 106.0,
+  "estimated_calls": 0,
+  "input_tokens": 1355346,
+  "ledger": "v3",
+  "memory_side_usd": 0.0,
+  "output_tokens": 420125,
+  "run_cap_usd": 95.55,
+  "stop_usd": 95.7,
+  "total_usd": 0.400772,
+  "unpriced_calls": 0
+}

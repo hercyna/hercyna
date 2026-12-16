@@ -1,0 +1,25 @@
+{
+  "adapters": [
+    {
+      "cases_done": 0,
+      "config_label": "k25",
+      "errors": 0,
+      "ingest_seconds_mean": 122.549836,
+      "last_error": null,
+      "last_ok_at": "2026-12-01T00:55:21+00:00",
+      "name": "mem0",
+      "ok": true,
+      "product_version": "2.2.1",
+      "product_warnings": {
+        "by_logger": {
+          "mem0.utils.spacy_models": 2,
+          "mem0.vector_stores.qdrant": 300
+        },
+        "total": 302
+      },
+      "retrieve_seconds_mean": 0.455091
+    }
+  ],
+  "run_id": "v3-b1-views-mem0",
+  "updated": "2026-12-01T00:55:21+00:00"
+}

@@ -1,6 +1,8 @@
-# Privacy Notice (DRAFT, for review)
+# Privacy Notice
 
-Status: DRAFT, for review. Not legal advice.
+Not legal advice.
+
+Scope: this notice covers the static site built from this repository and the `bench` command. From 17 December 2026, hercyna.org runs on the Hercyna portal, which has its own notice at `https://hercyna.org/privacy`.
 
 ## Plain-Language Summary
 

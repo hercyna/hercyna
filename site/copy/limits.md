@@ -17,7 +17,7 @@
 
 These limits apply to the version 1 account-review table on the [v1 archive](v1.html).
 
-- Bench configuration, not vendor defaults. Every product writes 25 records at a time and uses the same memory-side model and embedder. A product's own quickstart may behave differently. A vendor can send a tuned configuration. The maintainer runs it on the table cases and publishes it as its own row, labelled exploratory.
+- Products ran their package defaults or quickstart, with one memory-side model, one embedder and one view size shared across all three. Every product writes 25 records at a time. Another model or setting may behave differently. A vendor can send a tuned configuration. The maintainer runs it on the table cases and publishes it as its own row, labelled exploratory.
 - One shared memory-side model. All three products build their memories with Grok 4.20 non-reasoning. Its vendor also makes one of the two deciders. Products that rely on tool calls depend on how well this model makes them.
 - The same stored views for both deciders. Each product reads each history once. Both deciders then judge the same stored views. The two deciders are two readings of one ingest, not two separate ingests.
 - Wrong and withheld trade against each other. A memory that returns little makes the agent withhold more and act wrong less. That is why the board shows wrong, withheld and right side by side and prints no single order. The empty row shows what returning nothing scores.

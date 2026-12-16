@@ -1,6 +1,7 @@
 """v2 tests: v2-only front page, v1 archive page and per-page protocol headers."""
 from __future__ import annotations
 
+import json
 import re
 from html.parser import HTMLParser
 from pathlib import Path
@@ -10,7 +11,23 @@ import pytest
 from memory_bench.site.build import build
 
 REPO = Path(__file__).resolve().parents[1]
+V2_SHA8 = json.loads((REPO / "protocol" / "v2.json").read_text(encoding="utf-8"))["protocol_sha256"][:8]
+V3_SHA8 = json.loads((REPO / "protocol" / "v3.json").read_text(encoding="utf-8"))["protocol_sha256"][:8]
 
+CORE_V3_PAGES = (
+    "index.html",
+    "coding.html",
+    "method.html",
+    "submit.html",
+    "terms.html",
+    "legal.html",
+    "privacy.html",
+    "changelog.html",
+    "corrections.html",
+    "404.html",
+    "why.html",
+    "about.html",
+)
 CORE_V2_PAGES = (
     "index.html",
     "chat.html",
@@ -38,7 +55,7 @@ FORBIDDEN_V2_IN_V1 = (
     "opencode-glm-5.3-flash",
     "opencode-minimax-m3",
     "opencode-qwen3.8-flash",
-    "68af8d8e",
+    V2_SHA8,
     "2026112302",
     'id="cause-split"',
     'data-protocol="v2"',
@@ -81,36 +98,40 @@ def test_r13_per_page_protocol_header_and_blocks_strictly_match(built_r13: Path)
     product_pages = sorted(p.name for p in built_r13.glob("product-*.html"))
     for fname in (*CORE_V2_PAGES, *product_pages):
         html = _read(built_r13, fname)
-        m = re.search(r'data-page-protocol="(v[12])"', html)
-        assert m and m.group(1) == "v2", f"{fname} missing data-page-protocol=\"v2\""
-        assert "Protocol v2 · 68af8d8e" in html, f"{fname} header missing Protocol v2 · 68af8d8e"
-        found_protos = set(re.findall(r'data-protocol="(v[12])"', html))
-        assert found_protos <= {"v2"}, f"{fname} leaked data-protocol tags: {found_protos}"
+        expected = "v3" if fname in CORE_V3_PAGES else "v2"
+        expected_sha = V3_SHA8 if expected == "v3" else V2_SHA8
+        m = re.search(r'data-page-protocol="(v[123])"', html)
+        assert m and m.group(1) == expected, f"{fname} missing data-page-protocol=\"{expected}\""
+        assert f"Protocol {expected} · {expected_sha}" in html, f"{fname} header missing Protocol {expected} · {expected_sha}"
+        found_protos = set(re.findall(r'data-protocol="(v[123])"', html))
+        assert found_protos <= {expected}, f"{fname} leaked data-protocol tags: {found_protos}"
         assert 'data-protocol="v1"' not in html, f"{fname} leaked data-protocol=\"v1\""
 
     v1_html = _read(built_r13, "v1.html")
-    m1 = re.search(r'data-page-protocol="(v[12])"', v1_html)
+    m1 = re.search(r'data-page-protocol="(v[123])"', v1_html)
     assert m1 and m1.group(1) == "v1"
     assert "Protocol v1 · 99494597" in v1_html
-    found_v1 = set(re.findall(r'data-protocol="(v[12])"', v1_html))
+    found_v1 = set(re.findall(r'data-protocol="(v[123])"', v1_html))
     assert found_v1 == {"v1"}, f"v1.html data-protocol tags must be only v1, got {found_v1}"
 
 
 def test_r13_index_leads_with_v2_only(built_r13: Path) -> None:
     idx = _read(built_r13, "index.html")
     for did in V2_DECIDERS:
-        assert did in idx, f"index.html missing v2 decider {did}"
+        assert did in idx, f"index.html missing decider {did}"
     assert "300" in idx
-    assert "2026112302" in idx
+    assert "1296280266" in idx
     assert 'id="board"' in idx
-    assert 'id="cause-split"' in idx
+    assert 'href="study3.html#board"' in idx
+    assert 'href="chat.html#chat-board"' in idx
     assert 'id="how"' in idx
     assert 'id="anatomy"' in idx
-    assert "protocol/v2.json" in idx
+    assert "protocol/v3.json" in idx
     assert "Wrong action" in idx
     assert "Withheld action" in idx
     assert "Right action" in idx
-    assert "Ingest-error cases left out" in idx
+    assert "Ingest failures and adapter scope" in idx
+    assert "Mem0 drops 2 cases" not in idx
     assert "Graphiti" in idx and "Mem0" in idx
     for bad in FORBIDDEN_V1_IN_INDEX:
         assert bad not in idx, f"index.html must not contain v1 token {bad!r}"
@@ -132,8 +153,11 @@ def test_r13_v1_archive_clean_without_v2_results(built_r13: Path) -> None:
 
 def test_r13_coding_page_uses_v2_protocol_and_states_held(built_r13: Path) -> None:
     coding = _read(built_r13, "coding.html")
-    assert 'data-page-protocol="v2"' in coding
-    assert "Protocol v2 · 68af8d8e" in coding
+    assert 'data-page-protocol="v3"' in coding
+    assert f"Protocol v3 · {V3_SHA8}" in coding
+    v2_coding = _read(built_r13, "v2/coding.html")
+    assert 'data-page-protocol="v2"' in v2_coding
+    assert f"Protocol v2 · {V2_SHA8}" in v2_coding
     assert "held" in coding.lower()
     assert "1283645051" not in coding
     assert "99494597" not in coding
@@ -189,7 +213,7 @@ def test_r13_every_number_container_inherits_matching_protocol_tag(built_r13: Pa
     for hp in sorted(built_r13.glob("*.html")):
         parser = _ProtocolAuditParser()
         parser.feed(hp.read_text(encoding="utf-8"))
-        assert parser.page_protocol in ("v1", "v2"), f"{hp.name} missing body data-page-protocol"
+        assert parser.page_protocol in ("v1", "v2", "v3"), f"{hp.name} missing body data-page-protocol"
         assert not parser.missing, f"{hp.name} number containers without protocol tag: {parser.missing}"
         assert not parser.mismatches, f"{hp.name} protocol mismatches: {parser.mismatches}"
 

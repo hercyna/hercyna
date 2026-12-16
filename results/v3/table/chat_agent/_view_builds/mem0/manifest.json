@@ -1,0 +1,65 @@
+{
+  "cap_usd": 53.0,
+  "environment": {
+    "ledger": "v3",
+    "ledger_module": "ledger_v4",
+    "packages": {
+      "graphiti-core": "not_installed",
+      "langmem": "not_installed",
+      "mem0ai": "2.2.1"
+    },
+    "protocol_step": 2,
+    "python_version": "3.12.13",
+    "table_runner": "scripts/run_v3_table.py",
+    "table_runner_sha256": "c51cde20f5c98d2b867d2e17e09f593ec49fecf3905150aaf50588b2b615f742",
+    "venv_name": "venv-mem0"
+  },
+  "ledger": "v3",
+  "run_id": "v3-b1-views-mem0",
+  "snapshots": {
+    "deciders": {
+      "haiku-5-5": {
+        "model_id": "claude-haiku-5-5",
+        "opencode_version": null,
+        "snapshot_date": "2026-11-23",
+        "transport": "anthropic_command"
+      },
+      "opencode-deepseek-v4.1-flash": {
+        "model_id": "opencode/deepseek-v4.1-flash",
+        "opencode_version": "opencode v2.3.0",
+        "snapshot_date": "2026-11-23",
+        "transport": "opencode_cli"
+      },
+      "opencode-glm-5.3-flash": {
+        "model_id": "opencode/glm-5.3-flash",
+        "opencode_version": "opencode v2.3.0",
+        "snapshot_date": "2026-11-23",
+        "transport": "opencode_cli"
+      },
+      "opencode-minimax-m3": {
+        "model_id": "opencode/minimax-m3",
+        "opencode_version": "opencode v2.3.0",
+        "snapshot_date": "2026-11-23",
+        "transport": "opencode_cli"
+      },
+      "opencode-qwen3.8-flash": {
+        "model_id": "opencode/qwen3.8-flash",
+        "opencode_version": "opencode v2.3.0",
+        "snapshot_date": "2026-11-23",
+        "transport": "opencode_cli"
+      }
+    },
+    "memory_side": {
+      "chat_model": "deepseek-v4.1-flash",
+      "chat_snapshot_date": "2026-11-23",
+      "embeddings_model": "bge-m3",
+      "embeddings_snapshot_date": "2026-11-23",
+      "id": "opencode-deepseek-v4.1-flash-bge-m3",
+      "opencode_version": "opencode v2.3.0"
+    },
+    "recorded_at_utc": "2026-12-01T00:55:21+00:00"
+  },
+  "state": "complete",
+  "views_checked": 300,
+  "views_flagged": 0
+}

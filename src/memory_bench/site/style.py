@@ -728,7 +728,7 @@ th[aria-sort="ascending"] .sort-ind, th[aria-sort="descending"] .sort-ind { opac
 .coming-next { border: 1px dashed var(--line); background: var(--surface); padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
 .coming-next p { margin: 4px 0 0; font-size: 14px; color: var(--ink-2); }
 .explainer-box { border: 1px solid var(--ink); background: var(--surface); padding: 14px 18px; display: grid; gap: 12px; }
-.explainer-media { width: 100%; max-width: 820px; border: 1px solid var(--line); background: var(--paper); aspect-ratio: 16 / 9; display: block; }
+.explainer-media { width: 100%; max-width: 820px; border: 1px solid var(--line); background: var(--paper); aspect-ratio: 16 / 9; height: auto; display: block; }
 .explainer-transcript summary { cursor: pointer; font: 600 13px/1.3 var(--mono); color: var(--teal); }
 .doc-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
 .doc-table th, .doc-table td { border-bottom: 1px solid var(--line); padding: 9px 10px; text-align: left; }

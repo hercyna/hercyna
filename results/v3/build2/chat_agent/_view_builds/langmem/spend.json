@@ -1,0 +1,22 @@
+{
+  "by_adapter": {
+    "langmem": {
+      "cached_calls": 1637,
+      "calls": 14113,
+      "embed_calls": 12548,
+      "input_tokens": 6593086,
+      "output_tokens": 7653018,
+      "usd": 4.267495
+    }
+  },
+  "cached_calls": 1637,
+  "calls": 14113,
+  "cap_usd": 106.0,
+  "decider_usd": 0.0,
+  "ledger": "v3",
+  "memory_side_usd": 4.267495,
+  "run_cap_usd": 44.738617,
+  "schema": "memory_bench.spend/1",
+  "stop_usd": 95.7,
+  "total_usd": 4.267495
+}

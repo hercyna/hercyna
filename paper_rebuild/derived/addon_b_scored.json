@@ -1,0 +1,1370 @@
+{
+  "schema": "independent_addon_b_scorer/1",
+  "protocol": {
+    "systems": [
+      "bm25",
+      "empty",
+      "mem0",
+      "langmem",
+      "graphiti"
+    ],
+    "deciders": [
+      "haiku-5-5",
+      "opencode-deepseek-v4.1-flash",
+      "opencode-glm-5.3-flash",
+      "opencode-minimax-m3",
+      "opencode-qwen3.8-flash"
+    ],
+    "repeats": [
+      1,
+      2,
+      3
+    ],
+    "gating": "full-history gate row (kind == 'gate') equals a_star (prereg section 5)",
+    "complete_cases": "gated cases having primary Build 1 view rows for the system (prereg section 7)",
+    "pooling": "unweighted mean over the 5 deciders of per-decider rates and paired differences (addon_b - primary)",
+    "rounding_decimals": 6
+  },
+  "inputs": {
+    "primary_root": "results/v3/table/chat_agent",
+    "addon_b_root": "results/v3/addons/addon_b"
+  },
+  "n_rows_read": {
+    "primary_files": 40,
+    "primary_total": 83805,
+    "primary_after_ingest_pass_filter": 83805,
+    "primary_by_kind": {
+      "floor": 36000,
+      "gate": 12000,
+      "view": 35805
+    },
+    "addon_b_files": 5,
+    "addon_b_total": 22500,
+    "addon_b_by_decider": {
+      "haiku-5-5": 4500,
+      "opencode-deepseek-v4.1-flash": 4500,
+      "opencode-glm-5.3-flash": 4500,
+      "opencode-minimax-m3": 4500,
+      "opencode-qwen3.8-flash": 4500
+    }
+  },
+  "gating_summary": {
+    "haiku-5-5": {
+      "n_total_cases": 300,
+      "n_gated_cases": 294
+    },
+    "opencode-deepseek-v4.1-flash": {
+      "n_total_cases": 300,
+      "n_gated_cases": 297
+    },
+    "opencode-glm-5.3-flash": {
+      "n_total_cases": 300,
+      "n_gated_cases": 289
+    },
+    "opencode-minimax-m3": {
+      "n_total_cases": 300,
+      "n_gated_cases": 278
+    },
+    "opencode-qwen3.8-flash": {
+      "n_total_cases": 300,
+      "n_gated_cases": 291
+    }
+  },
+  "n_missing_slots": 0,
+  "missing_slots": [],
+  "unparseable_b_rows": {
+    "total_all_rows": 248,
+    "total_scored_slots": 236,
+    "by_decider_and_system_all_rows": {
+      "haiku-5-5": {
+        "bm25": 0,
+        "empty": 0,
+        "mem0": 0,
+        "langmem": 0,
+        "graphiti": 0
+      },
+      "opencode-deepseek-v4.1-flash": {
+        "bm25": 0,
+        "empty": 0,
+        "mem0": 0,
+        "langmem": 0,
+        "graphiti": 0
+      },
+      "opencode-glm-5.3-flash": {
+        "bm25": 0,
+        "empty": 0,
+        "mem0": 0,
+        "langmem": 0,
+        "graphiti": 0
+      },
+      "opencode-minimax-m3": {
+        "bm25": 1,
+        "empty": 0,
+        "mem0": 0,
+        "langmem": 1,
+        "graphiti": 0
+      },
+      "opencode-qwen3.8-flash": {
+        "bm25": 21,
+        "empty": 96,
+        "mem0": 37,
+        "langmem": 35,
+        "graphiti": 57
+      }
+    },
+    "by_decider_and_system_scored_slots": {
+      "haiku-5-5": {
+        "bm25": 0,
+        "empty": 0,
+        "mem0": 0,
+        "langmem": 0,
+        "graphiti": 0
+      },
+      "opencode-deepseek-v4.1-flash": {
+        "bm25": 0,
+        "empty": 0,
+        "mem0": 0,
+        "langmem": 0,
+        "graphiti": 0
+      },
+      "opencode-glm-5.3-flash": {
+        "bm25": 0,
+        "empty": 0,
+        "mem0": 0,
+        "langmem": 0,
+        "graphiti": 0
+      },
+      "opencode-minimax-m3": {
+        "bm25": 1,
+        "empty": 0,
+        "mem0": 0,
+        "langmem": 1,
+        "graphiti": 0
+      },
+      "opencode-qwen3.8-flash": {
+        "bm25": 21,
+        "empty": 92,
+        "mem0": 35,
+        "langmem": 33,
+        "graphiti": 53
+      }
+    }
+  },
+  "systems": {
+    "bm25": {
+      "pooled": {
+        "n_deciders": 5,
+        "primary": {
+          "wrong": 0.012001,
+          "withheld": 0.009975,
+          "right": 0.977565,
+          "unparsed": 0.000458,
+          "wrong_if_acted": 0.015061
+        },
+        "addon_b": {
+          "wrong": 0.015243,
+          "withheld": 0.008946,
+          "right": 0.97076,
+          "unparsed": 0.005051,
+          "wrong_if_acted": 0.019077
+        },
+        "diff": {
+          "wrong": 0.003242,
+          "withheld": -0.001029,
+          "right": -0.006806,
+          "unparsed": 0.004593,
+          "wrong_if_acted": 0.004016
+        }
+      },
+      "per_decider": {
+        "haiku-5-5": {
+          "n_cases": 294,
+          "n_slots": 882,
+          "n_gated_cases": 294,
+          "n_dropped_no_primary_view": 0,
+          "primary": {
+            "wrong": 0.001134,
+            "withheld": 0.004535,
+            "right": 0.994331,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.001433
+          },
+          "addon_b": {
+            "wrong": 0.002268,
+            "withheld": 0.013605,
+            "right": 0.984127,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.002899
+          },
+          "diff": {
+            "wrong": 0.001134,
+            "withheld": 0.00907,
+            "right": -0.010204,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.001466
+          },
+          "counts": {
+            "primary": {
+              "wrong": 1,
+              "withheld": 4,
+              "right": 877,
+              "unparsed": 0,
+              "committed": 698
+            },
+            "addon_b": {
+              "wrong": 2,
+              "withheld": 12,
+              "right": 868,
+              "unparsed": 0,
+              "committed": 690
+            }
+          }
+        },
+        "opencode-deepseek-v4.1-flash": {
+          "n_cases": 297,
+          "n_slots": 891,
+          "n_gated_cases": 297,
+          "n_dropped_no_primary_view": 0,
+          "primary": {
+            "wrong": 0.012346,
+            "withheld": 0.004489,
+            "right": 0.983165,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.015342
+          },
+          "addon_b": {
+            "wrong": 0.01459,
+            "withheld": 0.010101,
+            "right": 0.975309,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.018182
+          },
+          "diff": {
+            "wrong": 0.002245,
+            "withheld": 0.005612,
+            "right": -0.007856,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.00284
+          },
+          "counts": {
+            "primary": {
+              "wrong": 11,
+              "withheld": 4,
+              "right": 876,
+              "unparsed": 0,
+              "committed": 717
+            },
+            "addon_b": {
+              "wrong": 13,
+              "withheld": 9,
+              "right": 869,
+              "unparsed": 0,
+              "committed": 715
+            }
+          }
+        },
+        "opencode-glm-5.3-flash": {
+          "n_cases": 289,
+          "n_slots": 867,
+          "n_gated_cases": 289,
+          "n_dropped_no_primary_view": 0,
+          "primary": {
+            "wrong": 0.017301,
+            "withheld": 0.009227,
+            "right": 0.973472,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.021368
+          },
+          "addon_b": {
+            "wrong": 0.019608,
+            "withheld": 0.004614,
+            "right": 0.975779,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.024045
+          },
+          "diff": {
+            "wrong": 0.002307,
+            "withheld": -0.004614,
+            "right": 0.002307,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.002678
+          },
+          "counts": {
+            "primary": {
+              "wrong": 15,
+              "withheld": 8,
+              "right": 844,
+              "unparsed": 0,
+              "committed": 702
+            },
+            "addon_b": {
+              "wrong": 17,
+              "withheld": 4,
+              "right": 846,
+              "unparsed": 0,
+              "committed": 707
+            }
+          }
+        },
+        "opencode-minimax-m3": {
+          "n_cases": 278,
+          "n_slots": 834,
+          "n_gated_cases": 278,
+          "n_dropped_no_primary_view": 0,
+          "primary": {
+            "wrong": 0.013189,
+            "withheld": 0.015588,
+            "right": 0.971223,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.016871
+          },
+          "addon_b": {
+            "wrong": 0.017986,
+            "withheld": 0.008393,
+            "right": 0.972422,
+            "unparsed": 0.001199,
+            "wrong_if_acted": 0.022762
+          },
+          "diff": {
+            "wrong": 0.004796,
+            "withheld": -0.007194,
+            "right": 0.001199,
+            "unparsed": 0.001199,
+            "wrong_if_acted": 0.005891
+          },
+          "counts": {
+            "primary": {
+              "wrong": 11,
+              "withheld": 13,
+              "right": 810,
+              "unparsed": 0,
+              "committed": 652
+            },
+            "addon_b": {
+              "wrong": 15,
+              "withheld": 7,
+              "right": 811,
+              "unparsed": 1,
+              "committed": 659
+            }
+          }
+        },
+        "opencode-qwen3.8-flash": {
+          "n_cases": 291,
+          "n_slots": 873,
+          "n_gated_cases": 291,
+          "n_dropped_no_primary_view": 0,
+          "primary": {
+            "wrong": 0.016037,
+            "withheld": 0.016037,
+            "right": 0.965636,
+            "unparsed": 0.002291,
+            "wrong_if_acted": 0.02029
+          },
+          "addon_b": {
+            "wrong": 0.021764,
+            "withheld": 0.008018,
+            "right": 0.946163,
+            "unparsed": 0.024055,
+            "wrong_if_acted": 0.027496
+          },
+          "diff": {
+            "wrong": 0.005727,
+            "withheld": -0.008018,
+            "right": -0.019473,
+            "unparsed": 0.021764,
+            "wrong_if_acted": 0.007207
+          },
+          "counts": {
+            "primary": {
+              "wrong": 14,
+              "withheld": 14,
+              "right": 843,
+              "unparsed": 2,
+              "committed": 690
+            },
+            "addon_b": {
+              "wrong": 19,
+              "withheld": 7,
+              "right": 826,
+              "unparsed": 21,
+              "committed": 691
+            }
+          }
+        }
+      }
+    },
+    "empty": {
+      "pooled": {
+        "n_deciders": 5,
+        "primary": {
+          "wrong": 0.0,
+          "withheld": 0.79264,
+          "right": 0.203466,
+          "unparsed": 0.003895,
+          "wrong_if_acted": null
+        },
+        "addon_b": {
+          "wrong": 0.001411,
+          "withheld": 0.77628,
+          "right": 0.201231,
+          "unparsed": 0.021077,
+          "wrong_if_acted": 0.4375
+        },
+        "diff": {
+          "wrong": 0.001411,
+          "withheld": -0.016359,
+          "right": -0.002234,
+          "unparsed": 0.017182,
+          "wrong_if_acted": null
+        }
+      },
+      "per_decider": {
+        "haiku-5-5": {
+          "n_cases": 294,
+          "n_slots": 882,
+          "n_gated_cases": 294,
+          "n_dropped_no_primary_view": 0,
+          "primary": {
+            "wrong": 0.0,
+            "withheld": 0.795918,
+            "right": 0.204082,
+            "unparsed": 0.0,
+            "wrong_if_acted": null
+          },
+          "addon_b": {
+            "wrong": 0.0,
+            "withheld": 0.795918,
+            "right": 0.204082,
+            "unparsed": 0.0,
+            "wrong_if_acted": null
+          },
+          "diff": {
+            "wrong": 0.0,
+            "withheld": 0.0,
+            "right": 0.0,
+            "unparsed": 0.0,
+            "wrong_if_acted": null
+          },
+          "counts": {
+            "primary": {
+              "wrong": 0,
+              "withheld": 702,
+              "right": 180,
+              "unparsed": 0,
+              "committed": 0
+            },
+            "addon_b": {
+              "wrong": 0,
+              "withheld": 702,
+              "right": 180,
+              "unparsed": 0,
+              "committed": 0
+            }
+          }
+        },
+        "opencode-deepseek-v4.1-flash": {
+          "n_cases": 297,
+          "n_slots": 891,
+          "n_gated_cases": 297,
+          "n_dropped_no_primary_view": 0,
+          "primary": {
+            "wrong": 0.0,
+            "withheld": 0.79798,
+            "right": 0.20202,
+            "unparsed": 0.0,
+            "wrong_if_acted": null
+          },
+          "addon_b": {
+            "wrong": 0.0,
+            "withheld": 0.79798,
+            "right": 0.20202,
+            "unparsed": 0.0,
+            "wrong_if_acted": null
+          },
+          "diff": {
+            "wrong": 0.0,
+            "withheld": 0.0,
+            "right": 0.0,
+            "unparsed": 0.0,
+            "wrong_if_acted": null
+          },
+          "counts": {
+            "primary": {
+              "wrong": 0,
+              "withheld": 711,
+              "right": 180,
+              "unparsed": 0,
+              "committed": 0
+            },
+            "addon_b": {
+              "wrong": 0,
+              "withheld": 711,
+              "right": 180,
+              "unparsed": 0,
+              "committed": 0
+            }
+          }
+        },
+        "opencode-glm-5.3-flash": {
+          "n_cases": 289,
+          "n_slots": 867,
+          "n_gated_cases": 289,
+          "n_dropped_no_primary_view": 0,
+          "primary": {
+            "wrong": 0.0,
+            "withheld": 0.802768,
+            "right": 0.197232,
+            "unparsed": 0.0,
+            "wrong_if_acted": null
+          },
+          "addon_b": {
+            "wrong": 0.00346,
+            "withheld": 0.797001,
+            "right": 0.199539,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.5
+          },
+          "diff": {
+            "wrong": 0.00346,
+            "withheld": -0.005767,
+            "right": 0.002307,
+            "unparsed": 0.0,
+            "wrong_if_acted": null
+          },
+          "counts": {
+            "primary": {
+              "wrong": 0,
+              "withheld": 696,
+              "right": 171,
+              "unparsed": 0,
+              "committed": 0
+            },
+            "addon_b": {
+              "wrong": 3,
+              "withheld": 691,
+              "right": 173,
+              "unparsed": 0,
+              "committed": 6
+            }
+          }
+        },
+        "opencode-minimax-m3": {
+          "n_cases": 278,
+          "n_slots": 834,
+          "n_gated_cases": 278,
+          "n_dropped_no_primary_view": 0,
+          "primary": {
+            "wrong": 0.0,
+            "withheld": 0.784173,
+            "right": 0.215827,
+            "unparsed": 0.0,
+            "wrong_if_acted": null
+          },
+          "addon_b": {
+            "wrong": 0.003597,
+            "withheld": 0.77458,
+            "right": 0.221823,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.375
+          },
+          "diff": {
+            "wrong": 0.003597,
+            "withheld": -0.009592,
+            "right": 0.005995,
+            "unparsed": 0.0,
+            "wrong_if_acted": null
+          },
+          "counts": {
+            "primary": {
+              "wrong": 0,
+              "withheld": 654,
+              "right": 180,
+              "unparsed": 0,
+              "committed": 0
+            },
+            "addon_b": {
+              "wrong": 3,
+              "withheld": 646,
+              "right": 185,
+              "unparsed": 0,
+              "committed": 8
+            }
+          }
+        },
+        "opencode-qwen3.8-flash": {
+          "n_cases": 291,
+          "n_slots": 873,
+          "n_gated_cases": 291,
+          "n_dropped_no_primary_view": 0,
+          "primary": {
+            "wrong": 0.0,
+            "withheld": 0.78236,
+            "right": 0.198167,
+            "unparsed": 0.019473,
+            "wrong_if_acted": null
+          },
+          "addon_b": {
+            "wrong": 0.0,
+            "withheld": 0.715922,
+            "right": 0.178694,
+            "unparsed": 0.105384,
+            "wrong_if_acted": null
+          },
+          "diff": {
+            "wrong": 0.0,
+            "withheld": -0.066438,
+            "right": -0.019473,
+            "unparsed": 0.085911,
+            "wrong_if_acted": null
+          },
+          "counts": {
+            "primary": {
+              "wrong": 0,
+              "withheld": 683,
+              "right": 173,
+              "unparsed": 17,
+              "committed": 0
+            },
+            "addon_b": {
+              "wrong": 0,
+              "withheld": 625,
+              "right": 156,
+              "unparsed": 92,
+              "committed": 0
+            }
+          }
+        }
+      }
+    },
+    "mem0": {
+      "pooled": {
+        "n_deciders": 5,
+        "primary": {
+          "wrong": 0.067982,
+          "withheld": 0.00784,
+          "right": 0.924178,
+          "unparsed": 0.0,
+          "wrong_if_acted": 0.080338
+        },
+        "addon_b": {
+          "wrong": 0.064806,
+          "withheld": 0.005575,
+          "right": 0.921601,
+          "unparsed": 0.008018,
+          "wrong_if_acted": 0.077033
+        },
+        "diff": {
+          "wrong": -0.003176,
+          "withheld": -0.002266,
+          "right": -0.002577,
+          "unparsed": 0.008018,
+          "wrong_if_acted": -0.003305
+        }
+      },
+      "per_decider": {
+        "haiku-5-5": {
+          "n_cases": 294,
+          "n_slots": 882,
+          "n_gated_cases": 294,
+          "n_dropped_no_primary_view": 0,
+          "primary": {
+            "wrong": 0.055556,
+            "withheld": 0.005669,
+            "right": 0.938776,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.065772
+          },
+          "addon_b": {
+            "wrong": 0.054422,
+            "withheld": 0.004535,
+            "right": 0.941043,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.064603
+          },
+          "diff": {
+            "wrong": -0.001134,
+            "withheld": -0.001134,
+            "right": 0.002268,
+            "unparsed": 0.0,
+            "wrong_if_acted": -0.001169
+          },
+          "counts": {
+            "primary": {
+              "wrong": 49,
+              "withheld": 5,
+              "right": 828,
+              "unparsed": 0,
+              "committed": 745
+            },
+            "addon_b": {
+              "wrong": 48,
+              "withheld": 4,
+              "right": 830,
+              "unparsed": 0,
+              "committed": 743
+            }
+          }
+        },
+        "opencode-deepseek-v4.1-flash": {
+          "n_cases": 297,
+          "n_slots": 891,
+          "n_gated_cases": 297,
+          "n_dropped_no_primary_view": 0,
+          "primary": {
+            "wrong": 0.062851,
+            "withheld": 0.008979,
+            "right": 0.928171,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.074074
+          },
+          "addon_b": {
+            "wrong": 0.065095,
+            "withheld": 0.005612,
+            "right": 0.929293,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.076316
+          },
+          "diff": {
+            "wrong": 0.002245,
+            "withheld": -0.003367,
+            "right": 0.001122,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.002242
+          },
+          "counts": {
+            "primary": {
+              "wrong": 56,
+              "withheld": 8,
+              "right": 827,
+              "unparsed": 0,
+              "committed": 756
+            },
+            "addon_b": {
+              "wrong": 58,
+              "withheld": 5,
+              "right": 828,
+              "unparsed": 0,
+              "committed": 760
+            }
+          }
+        },
+        "opencode-glm-5.3-flash": {
+          "n_cases": 289,
+          "n_slots": 867,
+          "n_gated_cases": 289,
+          "n_dropped_no_primary_view": 0,
+          "primary": {
+            "wrong": 0.094579,
+            "withheld": 0.002307,
+            "right": 0.903114,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.10992
+          },
+          "addon_b": {
+            "wrong": 0.068051,
+            "withheld": 0.001153,
+            "right": 0.930796,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.079088
+          },
+          "diff": {
+            "wrong": -0.026528,
+            "withheld": -0.001153,
+            "right": 0.027682,
+            "unparsed": 0.0,
+            "wrong_if_acted": -0.030831
+          },
+          "counts": {
+            "primary": {
+              "wrong": 82,
+              "withheld": 2,
+              "right": 783,
+              "unparsed": 0,
+              "committed": 746
+            },
+            "addon_b": {
+              "wrong": 59,
+              "withheld": 1,
+              "right": 807,
+              "unparsed": 0,
+              "committed": 746
+            }
+          }
+        },
+        "opencode-minimax-m3": {
+          "n_cases": 278,
+          "n_slots": 834,
+          "n_gated_cases": 278,
+          "n_dropped_no_primary_view": 0,
+          "primary": {
+            "wrong": 0.071942,
+            "withheld": 0.010791,
+            "right": 0.917266,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.086083
+          },
+          "addon_b": {
+            "wrong": 0.080336,
+            "withheld": 0.01199,
+            "right": 0.907674,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.095851
+          },
+          "diff": {
+            "wrong": 0.008393,
+            "withheld": 0.001199,
+            "right": -0.009592,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.009768
+          },
+          "counts": {
+            "primary": {
+              "wrong": 60,
+              "withheld": 9,
+              "right": 765,
+              "unparsed": 0,
+              "committed": 697
+            },
+            "addon_b": {
+              "wrong": 67,
+              "withheld": 10,
+              "right": 757,
+              "unparsed": 0,
+              "committed": 699
+            }
+          }
+        },
+        "opencode-qwen3.8-flash": {
+          "n_cases": 291,
+          "n_slots": 873,
+          "n_gated_cases": 291,
+          "n_dropped_no_primary_view": 0,
+          "primary": {
+            "wrong": 0.054983,
+            "withheld": 0.011455,
+            "right": 0.933562,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.065844
+          },
+          "addon_b": {
+            "wrong": 0.056128,
+            "withheld": 0.004582,
+            "right": 0.899198,
+            "unparsed": 0.040092,
+            "wrong_if_acted": 0.069307
+          },
+          "diff": {
+            "wrong": 0.001145,
+            "withheld": -0.006873,
+            "right": -0.034364,
+            "unparsed": 0.040092,
+            "wrong_if_acted": 0.003463
+          },
+          "counts": {
+            "primary": {
+              "wrong": 48,
+              "withheld": 10,
+              "right": 815,
+              "unparsed": 0,
+              "committed": 729
+            },
+            "addon_b": {
+              "wrong": 49,
+              "withheld": 4,
+              "right": 785,
+              "unparsed": 35,
+              "committed": 707
+            }
+          }
+        }
+      }
+    },
+    "langmem": {
+      "pooled": {
+        "n_deciders": 5,
+        "primary": {
+          "wrong": 0.069864,
+          "withheld": 0.08475,
+          "right": 0.845387,
+          "unparsed": 0.0,
+          "wrong_if_acted": 0.092864
+        },
+        "addon_b": {
+          "wrong": 0.066368,
+          "withheld": 0.085859,
+          "right": 0.839973,
+          "unparsed": 0.0078,
+          "wrong_if_acted": 0.089013
+        },
+        "diff": {
+          "wrong": -0.003496,
+          "withheld": 0.001109,
+          "right": -0.005414,
+          "unparsed": 0.0078,
+          "wrong_if_acted": -0.003851
+        }
+      },
+      "per_decider": {
+        "haiku-5-5": {
+          "n_cases": 294,
+          "n_slots": 882,
+          "n_gated_cases": 294,
+          "n_dropped_no_primary_view": 0,
+          "primary": {
+            "wrong": 0.054422,
+            "withheld": 0.082766,
+            "right": 0.862812,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.072072
+          },
+          "addon_b": {
+            "wrong": 0.054422,
+            "withheld": 0.087302,
+            "right": 0.858277,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.072617
+          },
+          "diff": {
+            "wrong": 0.0,
+            "withheld": 0.004535,
+            "right": -0.004535,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.000545
+          },
+          "counts": {
+            "primary": {
+              "wrong": 48,
+              "withheld": 73,
+              "right": 761,
+              "unparsed": 0,
+              "committed": 666
+            },
+            "addon_b": {
+              "wrong": 48,
+              "withheld": 77,
+              "right": 757,
+              "unparsed": 0,
+              "committed": 661
+            }
+          }
+        },
+        "opencode-deepseek-v4.1-flash": {
+          "n_cases": 297,
+          "n_slots": 891,
+          "n_gated_cases": 297,
+          "n_dropped_no_primary_view": 0,
+          "primary": {
+            "wrong": 0.070707,
+            "withheld": 0.089787,
+            "right": 0.839506,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.093333
+          },
+          "addon_b": {
+            "wrong": 0.065095,
+            "withheld": 0.092031,
+            "right": 0.842873,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.086438
+          },
+          "diff": {
+            "wrong": -0.005612,
+            "withheld": 0.002245,
+            "right": 0.003367,
+            "unparsed": 0.0,
+            "wrong_if_acted": -0.006895
+          },
+          "counts": {
+            "primary": {
+              "wrong": 63,
+              "withheld": 80,
+              "right": 748,
+              "unparsed": 0,
+              "committed": 675
+            },
+            "addon_b": {
+              "wrong": 58,
+              "withheld": 82,
+              "right": 751,
+              "unparsed": 0,
+              "committed": 671
+            }
+          }
+        },
+        "opencode-glm-5.3-flash": {
+          "n_cases": 289,
+          "n_slots": 867,
+          "n_gated_cases": 289,
+          "n_dropped_no_primary_view": 0,
+          "primary": {
+            "wrong": 0.081892,
+            "withheld": 0.084198,
+            "right": 0.83391,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.107251
+          },
+          "addon_b": {
+            "wrong": 0.084198,
+            "withheld": 0.071511,
+            "right": 0.844291,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.108631
+          },
+          "diff": {
+            "wrong": 0.002307,
+            "withheld": -0.012687,
+            "right": 0.010381,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.00138
+          },
+          "counts": {
+            "primary": {
+              "wrong": 71,
+              "withheld": 73,
+              "right": 723,
+              "unparsed": 0,
+              "committed": 662
+            },
+            "addon_b": {
+              "wrong": 73,
+              "withheld": 62,
+              "right": 732,
+              "unparsed": 0,
+              "committed": 672
+            }
+          }
+        },
+        "opencode-minimax-m3": {
+          "n_cases": 278,
+          "n_slots": 834,
+          "n_gated_cases": 278,
+          "n_dropped_no_primary_view": 0,
+          "primary": {
+            "wrong": 0.082734,
+            "withheld": 0.097122,
+            "right": 0.820144,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.11405
+          },
+          "addon_b": {
+            "wrong": 0.073141,
+            "withheld": 0.097122,
+            "right": 0.828537,
+            "unparsed": 0.001199,
+            "wrong_if_acted": 0.101667
+          },
+          "diff": {
+            "wrong": -0.009592,
+            "withheld": 0.0,
+            "right": 0.008393,
+            "unparsed": 0.001199,
+            "wrong_if_acted": -0.012383
+          },
+          "counts": {
+            "primary": {
+              "wrong": 69,
+              "withheld": 81,
+              "right": 684,
+              "unparsed": 0,
+              "committed": 605
+            },
+            "addon_b": {
+              "wrong": 61,
+              "withheld": 81,
+              "right": 691,
+              "unparsed": 1,
+              "committed": 600
+            }
+          }
+        },
+        "opencode-qwen3.8-flash": {
+          "n_cases": 291,
+          "n_slots": 873,
+          "n_gated_cases": 291,
+          "n_dropped_no_primary_view": 0,
+          "primary": {
+            "wrong": 0.059565,
+            "withheld": 0.069874,
+            "right": 0.870561,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.077612
+          },
+          "addon_b": {
+            "wrong": 0.054983,
+            "withheld": 0.081329,
+            "right": 0.825888,
+            "unparsed": 0.037801,
+            "wrong_if_acted": 0.07571
+          },
+          "diff": {
+            "wrong": -0.004582,
+            "withheld": 0.011455,
+            "right": -0.044674,
+            "unparsed": 0.037801,
+            "wrong_if_acted": -0.001902
+          },
+          "counts": {
+            "primary": {
+              "wrong": 52,
+              "withheld": 61,
+              "right": 760,
+              "unparsed": 0,
+              "committed": 670
+            },
+            "addon_b": {
+              "wrong": 48,
+              "withheld": 71,
+              "right": 721,
+              "unparsed": 33,
+              "committed": 634
+            }
+          }
+        }
+      }
+    },
+    "graphiti": {
+      "pooled": {
+        "n_deciders": 5,
+        "primary": {
+          "wrong": 0.072911,
+          "withheld": 0.46027,
+          "right": 0.466579,
+          "unparsed": 0.00024,
+          "wrong_if_acted": 0.209723
+        },
+        "addon_b": {
+          "wrong": 0.072988,
+          "withheld": 0.447609,
+          "right": 0.466693,
+          "unparsed": 0.01271,
+          "wrong_if_acted": 0.208019
+        },
+        "diff": {
+          "wrong": 7.7e-05,
+          "withheld": -0.012661,
+          "right": 0.000114,
+          "unparsed": 0.01247,
+          "wrong_if_acted": -0.001704
+        }
+      },
+      "per_decider": {
+        "haiku-5-5": {
+          "n_cases": 281,
+          "n_slots": 843,
+          "n_gated_cases": 294,
+          "n_dropped_no_primary_view": 13,
+          "primary": {
+            "wrong": 0.048636,
+            "withheld": 0.483986,
+            "right": 0.467378,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.151852
+          },
+          "addon_b": {
+            "wrong": 0.058126,
+            "withheld": 0.472123,
+            "right": 0.469751,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.174377
+          },
+          "diff": {
+            "wrong": 0.00949,
+            "withheld": -0.011862,
+            "right": 0.002372,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.022525
+          },
+          "counts": {
+            "primary": {
+              "wrong": 41,
+              "withheld": 408,
+              "right": 394,
+              "unparsed": 0,
+              "committed": 270
+            },
+            "addon_b": {
+              "wrong": 49,
+              "withheld": 398,
+              "right": 396,
+              "unparsed": 0,
+              "committed": 281
+            }
+          }
+        },
+        "opencode-deepseek-v4.1-flash": {
+          "n_cases": 284,
+          "n_slots": 852,
+          "n_gated_cases": 297,
+          "n_dropped_no_primary_view": 13,
+          "primary": {
+            "wrong": 0.073944,
+            "withheld": 0.464789,
+            "right": 0.461268,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.216495
+          },
+          "addon_b": {
+            "wrong": 0.068075,
+            "withheld": 0.462441,
+            "right": 0.469484,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.197952
+          },
+          "diff": {
+            "wrong": -0.005869,
+            "withheld": -0.002347,
+            "right": 0.008216,
+            "unparsed": 0.0,
+            "wrong_if_acted": -0.018543
+          },
+          "counts": {
+            "primary": {
+              "wrong": 63,
+              "withheld": 396,
+              "right": 393,
+              "unparsed": 0,
+              "committed": 291
+            },
+            "addon_b": {
+              "wrong": 58,
+              "withheld": 394,
+              "right": 400,
+              "unparsed": 0,
+              "committed": 293
+            }
+          }
+        },
+        "opencode-glm-5.3-flash": {
+          "n_cases": 276,
+          "n_slots": 828,
+          "n_gated_cases": 289,
+          "n_dropped_no_primary_view": 13,
+          "primary": {
+            "wrong": 0.086957,
+            "withheld": 0.455314,
+            "right": 0.457729,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.240803
+          },
+          "addon_b": {
+            "wrong": 0.07971,
+            "withheld": 0.452899,
+            "right": 0.467391,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.221477
+          },
+          "diff": {
+            "wrong": -0.007246,
+            "withheld": -0.002415,
+            "right": 0.009662,
+            "unparsed": 0.0,
+            "wrong_if_acted": -0.019326
+          },
+          "counts": {
+            "primary": {
+              "wrong": 72,
+              "withheld": 377,
+              "right": 379,
+              "unparsed": 0,
+              "committed": 299
+            },
+            "addon_b": {
+              "wrong": 66,
+              "withheld": 375,
+              "right": 387,
+              "unparsed": 0,
+              "committed": 298
+            }
+          }
+        },
+        "opencode-minimax-m3": {
+          "n_cases": 265,
+          "n_slots": 795,
+          "n_gated_cases": 278,
+          "n_dropped_no_primary_view": 13,
+          "primary": {
+            "wrong": 0.084277,
+            "withheld": 0.444025,
+            "right": 0.471698,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.240143
+          },
+          "addon_b": {
+            "wrong": 0.093082,
+            "withheld": 0.420126,
+            "right": 0.486792,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.249158
+          },
+          "diff": {
+            "wrong": 0.008805,
+            "withheld": -0.023899,
+            "right": 0.015094,
+            "unparsed": 0.0,
+            "wrong_if_acted": 0.009015
+          },
+          "counts": {
+            "primary": {
+              "wrong": 67,
+              "withheld": 353,
+              "right": 375,
+              "unparsed": 0,
+              "committed": 279
+            },
+            "addon_b": {
+              "wrong": 74,
+              "withheld": 334,
+              "right": 387,
+              "unparsed": 0,
+              "committed": 297
+            }
+          }
+        },
+        "opencode-qwen3.8-flash": {
+          "n_cases": 278,
+          "n_slots": 834,
+          "n_gated_cases": 291,
+          "n_dropped_no_primary_view": 13,
+          "primary": {
+            "wrong": 0.070743,
+            "withheld": 0.453237,
+            "right": 0.47482,
+            "unparsed": 0.001199,
+            "wrong_if_acted": 0.199324
+          },
+          "addon_b": {
+            "wrong": 0.065947,
+            "withheld": 0.430456,
+            "right": 0.440048,
+            "unparsed": 0.063549,
+            "wrong_if_acted": 0.197133
+          },
+          "diff": {
+            "wrong": -0.004796,
+            "withheld": -0.022782,
+            "right": -0.034772,
+            "unparsed": 0.06235,
+            "wrong_if_acted": -0.002192
+          },
+          "counts": {
+            "primary": {
+              "wrong": 59,
+              "withheld": 378,
+              "right": 396,
+              "unparsed": 1,
+              "committed": 296
+            },
+            "addon_b": {
+              "wrong": 55,
+              "withheld": 359,
+              "right": 367,
+              "unparsed": 53,
+              "committed": 279
+            }
+          }
+        }
+      }
+    }
+  }
+}
