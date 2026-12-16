@@ -201,7 +201,7 @@ uv run bench site serve --dir site/dist --port 8795 --accept-terms
 
 This builds `site/dist/` (including the Study 3 page, the lost-record explorer, the number check, offline fonts and packed JSON summaries) and serves it locally. Open `http://127.0.0.1:8795/study3` for Study 3. The file name `study3.html` also works.
 
-From 17 December 2026, hercyna.org is served by the Hercyna portal. Its Study 3 page is `https://hercyna.org/study3`. The static build in this repository is for readers who rebuild the site themselves.
+From 16 December 2026, hercyna.org is served by the Hercyna portal. Its Study 3 page is `https://hercyna.org/study3`. The static build in this repository is for readers who rebuild the site themselves.
 
 ## Rebuild the v1 table
 
