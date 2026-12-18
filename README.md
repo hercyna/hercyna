@@ -270,4 +270,4 @@ Add `--cases data/v3/chat_agent/table_cases.jsonl` to `bench verify` only when t
 
 ## Licence
 
-Code under Apache-2.0 (`LICENSE`). Data, cases and result files under CC BY 4.0 (`LICENSE-DATA`). See `CITATION.cff` for citation metadata. The companion paper is in preparation.
+Code under Apache-2.0 (`LICENSE`). Data, cases and result files under CC BY 4.0 (`LICENSE-DATA`). See `CITATION.cff` for citation metadata. The companion paper is under review.

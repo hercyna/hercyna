@@ -2,7 +2,7 @@
   "title": "Hercyna: Decision-Scored Agent Memory Benchmark",
   "upload_type": "software",
   "version": "3.0.0",
-  "description": "Hercyna scores agent memory products by the decisions an agent makes from what they return. Release 3.0.0 adds Study 3 (protocol v3), Build 2 second fresh build, secondary add-on analyses and export checks. Experimental results. See TERMS.md. Companion paper in preparation.",
+  "description": "Hercyna scores agent memory products by the decisions an agent makes from what they return. Release 3.0.0 adds Study 3 (protocol v3), Build 2 second fresh build, secondary add-on analyses and export checks. Experimental results. See TERMS.md. Companion paper under review.",
   "creators": [
     {
       "name": "Ratnavarma, FNU",
@@ -29,5 +29,5 @@
       "scheme": "url"
     }
   ],
-  "notes": "Code license: Apache-2.0 (LICENSE). Data, cases and result files license: CC-BY-4.0 (LICENSE-DATA). Companion paper in preparation."
+  "notes": "Code license: Apache-2.0 (LICENSE). Data, cases and result files license: CC-BY-4.0 (LICENSE-DATA). Companion paper under review."
 }

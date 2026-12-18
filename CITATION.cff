@@ -10,7 +10,7 @@ repository-code: "https://github.com/hercyna/hercyna"
 license:
   - Apache-2.0
   - CC-BY-4.0
-abstract: "Hercyna scores agent memory products by the decisions an agent makes from what they return. Companion paper in preparation."
+abstract: "Hercyna scores agent memory products by the decisions an agent makes from what they return. Companion paper under review."
 authors:
   - family-names: "Ratnavarma"
     given-names: "FNU"
