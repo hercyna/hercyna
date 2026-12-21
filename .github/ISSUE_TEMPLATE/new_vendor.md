@@ -11,7 +11,7 @@ labels: submission
 - Track & protocol (`chat_agent` / `protocol/v2.json`):
 
 ## Verification Evidence
-- Paste final line of `bench verify submissions/<name>/<date>-<slug> --cases data/v2/chat_agent/table_cases.jsonl`:
+- Paste final line of `bench verify submissions/<name>/<date>-<slug> --cases data/v3/chat_agent/table_cases.jsonl` (leave out `--cases` for a partial run):
 - Confirm `uv run bench freeze --check --protocol protocol/v2.json` passes untouched.
 - Confirm zero private `views.jsonl` or raw case text is present.
 

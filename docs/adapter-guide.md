@@ -48,7 +48,20 @@ Sources: `docs/research/*-2026-11-19.md`.
 
 Once per case, in the view stage, at the largest budget, on its own thread's instance: see `docs/view-stage.md`.
 
-## 5. Checklist for a new adapter
+## 5. Where the adapter goes and how to run it
+
+Put a new adapter in `adapters/<name>/adapter.py` at the root of your clone. Run `bench` from that root and it finds the adapter by `<name>`. Do not add files under `src/memory_bench/adapters/`. That folder holds the built-in adapters, which are hashed in the frozen protocols.
+
+Smoke-test on the version 3 cases, then print the table:
+
+```bash
+uv run bench run --mock --n 20 --cases data/v3/chat_agent/table_cases.jsonl --adapters <name> --budgets 1000 --repeats 3 --out results/runs/<name>-mock --accept-terms
+uv run bench report results/runs/<name>-mock --accept-terms
+```
+
+The mock run checks the wiring. It is not a score, so never report its rates. The mock decider reads only records whose ids your adapter returns in `record_ids`. A store that rewrites its notes has no ids to return, so the mock treats its view as empty. The mock then picks a default action on most empty views, where a real decider mostly asks. Only a run with a real decider gives wrong, withheld and right rates. `CONTRIBUTING.md` shows how to set up a real decider.
+
+## 6. Checklist for a new adapter
 
 1. Read the product's current docs for the pinned version. Write the brief under `docs/research/`.
 2. Write the adapter with a `DEFAULTS` dict and a comment on every departure from the quickstart.

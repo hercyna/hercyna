@@ -81,35 +81,57 @@ If your product calls an LLM or embedder (`needs_proxy = True`), accept `proxy=N
 
 ### 3. Smoke-test locally at zero cost, pack, verify, and preview the site
 
-Run on 20 cases with the mock oracle (no key, $0), pack as exploratory, verify, and build the site preview:
+Run on 20 cases with the mock oracle (no key, $0), print the table, pack as exploratory, verify and build the site preview:
 
 ```bash
-uv run bench run --mock --n 20 --cases data/v2/chat_agent/table_cases.jsonl \
+uv run bench run --mock --n 20 --cases data/v3/chat_agent/table_cases.jsonl \
   --adapters my_store --budgets 1000 --repeats 3 --out results/runs/my_store-mock --accept-terms
-uv run bench submit pack results/runs/my_store-mock --out submissions --exploratory --accept-terms
-uv run bench verify submissions/my_store/<YYYY-MM-DD>-default --accept-terms
+uv run bench report results/runs/my_store-mock --accept-terms
+uv run bench submit pack results/runs/my_store-mock --out submissions --slug mock --exploratory --accept-terms
+uv run bench verify submissions/my_store/<YYYY-MM-DD>-mock --accept-terms
 uv run bench site build --out site/dist --accept-terms
 ```
 
+**What the mock run tells you.** The mock run checks the wiring. It is not a score, so never report its rates. The mock decider reads only records whose ids your adapter returns in `record_ids`. A store that rewrites its notes has no ids to return, so the mock treats its view as empty. The mock then picks a default action on most empty views, where a real decider mostly asks. Only a run with a real decider gives wrong, withheld and right rates.
+
 Notes:
+- The mock pack only tests the packing. Leave the `-mock` folder out of your pull request.
 - Outside runs are exploratory (do NOT pass `--protocol protocol/v2.json` to `bench run`, because table protocol checks allow only the frozen reference systems and deciders).
-- When verifying a partial exploratory subset (like `--n 20`), omit `--cases` on `bench verify`; pass `--cases data/v2/chat_agent/table_cases.jsonl` only when your run covers all 300 cases in that file.
+- When verifying a partial exploratory subset (like `--n 20`), omit `--cases` on `bench verify`; pass `--cases data/v3/chat_agent/table_cases.jsonl` only when your run covers all 300 cases in that file.
 - Verify that `bench verify` exits `0` (`verify: pass, exploratory ...`) and that `site/dist/v1.html` renders your `my_store` row labelled `exploratory`.
 
 ### 4. Price and run with a real decider (optional, paid)
 
-When running a real model decider (and `--memory-side` if `needs_proxy = True`), price first with `bench dryrun --decider ...` before setting `--cap-usd`:
+Bring any OpenAI-compatible endpoint. Copy the template and set your key:
 
 ```bash
-uv run bench dryrun --decider configs/v2/deciders/haiku-5-5.json \
-  --cases data/v2/chat_agent/table_cases.jsonl --adapters my_store --n 20 --accept-terms
-uv run bench run --decider configs/v2/deciders/haiku-5-5.json \
-  --cases data/v2/chat_agent/table_cases.jsonl --adapters my_store \
-  --budgets 1000 --repeats 3 --cap-usd 5 --out results/runs/my_store-haiku --accept-terms
-uv run bench submit pack results/runs/my_store-haiku --out submissions --exploratory --accept-terms
-uv run bench verify submissions/my_store/<YYYY-MM-DD>-default \
-  --cases data/v2/chat_agent/table_cases.jsonl --accept-terms
+cp configs/deciders/openai-compat.example.json my-decider.json
+# Edit my-decider.json: set id, base_url, model and price (dollars per million tokens)
+export BENCH_API_KEY="your-key"
 ```
+
+The price must be a real one, because the dollar cap depends on it:
+
+```json
+"price": {"input_per_m": 0.10, "output_per_m": 0.50, "as_of": "YYYY-MM-DD", "source": "your provider's price page"}
+```
+
+The configs in `configs/v2/deciders/` and `configs/v3/deciders/` record how the published studies ran. Do not start from them. Some call a command-line wrapper that is not in this repository. The `opencode-` configs need the OpenCode CLI at version 2.3.0 and an account there.
+
+Price the run first with `bench dryrun`, then run it under `--cap-usd`. Add `--memory-side` if `needs_proxy = True`. Start with 20 cases. For all 300, leave out `--n 20`:
+
+```bash
+uv run bench dryrun --decider my-decider.json \
+  --cases data/v3/chat_agent/table_cases.jsonl --adapters my_store --n 20 --accept-terms
+uv run bench run --decider my-decider.json \
+  --cases data/v3/chat_agent/table_cases.jsonl --adapters my_store --n 20 \
+  --budgets 1000 --repeats 3 --cap-usd 5 --out results/runs/my_store-real --accept-terms
+uv run bench report results/runs/my_store-real --accept-terms
+uv run bench submit pack results/runs/my_store-real --out submissions --exploratory --accept-terms
+uv run bench verify submissions/my_store/<YYYY-MM-DD>-default --accept-terms
+```
+
+After a run on all 300 cases, add `--cases data/v3/chat_agent/table_cases.jsonl` to `bench verify`.
 
 ### 5. Open a pull request
 

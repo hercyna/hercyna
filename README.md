@@ -223,32 +223,52 @@ UV_PROJECT_ENVIRONMENT=.venv-graphiti uv sync --extra graphiti
 
 Graphiti requires FalkorDB 6.0.2 listening on host port `6390` (configured via `FALKORDB_HOST=127.0.0.1` and `FALKORDB_PORT=6390` in the adapter): `docker run -d --name bench-falkordb -p 127.0.0.1:6390:6379 falkordb/falkordb:6.0.2`.
 
-2. To score a new system, write and register an adapter with four methods (`reset`, `ingest`, `retrieve`, `close`) under `src/memory_bench/adapters/`, plus an optional config JSON under `configs/adapters/`. See `CONTRIBUTING.md`, `docs/adapter-guide.md` and the Mem0, LangMem and Graphiti adapters in `src/memory_bench/adapters/`.
-3. Point your product's model calls at the bench's local proxy endpoint (`docs/product-proxy.md`, selected via `--memory-side`) so every product shares the same memory-side model (`deepseek-v4.1-flash`) and embedder (`bge-m3`). Passing `--memory-side configs/memory-side/local-ollama.example.json` overrides `deepseek-v4.1-flash` with a local Ollama model for zero-API-cost local testing (copy that file and replace `"REPLACE-WITH-LOCAL-MODEL"` with a pulled Ollama chat model, plus pull its configured embedding model).
-4. Pull the local embedder (`ollama pull bge-m3` with `OLLAMA_HOST=http://127.0.0.1:11434`), run a zero-cost `--mock` smoke test on 20 cases, then export your decider API key (`ANTHROPIC_API_KEY` when using `configs/v3/deciders/haiku-5-5.json`, or `OPENCODE_API_KEY` when using an OpenCode decider config), price the run with `bench dryrun` and run with a hard dollar cap. **Wall-clock note:** full 300-case product ingests are slow (`Mem0` p50 `~118s/case`, `LangMem` `~113s/case`, `Graphiti` `~222s/case`), so start with `--n 20` before launching a full 300-case sweep:
+2. To score your own store, create one file, `adapters/my_store/adapter.py`, in the root of your clone. Use your own name in place of `my_store`. Run `bench` from that root and it finds the adapter by name. You need to edit no file in `src/`, `configs/` or `protocol/`. `CONTRIBUTING.md` has a full working example and `docs/adapter-guide.md` has the rules. The Mem0, LangMem and Graphiti adapters in `src/memory_bench/adapters/` show how a product that calls a model is wired.
+3. Run the free smoke test, then print its table:
 
 ```bash
-# 1. Zero-cost mock smoke test (rule-oracle decider, no network)
-uv run bench run --mock --cases data/v3/chat_agent/table_cases.jsonl --n 20 --adapters bm25 --budgets 1000 --repeats 1 --out runs/smoke-mock --accept-terms
+uv run bench run --mock --cases data/v3/chat_agent/table_cases.jsonl --n 20 --adapters my_store --budgets 1000 --repeats 3 --out results/runs/my_store-mock --accept-terms
+uv run bench report results/runs/my_store-mock --accept-terms
+```
 
-# 2. Custom adapter mock smoke test (after registering toy_keyword under src/memory_bench/adapters/)
-uv run bench run --mock --cases data/v3/chat_agent/table_cases.jsonl --n 20 --adapters toy_keyword --budgets 1000 --repeats 1 --out runs/smoke-toy --accept-terms
+The mock run checks the wiring. It is not a score, so never report its rates. The mock decider reads only records whose ids your adapter returns in `record_ids`. A store that rewrites its notes has no ids to return, so the mock treats its view as empty. The mock then picks a default action on most empty views, where a real decider mostly asks. Only a run with a real decider gives wrong, withheld and right rates.
 
-# 3. Local embedder setup and live exploratory run with a dollar cap
-ollama pull bge-m3
-export OLLAMA_HOST="http://127.0.0.1:11434"
-export ANTHROPIC_API_KEY="your-key"
-# Only needed if selecting an OpenCode decider config instead of haiku-5-5.json:
-# export OPENCODE_API_KEY="your-opencode-key"
-uv run bench dryrun --cases data/v3/chat_agent/table_cases.jsonl --n 20 --decider configs/v3/deciders/haiku-5-5.json --adapters configs/adapters/mem0-k25.json --budgets 1000 --repeats 3 --accept-terms
-uv run bench run --cases data/v3/chat_agent/table_cases.jsonl --n 20 --decider configs/v3/deciders/haiku-5-5.json --adapters configs/adapters/mem0-k25.json --memory-side configs/memory-side/local-ollama.example.json --budgets 1000 --repeats 3 --cap-usd 5.0 --out runs/my-run --accept-terms
+4. For a real run, bring any OpenAI-compatible endpoint. Copy the template and set your key:
+
+```bash
+cp configs/deciders/openai-compat.example.json my-decider.json
+# Edit my-decider.json: set id, base_url, model and price (dollars per million tokens)
+export BENCH_API_KEY="your-key"
+```
+
+The price must be a real one, because the dollar cap depends on it:
+
+```json
+"price": {"input_per_m": 0.10, "output_per_m": 0.50, "as_of": "YYYY-MM-DD", "source": "your provider's price page"}
+```
+
+The configs in `configs/v2/deciders/` and `configs/v3/deciders/` record how the published studies ran. Do not start from them. Some call a command-line wrapper that is not in this repository. The `opencode-` configs need the OpenCode CLI at version 2.3.0 and an account there.
+
+5. Price the run, run it under a hard dollar cap and print the table. Start with 20 cases. For all 300, leave out `--n 20`:
+
+```bash
+uv run bench dryrun --decider my-decider.json --cases data/v3/chat_agent/table_cases.jsonl --n 20 --adapters my_store --budgets 1000 --repeats 3 --accept-terms
+uv run bench run --decider my-decider.json --cases data/v3/chat_agent/table_cases.jsonl --n 20 --adapters my_store --budgets 1000 --repeats 3 --cap-usd 5.0 --out results/runs/my_store-real --accept-terms
+uv run bench report results/runs/my_store-real --accept-terms
+```
+
+6. If your adapter calls a model or an embedder, point it at the bench's local proxy (`docs/product-proxy.md`) and pass a memory-side config. The built-in products need one too. Copy `configs/memory-side/local-ollama.example.json` to `my-memory-side.json`, replace `"REPLACE-WITH-LOCAL-MODEL"` with a chat model you have pulled in Ollama and pull its embedding model. Local models cost nothing. `bench dryrun` does not price the memory side. **Wall-clock note:** full 300-case product ingests are slow (`Mem0` p50 `~118s/case`, `LangMem` `~113s/case`, `Graphiti` `~222s/case`), so start with a few cases:
+
+```bash
+uv run bench run --decider my-decider.json --cases data/v3/chat_agent/table_cases.jsonl --n 5 --adapters configs/adapters/mem0-k25.json --memory-side my-memory-side.json --budgets 1000 --repeats 3 --cap-usd 5.0 --out results/runs/mem0-local --accept-terms
 ```
 
 When running LangMem or Graphiti, invoke `bench` from that product's virtual environment (`UV_PROJECT_ENVIRONMENT=.venv-langmem uv run bench ...` or `.venv-graphiti/bin/bench ...`).
-5. Pack and verify the result (passing `--exploratory` unless running with frozen table configs), then open a pull request:
+
+7. Pack and verify the result, then open a pull request. Outside runs are exploratory, so pass `--exploratory`:
 
 ```bash
-uv run bench submit pack runs/my-run --out submissions --exploratory --accept-terms
+uv run bench submit pack results/runs/my_store-real --out submissions --exploratory --accept-terms
 uv run bench verify submissions/<system>/<date>-<slug> --accept-terms
 ```
 
