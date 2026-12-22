@@ -1,0 +1,30 @@
+[project]
+name = "hercyna"
+version = "0.1.0"
+description = "See which deciding facts reach the agent from your memory store. No key, no network, no model."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0 AND CC-BY-4.0"
+license-files = ["LICENSE", "LICENSE-DATA"]
+authors = [{ name = "FNU Ratnavarma", email = "ratnavarma@hercyna.org" }]
+keywords = ["agent-memory", "benchmark", "memory", "retrieval", "evaluation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://hercyna.org"
+Repository = "https://github.com/hercyna/hercyna"
+Issues = "https://github.com/hercyna/hercyna/issues"
+
+[project.scripts]
+hercyna = "hercyna.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"

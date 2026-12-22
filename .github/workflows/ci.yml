@@ -35,6 +35,16 @@ jobs:
       - name: Run unit and integration tests
         run: uv run --frozen pytest -q
 
+      - name: Check the browser half of the kit against the golden verdicts
+        run: node --test kit/js/check.test.mjs
+
+      - name: Build the kit and run it on the oldest Python it supports
+        run: |
+          uv build --quiet --out-dir /tmp/kit kit
+          cd /tmp
+          uvx --python 3.10 --from /tmp/kit/hercyna-*.whl hercyna init my_store
+          uvx --python 3.10 --from /tmp/kit/hercyna-*.whl hercyna check my_store.py
+
       - name: Verify released v2 pack
         run: >
           uv run --frozen bench verify

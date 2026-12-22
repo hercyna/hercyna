@@ -39,6 +39,19 @@ uv run bench quickstart --mock --accept-terms
 
 This runs 20 cases with the rule oracle as the decider. It needs no key, costs nothing and checks the install.
 
+## Check your own memory store, with no key
+
+The `hercyna` kit in `kit/` shows which deciding facts of the Study 3 cases are still in what your store returns. It runs no model and makes no network call.
+
+```bash
+uvx --from ./kit hercyna init my_store
+uvx --from ./kit hercyna check my_store.py
+```
+
+The first command writes a small store that works as it is. Replace its two methods with calls to your own store. The check prints your counts beside BM25 and an empty memory.
+
+This is a fact check, not a score. No agent acts in it, so its counts are not a Hercyna result. See [kit/README.md](kit/README.md).
+
 ## One-command Study 3 rebuild and verification
 
 Every Study 3 derived file, paper ledger value (`values_v3.tex`, `claims_v3.csv`) and site data bundle (`study3-bundle.json`) can be rebuilt offline at zero cost and checked by SHA-256 against committed outputs:
