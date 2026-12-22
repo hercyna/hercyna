@@ -1,0 +1,43 @@
+name: Publish the kit
+
+# Run by hand. It builds the hercyna package from kit/ and publishes it to PyPI.
+# PyPI trusts this workflow by its name and the "pypi" environment, so no token is stored anywhere.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Build hercyna and publish it to PyPI
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/hercyna/
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@v4
+        with:
+          python-version: "3.12"
+
+      - name: Check the browser half of the kit against the golden verdicts
+        run: node --test kit/js/check.test.mjs
+
+      - name: Build the wheel and the source archive
+        run: uv build --out-dir dist kit
+
+      - name: Run the built wheel on the oldest Python it supports
+        run: |
+          cd "$RUNNER_TEMP"
+          uvx --python 3.10 --from "$GITHUB_WORKSPACE"/dist/hercyna-*.whl hercyna init my_store
+          uvx --python 3.10 --from "$GITHUB_WORKSPACE"/dist/hercyna-*.whl hercyna check my_store.py
+
+      - name: Publish to PyPI
+        run: uv publish --trusted-publishing always dist/*

@@ -8,6 +8,7 @@ All notable changes to Hercyna, the agent-memory benchmark.
 
 - **`hercyna` kit (`kit/`, package `hercyna` 0.1.0):** A small command line tool with no dependency. `hercyna check my_store.py` runs a store with two methods on the 270 Study 3 cases that have a deciding fact. It counts which facts are still in the view, beside BM25 and an empty memory. It is a fact check, not a score. It changes no Study 3 file or number.
 - **Shared rules (`kit/src/hercyna/data/facts_v3.json`, `kit/js/check.mjs`, `kit/golden/`):** The rules are data that a Python and a browser matcher both read. 4,773 golden verdicts on stored Study 3 views hold the two equal.
+- **Publish workflow (`.github/workflows/publish-kit.yml`):** Run by hand. It builds the `hercyna` package from `kit/`, runs the built wheel on Python 3.10 and publishes it to PyPI. PyPI trusts the workflow by name, so no token is stored.
 
 ### Changed
 
