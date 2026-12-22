@@ -640,11 +640,13 @@ def test_a_store_that_always_fails_ends_before_any_call(there, fake, capsys):
 
 
 def test_a_dry_run_calls_nothing_and_writes_nothing(there, fake, capsys):
-    before = sorted(p.name for p in there.iterdir())
+    # Python itself may keep a compiled copy of the store file it imports. That folder is not a file of the kit.
+    names = lambda: sorted(p.name for p in there.iterdir() if p.name != "__pycache__")  # noqa: E731
+    before = names()
     assert _go("stores.py:Counted", "--decider", _decider(there, fake), "--dry-run") == 0
     out = capsys.readouterr().out
     assert "900 decisions on your views and 30 floor checks" in out and "Nothing was called and nothing was written." in out
-    assert fake.seen == [] and sorted(p.name for p in there.iterdir()) == sorted({*before, "decider.json"})
+    assert fake.seen == [] and names() == sorted({*before, "decider.json"})
 
 
 def test_a_missing_decider_file_is_written_to_fill_in(there, fake, capsys):
