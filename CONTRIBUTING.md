@@ -135,7 +135,14 @@ After a run on all 300 cases, add `--cases data/v3/chat_agent/table_cases.jsonl`
 
 ### 5. Open a pull request
 
-- Before packing, verify zero private or text leaks: `private/` files (`private/views.jsonl`) and raw record text must never enter `submissions/`.
-- Fill `submitter`, `organisation`, and `adapter_source` in `submissions/my_store/<YYYY-MM-DD>-default/submission.json`.
-- Paste the final line of `bench verify` (`verify: pass, ...`) into the PR checklist (`.github/pull_request_template.md`).
+For an adapter or another code change:
+
+- Leave the packs of `bench submit pack` out of the pull request. They are for checks on your own machine.
 - Confirm `uv run bench freeze --check --protocol protocol/v2.json` passes untouched and tests pass (`uv run pytest -q`).
+
+For a row on the community page, send a community pack made with the kit:
+
+- Run all 300 cases with `hercyna run`, then pack the run with `hercyna submit`. The pack holds your views, under charter Amendment 3.
+- Run `hercyna verify` on the pack folder and write the label it prints into the checklist (`.github/pull_request_template.md`).
+- Open a pull request that adds only that one folder under `submissions/`. The check reads the pack as data and runs no file of it.
+- See `docs/submission.md`, section 7, for the three labels and the rerun by the maintainer.

@@ -1,0 +1,100 @@
+name: Submissions
+
+# A check of community packs that reads data and runs no submitted code.
+#
+# It runs only when a pull request touches submissions/. It runs the workflow, the script and the kit of the base
+# branch, so a pull request cannot change its own check. The pull request is never checked out. Its pack is read
+# from git as five blobs and written to a fresh folder. `hercyna verify` reads that folder as data.
+#
+# The token can read the repository and nothing else. The job has no secret.
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "submissions/**"
+  push:
+    branches: ["main"]
+    paths:
+      - "submissions/**"
+      - "reproductions/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: submissions-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pack:
+    name: Check the pack as data
+    if: github.event_name == 'pull_request_target'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Check out the base branch, never the pull request
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch the commits of the pull request as git objects
+        run: git fetch --no-tags --quiet origin "+refs/pull/${PR_NUMBER}/head:refs/remotes/pr/head"
+
+      - name: Take the one new pack out of git as five plain files
+        run: |
+          test "$(git rev-parse refs/remotes/pr/head)" = "${HEAD_SHA}"
+          python -I scripts/check_submission_pr.py --base "${BASE_SHA}" --head "${HEAD_SHA}" --out "${RUNNER_TEMP}/pack"
+
+      - name: Verify the pack and give it a label
+        run: |
+          set +e
+          PYTHONPATH=kit/src python -m hercyna verify "${RUNNER_TEMP}/pack" > "${RUNNER_TEMP}/verdict.txt"
+          status=$?
+          set -e
+          cat "${RUNNER_TEMP}/verdict.txt"
+          {
+            echo "### Community pack"
+            echo
+            sed -e 's/^/    /' "${RUNNER_TEMP}/verdict.txt"
+            echo
+            echo "The third label, Maintainer-reproduced, is given by the maintainer after a rerun of 30 random cases."
+          } >> "${GITHUB_STEP_SUMMARY}"
+          grep '^Flag: ' "${RUNNER_TEMP}/verdict.txt" | sed -e 's/^Flag: /::warning title=Flag on the pack::/' || true
+          exit "${status}"
+
+  index:
+    name: Verify every merged pack
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify every pack as data and build the file of the community page
+        run: PYTHONPATH=kit/src python -m hercyna maintain index submissions --out "${RUNNER_TEMP}/community.json"
+
+      - name: Keep the file
+        uses: actions/upload-artifact@v4
+        with:
+          name: community
+          path: ${{ runner.temp }}/community.json

@@ -72,6 +72,20 @@ Written before the run and frozen with the protocol. Default:
 - **From each other:** for two products, the paired-bootstrap p-value of the difference `HEADLINE(s1,d) - HEADLINE(s2,d)`, Holm-adjusted across product pairs, is below 0.05. The plain 95 percent interval of the difference is shown beside it. (Wording fixed to match the code before the freeze.)
 - **The table is a leaderboard only if** at least one product pair separates on both deciders in the same direction. Otherwise the null is published and no rank is shown.
 
+**Amendment 2 to section 4.6 (no rank and how results are shown).** The text of 4.6 above is the frozen rule of protocol v1. It stays as written, as history. The rules below apply to every protocol frozen after this amendment and to every public result from its date on.
+
+1. **No rank.** No table, page, chart or file orders memory systems by a rate. Rows stand in a fixed order: baselines first, then products by name. No composite score, no badge with a number and no "best" label is given. The separation tests of 4.6 may still be run and reported as tests. They do not make a rank.
+2. **The leaderboard clause is retired.** The third rule of 4.6, which starts "The table is a leaderboard only if", does not apply to a new protocol. A new protocol freezes no leaderboard rule.
+3. **No product built by the author.** The benchmark scores no memory product that its author built. The baselines written for the benchmark (full context, BM25, recent, dense, hybrid and empty) are reference rows. They are labelled as baselines and are never presented as products.
+4. **Three rates together.** Wherever the wrong rate, the withheld rate or the right rate of a system is shown, the other two are shown beside it, for the same decider and the same cases.
+5. **Empty is always paired.** Wherever the Empty baseline is named with one of its rates, all three are given. For Study 3 across the five deciders they are 0.000 wrong, 0.793 withheld and 0.203 right. A low wrong rate is never shown for Empty alone.
+
+The frozen protocol files (`protocol/v1.json`, `protocol/v2.json` and `protocol/v3.json`) and their results are not changed by this amendment.
+
+Reason: Study 3 is already reported this way. A rank turns a measured difference into a contest. One rate alone hides the trade between acting wrong and not acting: an empty memory is almost never wrong because it withholds most of the time. The amendment writes the practice down so that later protocols and outside runs are held to it.
+
+Approval: approved by the project owner in chat 2026-12-21.
+
 ### 4.7 Why wrong commit and not any flip
 
 The LENS run showed most harm is withheld action: 57.6 points of abstention against 8.6 of wrong commit at `recent@1000`. Wrong commit is the costly kind in account work: a credit applied or a review skipped. It also spreads systems apart in the data in hand: 3.8 for `recent@500` against 25.9 for `rag-bm25@500`. Abstention stays in the table as the second column so nobody can hide a cautious product behind a low headline.
@@ -97,5 +111,18 @@ The LENS run showed most harm is withheld action: 57.6 points of abstention agai
    Reason: the north star lists a public v3 release with Study 3 cases, views, decisions, ledgers and analysis code. Releasing the stored views lets a reader rebuild every paper number from the same inputs the deciders saw.
 
    Approval: approved by the project owner in chat 2026-12-03 11:48 PM PT.
+
+   **Amendment 3 to section 5, rule 8 (synthetic view text in outside submission packs).** Rule 8 stays in force for notes and prompts. An outside submission pack may hold a `views.jsonl` file with the view text that its memory system returned, on these conditions:
+   1. The views belong to released synthetic cases only. No view of a private or a real history may be in a pack.
+   2. Each line names its case and carries the sha256 of its text. That hash equals the `view_sha256` of the view rows of the same case in the pack's `metrics.jsonl`.
+   3. The text is the view as the decider read it, cut to the budget by the shared token rule.
+   4. The file passes the export leak scan (secrets, keys, emails and absolute paths) with no real hit.
+   5. The automated check of a pack reads its files as data. It never runs code from a pack.
+   6. The submitter releases the file under the data license (LICENSE-DATA, CC-BY-4.0).
+   7. Notes, prompts, decider replies, memory-call logs and caches stay out of a pack, as before.
+
+   Reason: a released metric row holds only the hash of its view. A hash cannot show that a view came from the case it names or that the facts in it fit the stored actions. With the text, an automated check can cut each view again, hash it again and run the fact check on it. Without the text no outside pack can be checked. The cases are synthetic, so the privacy risk is small.
+
+   Approval: approved by the project owner in chat 2026-12-21.
 9. Adapters see rendered records and the query. They never see `a_star`, the mechanism or the planted event ids. A test enforces this.
 

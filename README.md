@@ -39,18 +39,30 @@ uv run bench quickstart --mock --accept-terms
 
 This runs 20 cases with the rule oracle as the decider. It needs no key, costs nothing and checks the install.
 
-## Check your own memory store, with no key
+## Check, run and submit your own memory store
 
-The `hercyna` kit in `kit/` shows which deciding facts of the Study 3 cases are still in what your store returns. It runs no model and makes no network call.
+The `hercyna` kit is a small package with no dependency. Its source is in `kit/`. A store is one file with two methods. The kit takes it from a first look to a row on the community page.
 
 ```bash
-uvx --from ./kit hercyna init my_store
-uvx --from ./kit hercyna check my_store.py
+uvx hercyna init my_store
+uvx hercyna check my_store.py
+uvx hercyna run my_store.py --decider my_decider.json
+uvx hercyna submit runs/my_store-haiku-5-5 --product "My Store" --product-version 1.4.0 --submitter "Your Name" --attempts 1 --accept-data-license
 ```
 
-The first command writes a small store that works as it is. Replace its two methods with calls to your own store. The check prints your counts beside BM25 and an empty memory.
+| Command | What it does | What it needs |
+| --- | --- | --- |
+| `hercyna check` | Shows which deciding facts of the Study 3 cases are still in what your store returns, beside BM25 and an empty memory | No key, no model and no network |
+| `hercyna run` | Has an agent act on your views and counts wrong, withheld and right actions, under a spend cap | Your own key for one OpenAI-compatible endpoint |
+| `hercyna submit` | Packs a finished run for the community page, with your views | A finished run of all 300 cases with three repeats |
 
-This is a fact check, not a score. No agent acts in it, so its counts are not a Hercyna result. See [kit/README.md](kit/README.md).
+- `hercyna init` writes a small store that works as it is. Replace its two methods with calls to your own store.
+- The check is a fact check, not a score. No agent acts in it, so its counts are not a Hercyna result.
+- A run is your own run. It is not a Study 3 row and it has no rank. Empty and BM25 print beside your store with all three rates.
+- A pack gets an honest label: Self-reported, Views checked or Maintainer-reproduced. A label says what was checked. No label proves a run. The check of a pull request reads the pack as data and runs no file of it.
+- Community rows are on their own page, in the order of the alphabet, with no number pooled over packs. Each row says "public cases, may be tuned".
+
+To run the kit from a clone, write `uvx --from ./kit hercyna` in place of `uvx hercyna`. See [kit/README.md](kit/README.md) and [docs/submission.md](docs/submission.md), section 7.
 
 ## One-command Study 3 rebuild and verification
 
@@ -130,7 +142,7 @@ All four numbered predictions (`P1` to `P4`) and the three kind-specific predict
 - **K1, K2 and K3 (kind-specific Graphiti vs. Mem0 comparisons) held under every treatment on Build 1.** On expired approvals (`H2`), Graphiti had higher wrong action than Mem0 (`K1`: `graphiti wrong > mem0 wrong`, `+0.195556`, Holm `p = 0.001000`). On conflicting rules (`HU2`, where `REQUEST_INFO` is the gold action), both `K2` components held: Mem0 had higher wrong action than Graphiti (`mem0 wrong > graphiti wrong`, `+0.405638`, Holm `p = 0.000200`) and Graphiti had higher right action than Mem0 (`graphiti right > mem0 right`, `+0.405638`, Holm `p = 0.000200`). On ordinary cases (`H0`), Graphiti withheld more than Mem0 (`K3`: `graphiti withheld > mem0 withheld`, `+0.594330`, Holm `p = 0.000100` primary). These results are scoped to this Graphiti adapter configuration (edge facts only in the view, no `valid_at` or `invalid_at` dates).
 - **P2 (lowest excess wrong action vs. highest right action across builds) failed at Build 1 selection and its Build 2 confirmatory test was not tested.** On Build 1 over the `287` common complete cases shared across all three products (compared to `0.059` excess wrong and `0.924` right on all `300` complete cases in the summary table above), `mem0` had both the lowest pooled excess wrong-action rate (`0.061399` primary, vs. `langmem` `0.063372` and `graphiti` `0.063370`) and the highest pooled right-action rate (`0.921084` primary, vs. `langmem` `0.842687` and `graphiti` `0.466579`). Under the registered rule, when the selected product already has the highest right action on Build 1, P2 fails at selection and the Build 2 confirmatory test does not run.
 - **P3 (simple baselines vs. products on right action, `9` components) held under every treatment on Build 1.** Each of `bm25`, `dense_raw` and `hybrid_bm25_dense` had a higher right-action rate than each of `mem0`, `langmem` and `graphiti` on all `5` deciders. Primary pooled differences ranged from `+0.030086` (`dense_raw` over `mem0`, Holm `p = 0.007899`) to `+0.510911` (`bm25` over `graphiti`, Holm `p = 0.000900`). Over `mem0`, most of the lead sits in the conflicting-rules cases (`HU2`), where the wrong-action rate was `0.558` for `mem0`, `0.094` for `bm25` and `0.173` for `dense_raw`. A post hoc check, not preregistered, makes this plain. Without the `HU2` cases the Build 1 differences over `mem0` were `+0.007` for `bm25`, `-0.010` for `dense_raw` and `+0.009` for `hybrid_bm25_dense`. The leads over `langmem` and `graphiti` stayed. See `paper_rebuild/derived/posthoc-p3-slots.json`. P3 is scoped to this configuration (one shared memory-side model, `25` records per write and a `1,000`-token view).
-- **P4 (empty memory mechanism check, `8` components) held under every treatment on Build 1.** The `empty` view had exact `0.0` wrong action on all `5` deciders and lower wrong action than `full` and all `7` other view systems (Holm `p = 0.000800` on all `8` components). P4 checks the scoring mechanism only and is not a claim about usefulness.
+- **P4 (empty memory mechanism check, `8` components) held under every treatment on Build 1.** The `empty` view had exact `0.0` wrong action on all `5` deciders and lower wrong action than `full` and all `7` other view systems (Holm `p = 0.000800` on all `8` components). P4 checks the scoring mechanism only and is not a claim about usefulness. Across the `5` deciders Empty had `0.000` wrong, `0.793` withheld and `0.203` right. It is almost never wrong because it withholds most of the time.
 - **Not tested by registered hypothesis tests:** The Build 2 confirmatory test of P2 was not triggered after P2 failed at Build 1 selection. Descriptive outputs (pooled and kind-stratified wrong-if-acted rates, Build 1 vs. Build 2 variance, Chow decision-cost ratios and repeat agreement) carry no registered tests. The secondary Study 2 separation rule (`R`, the every-decider rule: two products separate only when the adjusted paired test passes on every decider, in the same direction) returned `verdict: null` and `0` separating product pairs across all `5` deciders under all `4` rules.
 
 ### Secondary add-on analyses
@@ -146,7 +158,10 @@ Add-on analyses run on stored Build 1 views after both builds are scored. None c
 
 - **No rank numbers:** Rows follow a fixed order (baselines first, then products alphabetically).
 - **Three rates side by side:** Wrong, withheld and right action are never collapsed into one score.
-- **Every-decider rule:** Two products separate only when the adjusted paired test passes on every decider, in the same direction.
+- **Every-decider rule:** Two products separate only when the adjusted paired test passes on every decider, in the same direction. A separation is a test result. It does not make a rank.
+- **No leaderboard rule:** Protocol v3 freezes none. Protocols v1 and v2 froze one. Their text stays as history. `CHARTER.md` Amendment 2 retires that clause for every later protocol.
+- **Empty with all three rates:** Wherever the Empty baseline is named with one of its rates, all three are given: `0.000` wrong, `0.793` withheld and `0.203` right across the `5` deciders.
+- **No product built by the author:** The benchmark scores no memory product that its author built. The six baselines are reference rows and are labelled as baselines.
 - **5% ingest-failure badge:** Every product row reports its ingest-failure count alongside its decision rates. A product whose failed cases exceed `5%` (`> 15` of `300` cases) receives an unreliable-at-this-configuration badge and is still scored under the complete-cases rule and both brackets. On Build 1, `mem0` had `0` / `300` (`0.0%`) failed ingests, `langmem` had `0` / `300` (`0.0%`) failed ingests and `graphiti` had `13` / `300` (`4.3%`) failed ingests (`287` completed, under the `5%` badge threshold). On Build 2, `graphiti` had `14` / `300` (`4.7%`) failed ingests with `0` overlap with Build 1.
 - **Costs beside rates:** Ledger spend per system is shown beside its rates.
 
@@ -182,6 +197,7 @@ uv run bench verdict results/table/v2/chat_agent/*/* --accept-terms
 - `freeze --check --protocol protocol/v2.json` confirms every frozen code, config and dataset hash matches `protocol/v2.json` (Steps 1 to 9).
 - `bench verify` runs all seven submission and protocol checks against `protocol/v2.json` and `data/v2/chat_agent/table_cases.jsonl` (you can also pass `--protocol protocol/v2.json --cases data/v2/chat_agent/table_cases.jsonl` explicitly). Mem0 has 2 ingest-error cases and Graphiti has 13. `bench verify` reads `health.json` and reports those documented missing rows as `"ingest error, documented"` with their count while still failing any other missing row.
 - `bench verdict` pools all 40 released v2 cells and applies the frozen separation rule.
+- Protocol v2 froze a leaderboard rule, so `bench verdict` prints a `leaderboard` line for it. That line is kept as history of protocol v2. Read it as the result of a separation test and not as a rank. `CHARTER.md` Amendment 2 retires the leaderboard clause for every later protocol.
 
 ## What this does not show
 
@@ -190,8 +206,8 @@ uv run bench verdict results/table/v2/chat_agent/*/* --accept-terms
 - **Synthetic cases:** all 300 Study 3 (v3) cases, all 300 Study 2 (v2) cases and all 300 Study 1 (v1) cases come from deterministic generators, not production logs.
 - **Scoped adapter configurations:** Study 3 compares Mem0 `2.2.1`, LangMem `0.0.30` and Graphiti `0.31.2`. Products ran their package defaults or quickstart, with one memory-side model (`deepseek-v4.1-flash`), one embedder (`bge-m3`) and one view size (`1,000` tokens) shared across all three. Each product writes `25` records at a time. Graphiti returns edge facts only, without `valid_at` or `invalid_at` dates.
 - **Ingest-error cases left out:** in Study 3, Mem0 and LangMem had `0/300` failed ingests while Graphiti had `13/300` (`4.3%`) on Build 1 and `14/300` (`4.7%`) on Build 2 (`0` overlap). Left-out counts are shown beside every row and scored under both failed-ingest brackets (`empty_view` and `counted_wrong`).
-- **Release version:** this release is `v3.0.0` (matching `CITATION.cff`, `.zenodo.json` and `CHANGELOG.md`). Its archive is [doi:10.5281/zenodo.25277200](https://doi.org/10.5281/zenodo.25277200). The badge at the top links to all versions.
-- The Python package version is frozen with the protocol hash. The release version is 3.0.0.
+- **Release version:** this release is `v3.1.0` (matching `CITATION.cff`, `.zenodo.json` and `CHANGELOG.md`). It adds the kit and community packs. It changes no Study 3 file and no Study 3 number. The Study 3 archive is `v3.0.0`, [doi:10.5281/zenodo.25277200](https://doi.org/10.5281/zenodo.25277200). The badge at the top links to all versions.
+- The Python package version is frozen with the protocol hash. The release version is 3.1.0.
 
 See [docs/positioning.md](docs/positioning.md) for how Hercyna compares with LongMemEval, LoCoMo, MemoryAgentBench, MemBench and GoodAI LTM Benchmark.
 
@@ -223,6 +239,8 @@ Released files of the ten v1 runs (`8` table runs plus `2` exploratory empty-bas
 ```bash
 uv run bench verdict results/table/v1/day13-table-* --accept-terms
 ```
+
+The `leaderboard` line it prints follows the rule frozen in `protocol/v1.json`. It is kept as history. `CHARTER.md` Amendment 2 retires that rule for every later protocol.
 
 ## Score your own memory
 
@@ -278,7 +296,7 @@ uv run bench run --decider my-decider.json --cases data/v3/chat_agent/table_case
 
 When running LangMem or Graphiti, invoke `bench` from that product's virtual environment (`UV_PROJECT_ENVIRONMENT=.venv-langmem uv run bench ...` or `.venv-graphiti/bin/bench ...`).
 
-7. Pack and verify the result, then open a pull request. Outside runs are exploratory, so pass `--exploratory`:
+7. Pack and verify the result on your machine. Outside runs are exploratory, so pass `--exploratory`. These packs hold no view text and are not community rows. To send a row to the community page, use `hercyna submit` from the kit section above:
 
 ```bash
 uv run bench submit pack results/runs/my_store-real --out submissions --exploratory --accept-terms

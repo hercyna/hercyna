@@ -1,7 +1,7 @@
 [project]
 name = "hercyna"
-version = "0.1.0"
-description = "See which deciding facts reach the agent from your memory store. No key, no network, no model."
+version = "0.2.0"
+description = "See which deciding facts reach the agent from your memory store. The check needs no key, no network and no model."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0 AND CC-BY-4.0"

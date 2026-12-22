@@ -2,16 +2,24 @@
 
 All notable changes to Hercyna, the agent-memory benchmark.
 
-## Unreleased
+## v3.1.0 (2026-12-21)
+
+This release adds the kit and community packs. It changes no Study 3 file and no Study 3 number.
 
 ### Added
 
 - **`hercyna` kit (`kit/`, package `hercyna` 0.1.0):** A small command line tool with no dependency. `hercyna check my_store.py` runs a store with two methods on the 270 Study 3 cases that have a deciding fact. It counts which facts are still in the view, beside BM25 and an empty memory. It is a fact check, not a score. It changes no Study 3 file or number.
 - **Shared rules (`kit/src/hercyna/data/facts_v3.json`, `kit/js/check.mjs`, `kit/golden/`):** The rules are data that a Python and a browser matcher both read. 4,773 golden verdicts on stored Study 3 views hold the two equal.
+- **`hercyna run` (`kit/`, package `hercyna` 0.2.0):** An agent acts on the views of a store, on the key of the person who runs it. The kit has its own decider for one OpenAI-compatible HTTP endpoint and hands it over as an object, so no frozen file changes. It reuses the released full-history rows of the five Study 3 deciders, labels them "floor from the release" and makes 30 live floor calls to show provider drift. Empty and BM25 print beside the store with all three rates. A spend cap stops the run and the same command finishes it. `tests/test_kit_run.py` runs all of it against a decider server on the same machine, with no paid call.
+- **Charter amendments 2 and 3 (`CHARTER.md`):** Amendment 2 sets no rank, no product built by the author, the three rates together and Empty always with all three, and it retires the leaderboard clause for new protocols. The frozen protocol v1 text stays as history. Amendment 3 lets an outside submission pack hold the synthetic view text in `views.jsonl`, so that a pack can be checked.
+- **Community packs (`hercyna submit`, `hercyna verify`, `hercyna maintain`, `kit/src/hercyna/submit.py`):** A finished run of all 300 cases packs into five files, with the views of the store under Charter Amendment 3. A mock run, a failed gate, a drift, a part of a run and a view that trips a leak rule are refused at pack time. `hercyna verify` reads a pack as data and gives the label Self-reported or Views checked. The maintainer gives Maintainer-reproduced after a rerun of 30 cases drawn on a new seed (`reproductions/`). The forged pack of the pre-freeze review, with every action set right and the hashes built again, no longer gets Views checked when its views lack the facts. `tests/test_kit_submit.py` and `tests/test_submission_pr.py` cover it with no paid call.
+- **Data-only check of submissions (`.github/workflows/submissions.yml`, `scripts/check_submission_pr.py`):** It runs only on pull requests that touch `submissions/`. It runs the code of the base branch with a read-only token and no secret. It reads the pack from git as five plain files and never checks out or runs a file of the pull request.
 - **Publish workflow (`.github/workflows/publish-kit.yml`):** Run by hand. It builds the `hercyna` package from `kit/`, runs the built wheel on Python 3.10 and publishes it to PyPI. PyPI trusts the workflow by name, so no token is stored.
 
 ### Changed
 
+- **No leaderboard verdict for later protocols (`README.md`, `docs/submission.md`):** Both files now follow Charter Amendment 2. The `leaderboard` line of `bench verdict` is described as frozen history of protocols v1 and v2. The Empty baseline is named with all three of its rates. No number and no frozen file changes.
+- **Front page and guides (`README.md`, `CONTRIBUTING.md`, `docs/submission.md`, `.github/pull_request_template.md`):** The README shows the kit as three commands: `uvx hercyna check`, `uvx hercyna run` and `uvx hercyna submit`. The submission guide has a new section 7 on community packs, their labels and the limit of each label. The pull request checklist is the one for a community pack. `ci.yml` skips pull requests that only add a pack.
 - **Outside runs (`README.md`, `CONTRIBUTING.md`, `docs/adapter-guide.md`):** A paid run now starts from the OpenAI-compatible decider template and the version 3 cases. The guides say that the mock run checks wiring and is not a score.
 
 ## v3.0.0 (2026-12-16)

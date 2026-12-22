@@ -2,8 +2,8 @@ cff-version: 1.2.0
 type: software
 message: "Experimental results. See TERMS.md. If you use Hercyna or the released decision-scored benchmark tables in your research or engineering evaluation, please cite it using this metadata."
 title: "Hercyna: Decision-Scored Agent Memory Benchmark"
-version: "3.0.0"
-date-released: "2026-12-16"
+version: "3.1.0"
+date-released: "2026-12-21"
 doi: "10.5281/zenodo.25277199"
 url: "https://hercyna.org"
 repository-code: "https://github.com/hercyna/hercyna"
