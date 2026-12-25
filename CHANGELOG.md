@@ -4,10 +4,11 @@ All notable changes to Hercyna, the agent-memory benchmark.
 
 ## Unreleased
 
-These changes are on `main`. They change no Study 3 file and no Study 3 number. The `hercyna` package on PyPI is still 0.2.0. The check of a submission pull request runs the code of the repository, so it uses these rules now.
+These changes are on `main`. They change no Study 3 file and no Study 3 number. The `hercyna` package 0.2.1 on PyPI holds the kit changes. The check of a submission pull request runs the code of the repository, so it uses these rules now.
 
 ### Fixed
 
+- **`hercyna` 0.2.1 (`kit/`):** The pack check refuses malformed packs and the slow email rule is fixed.
 - **Check of a community pack (`kit/src/hercyna/submit.py`, `kit/src/hercyna/_text.py`, `scripts/check_submission_pr.py`):** `hercyna verify` and the pull request check now refuse 48 malformed test packs that they took before. The list has duplicate JSON keys, `NaN` and `Infinity`, JSON nested more than 32 deep, a number of the wrong type, a missing or wrong `spend`, extra keys in `views.jsonl`, `metrics.jsonl`, `run.json`, `result.json` and `submission.json`, a date that is not on the calendar, a name with hidden or look-alike characters, a decider address that is not a plain `http` or `https` address and a folder that differs from an older one only by letter case. A pack that was right before is still right. `tests/test_pack_hardening_01.py` to `tests/test_pack_hardening_14.py` hold one test file per rule.
 - **Slow email rule (`kit/src/hercyna/submit.py`):** The leak rule for an email address took more than 30 seconds on 200,000 letters with no `@`. It now reads the same text in linear time and finds the same addresses.
 - **Browser fact check (`kit/js/check.mjs`, `kit/golden/edge_cases.json`):** The `replaced_wording` rule froze the page on a long pasted line. It now runs in linear time and gives the same verdicts as the Python check on spaces and word edges. The 4,773 golden verdicts are the same.
