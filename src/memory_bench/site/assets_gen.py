@@ -304,7 +304,11 @@ Open. Rerunnable. Free to try.
 
 
 def parse_changelog_entries(changelog_path: Path) -> list[dict[str, Any]]:
-    """Parse release headings, dates, and sections from CHANGELOG.md."""
+    """Parse release headings, dates, and sections from CHANGELOG.md.
+
+    A release is a second-level heading with a date, such as "## v3.1.0 (2026-12-21)". A second-level heading
+    with no date, such as "## Unreleased", is not a release: it and its lines are left out of the page and the feed.
+    """
     if not changelog_path.is_file():
         return []
     text = changelog_path.read_text(encoding="utf-8")
@@ -317,6 +321,11 @@ def parse_changelog_entries(changelog_path: Path) -> list[dict[str, Any]]:
         if m:
             cur = {"version": m.group(1), "date": m.group(2), "note": "", "sections": []}
             entries.append(cur)
+            cur_sec = None
+            continue
+        if re.match(r"^##\s", line):
+            # An undated heading closes the release above it, so its lines never join that release.
+            cur = None
             cur_sec = None
             continue
         if cur is None:

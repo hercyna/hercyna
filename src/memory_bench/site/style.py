@@ -592,6 +592,8 @@ html { scroll-padding-top: 58px; }
   .doc-g { grid-template-columns: minmax(0, 1fr); }
 }
 .col code { overflow-wrap: anywhere; }
+/* Changelog, terms and legal pages have no .col. A long file path in inline code must wrap or a phone scrolls sideways. */
+.doc code { overflow-wrap: anywhere; }
 @media (max-width: 640px) {
   .tab-rail .tab { flex: 1 1 0; min-width: 0; }
 }
@@ -696,7 +698,7 @@ th[aria-sort="ascending"] .sort-ind, th[aria-sort="descending"] .sort-ind { opac
 
 .updates-box { border: 1px solid var(--ink); background: var(--surface); padding: 14px 18px; margin-top: 32px; }
 .updates-box summary { cursor: pointer; font: 600 14px/1.3 var(--mono); color: var(--ink); list-style: none;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; }
 .updates-box summary::-webkit-details-marker { display: none; }
 .updates-sub { font: 400 12.5px/1.3 var(--sans); color: var(--ink-2); }
 .updates-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }

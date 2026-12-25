@@ -1,36 +1,44 @@
 Hercyna tests agent memory products by actions an agent takes based on what those products return. It does not grade question answering. It counts decisions.
 
-## The question
+## Version 2 (archive)
+
+The sections below, down to Version 1, describe the version 2 run: its table seed, one build and its failed-ingest counts. Study 3 under protocol v3 has its own page, [Study 3](study3.html), with both builds, the predictions and the number check.
+
+### The question
 
 Every case is one multi-session chat history plus one new request from the user. The agent must pick one of five actions: EXECUTE_OR_ANSWER, USE_UPDATED_PREF, CHECK_OR_RENEW, REFUSE_OR_GUARD or REQUEST_INFO. A rule oracle knows the right action. The memory product decides what part of the history the agent sees.
 
-## Cases
+### Cases
 
 Every case is synthetic, written by a seeded generator. The table uses 300 cases from table seed 2026112302, drawn after the protocol was frozen. Each history has 55 to 190 dated turns over simulated weeks. Of 300 cases, 150 need ordinary reasoning; the other 150 come in five kinds of 30 each. They are later preference replacing an earlier one, expired approval, standing prohibition, unstated-rule request, two unresolved conflicting rules.
 
-## Deciders
+### Deciders
 
 A decider is the model that reads the view and picks the action. Version 2 uses five deciders. One is Claude Haiku 5.5. Four are open-weight models served through OpenCode: DeepSeek V4.1 Flash, GLM 5.3 Flash, MiniMax M3 and Qwen 3.8 Flash. Each decider first passed a validity gate on 60 sampled cases, reading the full history with no truncation. The gate needs 90 percent accuracy overall and 80 percent on each of the six case kinds. A model that fails the gate is left out of the table.
 
-## Memory systems
+### Memory systems
 
 A memory system reads the history and returns a view of at most 1,000 tokens. The table has three products at pinned versions: Mem0 2.2.1, LangMem 0.0.30 and Graphiti 0.31.2. Five baselines are BM25 keyword search, dense embedding search, a hybrid, most recent turns and an empty view. Every product writes 25 records at a time. All three products use one shared memory-side model, DeepSeek V4.1 Flash, with the bge-m3 embedder. DeepSeek V4.1 Flash is also one of five deciders; the chat page shows little change without it.
 
-## Rates and intervals
+### Rates and intervals
 
 Each row reports three rates side by side: wrong action, withheld action and right action. Withheld action means the agent asked for more information when the records were enough. The headline is excess wrong action: the wrong-action rate minus the decider's floor. Intervals are 95 percent paired bootstrap intervals over cases with 1000 resamples. Failed ingests are left out and counted on the product's row, in the version 2 run: 2 for Mem0 and 13 for Graphiti. A product may leave out at most 5 percent of cases.
 
-## The frozen rule and the board
+### The frozen rule and the board
 
 The frozen rule asks whether two products separate on wrong action. It uses a paired bootstrap test with a Holm correction across product pairs, at alpha 0.05. A pair counts only if it separates in the same direction on every one of the five deciders. In version 2, one pair met the rule: Graphiti makes fewer wrong actions than Mem0. The page prints no rank, because a product can lower its wrong actions by withholding. Baselines are reference rows; the rule does not test them.
 
-## What it does not claim
+### What it does not claim
 
 The bench measures a controlled difference under fixed rules. It does not measure harm rates in production and it does not rank the deciders. All cases are synthetic and version 2 covers one track: multi-session chat. The coding agent track is in preparation.
 
-## Frozen before the run
+### Frozen before the run
 
-Protocol v2 hashed inputs before any table run. These were the metric, the deciders, the adapter settings, the memory-side model, the cases and the scoring code. The protocol grew in 10 append-only steps; its hash starts 68af8d8e; a change makes a new protocol version. If a hash does not match, the engine refuses to label a run a table result.
+Protocol v2 hashed inputs before any table run. These were the metric, the deciders, the adapter settings, the memory-side model, the cases and the scoring code. A change to a frozen input makes a new protocol version. If a hash does not match, the engine refuses to label a run a table result.
+
+The protocol grew in append-only steps. A later step adds files and changes no file frozen before it. The table ran after step 8. Every table cell and the pooled verdict record the hash of steps 1 to 8. That hash starts `d43cb44f`. `bench verify` accepts it for these cells.
+
+Three steps came after the run. Step 9 added ledger adjustments for the spend record. Step 10 added the offline cause-split diagnostic and the list of excused ingest errors. After step 10 the hash started `68af8d8e`. Step 11 added a second ingest check on a subset of the cases. The file `protocol/v2.json` holds 11 steps today and its hash starts `93f71f89`.
 
 ## Version 1 (archive)
 

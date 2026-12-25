@@ -46,6 +46,13 @@ COPY = {"method.html": "method.md", "submit.html": "submit.md", "about.html": "a
         "limits": "limits.md"}
 E = html.escape
 
+# Old pages that the portal serves at an address with no ".html" (for example /method). Their canonical link and
+# og:url name that address. The product pages and the /v2/ copies are served by file name, so they keep it.
+CLEAN_CANONICAL = {
+    f"{stem}.html": stem
+    for stem in ("coding", "chat", "method", "why", "v1", "changelog", "corrections", "terms", "legal")
+}
+
 
 # ---------------------------------------------------------------- verify hook
 
@@ -346,7 +353,7 @@ def _inject_jsonld(
             "@context": "https://schema.org", "@type": "Dataset",
             "name": "Hercyna v2 chat agent table",
             "description": _page_description(pages["chat.html"]),
-            "url": f"{base}/chat.html", "creator": author, "publisher": {"@type": "Organization", "name": "Hercyna", "url": f"{base}/"},
+            "url": f"{base}/{CLEAN_CANONICAL['chat.html']}", "creator": author, "publisher": {"@type": "Organization", "name": "Hercyna", "url": f"{base}/"},
             "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": True,
             "version": f"protocol v2 {sha8}" if sha8 else "protocol v2",
             "distribution": [
@@ -569,7 +576,8 @@ def _disclaimer_bar(root: Path | None) -> str:
     ver, points = _terms_mod.load_terms_spec(root)
     lead = re.sub(r"^[1-6]\.\s+", "", points[0]) if points else "Hercyna is an experimental research benchmark."
     return (
-        f'<div class="disc-bar" role="note" data-terms-ver="{E(ver)}">'
+        # A labelled region is a landmark, so the notice does not sit outside the page landmarks.
+        f'<div class="disc-bar" role="region" aria-label="Experimental benchmark notice" data-terms-ver="{E(ver)}">'
         f'<span><strong>Experimental benchmark:</strong> {E(lead)} Results describe fixed synthetic cases only.</span>'
         '<span class="disc-links">'
         '<a href="terms.html">Terms</a>'
@@ -1626,7 +1634,7 @@ def _page(
         "All Study 3 chat cases are synthetic." if active_v3
         else ("All v2 chat cases are synthetic." if active_v2 else "All v1 cases are synthetic.")
     )
-    rail = (f'<aside class="rail"><a class="rail-brand" href="index.html">{mark}<span><b>{BRAND}</b>'
+    rail = (f'<aside class="rail" aria-label="Site menu"><a class="rail-brand" href="index.html">{mark}<span><b>{BRAND}</b>'
             f'<small>Protocol {E(page_proto)}{hash8}</small></span></a><nav class="rail-nav" aria-label="Site">{nav}</nav>'
             f'<div class="rail-foot"><span>{synth_foot}</span>'
             f'<span>v3.0.0 · built {E(built_at[:10])}</span></div></aside>')
@@ -1651,7 +1659,10 @@ def _page(
 
     refs = asset_refs or {"head": "assets/head.js", "css": "assets/site.css", "app": "assets/app.js"}
     base = site_url.rstrip("/")
-    canon_rel = canonical_path if canonical_path is not None else ("" if current == "index.html" else current)
+    canon_rel = (
+        canonical_path if canonical_path is not None
+        else ("" if current == "index.html" else CLEAN_CANONICAL.get(current, current))
+    )
     canon_url = f"{base}/{canon_rel.lstrip('/')}" if canon_rel else f"{base}/"
     desc = description or (
         "Hercyna scores agent memory products by the decisions an agent makes from what they return. "
@@ -3152,17 +3163,24 @@ def _submit_steps_html(root: Path | None = None) -> str:
     return f'<h2>Four-step worked submission</h2><div class="step-list">{body}</div>'
 
 
-METHOD_V2_LABEL = (
-    '<div class="pending" role="note"><strong>Version 2 run</strong>'
-    '<span>The sections below, down to Version 1, describe the version 2 run: its table seed, '
-    'one build and its failed-ingest counts. Study 3 under protocol v3 has its own page, '
-    '<a href="study3.html">Study 3</a>, with both builds, the predictions and the number check.</span></div>'
-)
-
-
-def _method_prose(root: Path) -> str:
+def _method_study3_note(proto_v3: dict) -> str:
+    """The opening note of the method page while Study 3 is the current study. The hash is read from protocol/v3.json."""
+    sha8 = str(proto_v3.get("protocol_sha256") or "")[:8]
     return (
-        METHOD_V2_LABEL
+        '<div class="pending" role="note" id="study3-current"><strong>Current study: Study 3</strong>'
+        '<span>Study 3 is the current registered study. It runs under protocol v3. '
+        f'The file <code>protocol/v3.json</code> freezes it and its hash starts <code>{E(sha8)}</code>. '
+        'Study 3 keeps the design of version 2 and corrects its case generator. '
+        'Its results are on the <a href="study3.html">Study 3 page</a>. '
+        'The method text below describes version 2 and version 1. Both are archived.</span></div>'
+    )
+
+
+def _method_prose(root: Path, *, proto_v3: dict | None = None) -> str:
+    """The method page body. With `proto_v3` the page opens with the Study 3 note. The copy below it is the archive:
+    site/copy/method.md labels the version 2 run and version 1 under their own headings."""
+    return (
+        (_method_study3_note(proto_v3) if proto_v3 else "")
         + _copy_block(root, COPY["method.html"])
         + f'<section id="limits">{_copy_block(root, COPY["limits"])}</section>'
         + '<section id="licence"><h2>Licence</h2>'
@@ -3170,10 +3188,14 @@ def _method_prose(root: Path) -> str:
         'Released synthetic cases and metric pack files are licensed under CC BY 4.0 (<code>LICENSE-DATA</code>). '
         'See <a href="legal.html">Legal notice</a> and <a href="terms.html">Terms of use</a>.</p></section>'
         + '<section id="citation"><h2>Citation</h2>'
-        '<p>Release metadata lives in <code>CITATION.cff</code> (version <code>3.0.0</code>, date <code>2026-12-16</code>).</p>'
+        # The entry cites the release that holds the Study 3 results. CITATION.cff moves on with each release,
+        # so the page names no number for it.
+        '<p>The entry below cites release <code>3.0.0</code> of <code>2026-12-16</code>. The Study 3 results use that release. '
+        'The file <code>CITATION.cff</code> in the repository names the newest release.</p>'
         '<div class="code-block"><div class="code-head"><span>BibTeX</span>'
         + _copy_btn(BIBTEX_ENTRY, "Copy BibTeX")
-        + f'</div><pre><code>{E(BIBTEX_ENTRY)}</code></pre></div></section>'
+        # The block scrolls sideways on a narrow screen, so a keyboard user must be able to focus it.
+        + f'</div><pre tabindex="0" role="region" aria-label="BibTeX entry"><code>{E(BIBTEX_ENTRY)}</code></pre></div></section>'
     )
 
 
@@ -3591,8 +3613,12 @@ def _changelog_page(root: Path, *, protocol: str = "v2") -> str:
     )
 
 
-def _corrections_page(*, protocol: str = "v2") -> str:
+def _corrections_page(*, protocol: str = "v2", hashes: dict[str, str]) -> str:
+    """`hashes` maps a protocol version to the first 8 characters of the hash of its protocol file as it is today."""
     ptag = protocol if protocol in ("v1", "v2", "v3") else "v2"
+    codes = [f"<code>{E(v)} {E(hashes[v])}</code>" for v in ("v3", "v2", "v1") if hashes.get(v)]
+    hash_list = (", ".join(codes[:-1]) + ", or " + codes[-1]) if len(codes) > 2 else " or ".join(codes)
+    hash_note = f" ({hash_list})" if codes else ""
     issue_url = "https://github.com/hercyna/hercyna/issues/new?template=correction_request.md"
     return (
         f'<div class="doc" data-protocol="{ptag}">'
@@ -3603,7 +3629,7 @@ def _corrections_page(*, protocol: str = "v2") -> str:
         '<h2 id="corr-proc-h">How to request a correction or rerun</h2>'
         '<span class="sub">Applies to all benchmark results under Terms point 6.</span></div>'
         '<div class="limits-box"><ol class="terms-list">'
-        f'<li><strong>Open a request:</strong> Submit the <a href="{E(issue_url)}" rel="noopener">correction request template</a> naming the product, protocol hash (<code>v3 e6e6627c</code>, <code>v2 68af8d8e</code>, or <code>v1 99494597</code>), and affected metric or file.</li>'
+        f'<li><strong>Open a request:</strong> Submit the <a href="{E(issue_url)}" rel="noopener">correction request template</a> naming the product, protocol hash{hash_note}, and affected metric or file.</li>'
         '<li><strong>Attach verification (if submitting a rerun):</strong> Pack only text-free run artifacts verified cleanly with <code>bench verify</code>.</li>'
         '<li><strong>Response target:</strong> Maintainers aim to acknowledge correction requests within <strong>5 business days</strong> and publish a confirmed determination or updated exploratory row within <strong>15 business days</strong>.</li>'
         '<li><strong>Cache hygiene:</strong> Built HTML and pack JSON responses serve <code>max-age=300, must-revalidate</code> so verified corrections replace prior pages without stale caching.</li>'
@@ -4776,6 +4802,11 @@ def build(
     )
     submit_cmds = '<h2>Commands</h2>' + "".join(_job(c, gate_id="terms-submit") for c in SUBMIT_COMMANDS)
     v1_html = _v1_archive_page(sources, deciders, verdict, vals, proto, media, root=root)
+    # The corrections page names each protocol by the hash of its file as it is today.
+    proto_sha8 = {
+        ver: str((pdict or {}).get("protocol_sha256") or "")[:8]
+        for ver, pdict in (("v3", proto_v3), ("v2", proto_v2), ("v1", proto))
+    }
 
     common_kw = dict(
         asset_refs=asset_refs,
@@ -4846,7 +4877,7 @@ def build(
             "method.html",
             _doc(
                 "Method",
-                _method_prose(root),
+                _method_prose(root, proto_v3=method_pv3),
                 _frozen_block(root, use_v2=bool(proto_v2), use_v3=(method_tag == "v3"), decider_ids=(v3_decider_ids if method_tag == "v3" else v2_decider_ids)),
             ),
             proto,
@@ -4959,7 +4990,7 @@ def build(
         "corrections.html": _page(
             "Corrections and Right of Reply",
             "corrections.html",
-            _corrections_page(protocol=root_tag),
+            _corrections_page(protocol=root_tag, hashes=proto_sha8),
             proto,
             built_at,
             proto_v2=v2_page_pv2,
@@ -5098,7 +5129,7 @@ def build(
         v2_overrides["corrections.html"] = _page(
             "Corrections and Right of Reply",
             "corrections.html",
-            _corrections_page(protocol=v2_page_tag),
+            _corrections_page(protocol=v2_page_tag, hashes=proto_sha8),
             proto,
             built_at,
             proto_v2=v2_page_pv2,
