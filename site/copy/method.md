@@ -18,15 +18,28 @@ A decider is the model that reads the view and picks the action. Version 2 uses 
 
 ### Memory systems
 
-A memory system reads the history and returns a view of at most 1,000 tokens. The table has three products at pinned versions: Mem0 2.2.1, LangMem 0.0.30 and Graphiti 0.31.2. Five baselines are BM25 keyword search, dense embedding search, a hybrid, most recent turns and an empty view. Every product writes 25 records at a time. All three products use one shared memory-side model, DeepSeek V4.1 Flash, with the bge-m3 embedder. DeepSeek V4.1 Flash is also one of five deciders; the chat page shows little change without it.
+A memory system reads the history and returns a view of at most 1,000 tokens. The table has three products at pinned versions: Mem0 2.2.1, LangMem 0.0.30 and the tested Graphiti adapter on Graphiti 0.31.2. Five baselines are BM25 keyword search, dense embedding search, a hybrid, most recent turns and an empty view. Every product writes 25 records at a time. All three products use one shared memory-side model, DeepSeek V4.1 Flash, with the bge-m3 embedder. DeepSeek V4.1 Flash is also one of five deciders; the chat page shows little change without it.
 
 ### Rates and intervals
 
-Each row reports three rates side by side: wrong action, withheld action and right action. Withheld action means the agent asked for more information when the records were enough. The headline is excess wrong action: the wrong-action rate minus the decider's floor. Intervals are 95 percent paired bootstrap intervals over cases with 1000 resamples. Failed ingests are left out and counted on the product's row, in the version 2 run: 2 for Mem0 and 13 for Graphiti. A product may leave out at most 5 percent of cases.
+Each row reports three rates side by side: wrong action, withheld action and right action. Withheld action means the agent asked for more information when the records were enough. The headline is excess wrong action: the wrong-action rate minus the decider's floor. Intervals are 95 percent paired bootstrap intervals over cases with 1000 resamples. Failed ingests are left out and counted on the product's row, in the version 2 run: 2 for Mem0 and 13 for the tested Graphiti adapter. A product may leave out at most 5 percent of cases.
 
 ### The frozen rule and the board
 
-The frozen rule asks whether two products separate on wrong action. It uses a paired bootstrap test with a Holm correction across product pairs, at alpha 0.05. A pair counts only if it separates in the same direction on every one of the five deciders. In version 2, one pair met the rule: Graphiti makes fewer wrong actions than Mem0. The page prints no rank, because a product can lower its wrong actions by withholding. Baselines are reference rows; the rule does not test them.
+The frozen rule asks whether two products separate on wrong action. It uses a paired bootstrap test with a Holm correction across product pairs, at alpha 0.05. A pair counts only if it separates in the same direction on every one of the five deciders. In version 2, one pair met the rule: the tested Graphiti adapter made fewer wrong actions than Mem0.
+
+Read that result with all three rates. These ranges cover the five deciders in the [version 2 table](chat.html).
+
+- The tested Graphiti adapter: wrong action 4.0 to 6.6 percent, withheld action 52.9 to 54.9 percent, right action 39.5 to 41.6 percent.
+- Mem0: wrong action 9.3 to 12.8 percent, withheld action 1.7 to 3.5 percent, right action 84.5 to 87.3 percent.
+
+The lower wrong-action rate came with a much higher withheld rate. It also came with a much lower right-action rate.
+
+This is a version 2 result. Study 3 tested it again as prediction P1 and P1 failed.
+
+Study 3 did not show fewer wrong actions for the tested Graphiti adapter than for Mem0. The adapter withheld more and took fewer right actions. The [Study 3](study3.html) page has those numbers.
+
+The page prints no rank, because a product can lower its wrong actions by withholding. Baselines are reference rows. The rule does not test them.
 
 ### What it does not claim
 

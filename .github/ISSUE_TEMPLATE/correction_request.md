@@ -7,7 +7,7 @@ labels: correction
 
 ## Product and Run Identifier
 - Memory product & config (`mem0/k25`, `langmem/c25`, `graphiti/e25`, or outside slug):
-- Protocol & hash (`v2 68af8d8e` or `v1 99494597`):
+- Protocol & hash (`v3 e6e6627c`, `v2 93f71f89` or `v1 99494597`):
 - Affected page or file path:
 
 ## Requested Correction or Rerun Reason

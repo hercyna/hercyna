@@ -118,11 +118,14 @@ def test_r14_legal_pages_disclaimer_and_terms_checkbox_gates(built_r14: Path) ->
 
 
 def test_r14_updates_newsletter_and_analytics_env_gates(tmp_path: Path) -> None:
-    # 1. Default off: Email coming soon, no form, no third-party analytics script
+    # 1. Default off: no email column, no form, no third-party analytics script; the feed and the releases stay
     out_off = tmp_path / "off"
     site_build.build(REPO, out_off, built_at="2026-11-25T19:10:00+00:00", newsletter_action="", analytics_src="")
     idx_off = (out_off / "index.html").read_text(encoding="utf-8")
-    assert "Email coming soon" in idx_off
+    assert "Email coming soon" not in idx_off
+    assert "Email updates" not in idx_off
+    assert "Get updates: Atom feed or GitHub releases" in idx_off
+    assert 'class="updates-grid two"' in idx_off
     assert "<form" not in idx_off
     assert 'href="feed.xml"' in idx_off
     assert "Watch releases" in idx_off
@@ -150,6 +153,8 @@ def test_r14_updates_newsletter_and_analytics_env_gates(tmp_path: Path) -> None:
     )
     idx_on = (out_on / "index.html").read_text(encoding="utf-8")
     assert 'action="https://buttondown.com/api/emails/embed-subscribe/hercyna"' in idx_on
+    assert "Email updates" in idx_on and 'class="updates-grid"' in idx_on
+    assert "Get updates: email, Atom feed, or GitHub releases" in idx_on
     assert 'name="website"' in idx_on  # honeypot
     assert 'type="checkbox" name="consent"' in idx_on
     assert 'checked' not in re.search(r'<input[^>]*name="consent"[^>]*>', idx_on).group(0)

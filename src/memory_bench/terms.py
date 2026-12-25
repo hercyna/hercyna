@@ -14,7 +14,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-TERMS_VERSION = "2026-11-25-v1"
+TERMS_VERSION = "2026-12-24-v1"
 
 CORE_POINTS: tuple[str, ...] = (
     "1. Hercyna is an experimental research benchmark. Results are provided as is, with no warranty of any kind.",

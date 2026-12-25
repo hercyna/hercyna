@@ -711,7 +711,8 @@ th[aria-sort="ascending"] .sort-ind, th[aria-sort="descending"] .sort-ind { opac
 .consent-lbl input { margin-top: 2px; flex: none; accent-color: var(--teal); }
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
 .upd-status { font: 500 12px/1.35 var(--mono); color: var(--verdict); margin: 0; }
-@media (max-width: 820px) { .updates-grid { grid-template-columns: 1fr; } }
+.updates-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 820px) { .updates-grid, .updates-grid.two { grid-template-columns: 1fr; } }
 
 .terms-gate { border: 1px solid var(--line); background: var(--paper); padding: 12px 14px; margin: 10px 0 12px; display: grid; gap: 8px; }
 .terms-gate.terms-warn { border-color: var(--red); background: var(--verdict-soft); }

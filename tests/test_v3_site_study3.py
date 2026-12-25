@@ -353,7 +353,7 @@ def test_method_page_labels_the_version_2_run(site: Path, page: str, link: str) 
     # The seed and the failed-ingest counts sit under the version 2 label.
     label_at = text.index("describe the version 2 run")
     assert text.index("2026112302") > label_at
-    assert "in the version 2 run: 2 for Mem0 and 13 for Graphiti" in text
+    assert "in the version 2 run: 2 for Mem0 and 13 for the tested Graphiti adapter" in text
 
 
 def test_readme_points_to_the_clean_route() -> None:

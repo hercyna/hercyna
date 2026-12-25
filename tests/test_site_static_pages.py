@@ -206,7 +206,7 @@ def test_method_page_files_both_earlier_versions_under_archive_headings(site: Pa
     # Each version has its own "The question" section under its archive heading.
     assert col.count("<h3>The question</h3>") == 2
     v2_part = col[col.index("<h2>Version 2 (archive)</h2>"):col.index("<h2>Version 1 (archive)</h2>")]
-    assert "<h3>Frozen before the run</h3>" in v2_part and "in the version 2 run: 2 for Mem0 and 13 for Graphiti" in v2_part
+    assert "<h3>Frozen before the run</h3>" in v2_part and "in the version 2 run: 2 for Mem0 and 13 for the tested Graphiti adapter" in v2_part
 
 
 @needs_study3

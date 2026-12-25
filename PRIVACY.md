@@ -20,7 +20,7 @@ Scope: this notice covers the static site built from this repository and the `be
 
 ## 2. Updates and Email Subscriptions
 
-- **When email is inactive:** The updates panel shows "Email coming soon" with direct Atom (`feed.xml`) and GitHub release links.
+- **When email is inactive:** The updates panel shows direct Atom (`feed.xml`) and GitHub release links and no email form.
 - **When an external provider URL is configured:** Subscriptions post directly to the configured provider (`HERCYNA_NEWSLETTER_ACTION`), use double opt-in confirmation handled by that provider, require an explicit unchecked consent checkbox, include a hidden anti-spam honeypot field, load zero provider JavaScript on Hercyna pages, and store zero subscriber addresses on Hercyna servers or git repositories.
 
 ## 3. CLI Acceptance Storage
@@ -29,8 +29,8 @@ Running `bench` checks `~/.config/hercyna/accepted.json` (respecting `$XDG_CONFI
 
 ```json
 {
-  "terms_version": "2026-11-25-v1",
-  "accepted_date": "2026-11-25"
+  "terms_version": "2026-12-24-v1",
+  "accepted_date": "2026-12-24"
 }
 ```
 

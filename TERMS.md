@@ -1,6 +1,6 @@
 # Terms of Use
 
-Terms version: 2026-11-25-v1
+Terms version: 2026-12-24-v1
 
 Not legal advice.
 
@@ -15,7 +15,7 @@ Not legal advice.
 
 ## 1. Experimental Scope and Purpose
 
-Hercyna publishes synthetic decision-scored evaluations under frozen benchmark protocols (`protocol/v1.json` for single-session account review and `protocol/v2.json` for multi-session chat). Every number on the site traces to released text-free metric files generated on recorded model snapshots and pinned product versions under fixed view token budgets.
+Hercyna publishes synthetic decision-scored evaluations under frozen benchmark protocols (`protocol/v3.json` for Study 3, multi-session chat, with `protocol/v1.json` for single-session account review and `protocol/v2.json` for multi-session chat kept as archived protocols). Every number on the site traces to released text-free metric files generated on recorded model snapshots and pinned product versions under fixed view token budgets.
 
 Nothing in this repository or on the static results site constitutes legal advice, security certification, fitness-for-purpose assurance, procurement advice, or a prediction of production behavior.
 

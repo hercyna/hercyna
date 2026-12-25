@@ -199,7 +199,7 @@ uv run bench verify results/table/v2/chat_agent/haiku-5-5/bm25 --accept-terms
 uv run bench verdict results/table/v2/chat_agent/*/* --accept-terms
 ```
 
-- `freeze --check --protocol protocol/v2.json` confirms every frozen code, config and dataset hash matches `protocol/v2.json` (Steps 1 to 9).
+- `freeze --check --protocol protocol/v2.json` confirms every frozen code, config and dataset hash matches `protocol/v2.json` (Steps 1 to 11).
 - `bench verify` runs all seven submission and protocol checks against `protocol/v2.json` and `data/v2/chat_agent/table_cases.jsonl` (you can also pass `--protocol protocol/v2.json --cases data/v2/chat_agent/table_cases.jsonl` explicitly). Mem0 has 2 ingest-error cases and Graphiti has 13. `bench verify` reads `health.json` and reports those documented missing rows as `"ingest error, documented"` with their count while still failing any other missing row.
 - `bench verdict` pools all 40 released v2 cells and applies the frozen separation rule.
 - Protocol v2 froze a leaderboard rule, so `bench verdict` prints a `leaderboard` line for it. That line is kept as history of protocol v2. Read it as the result of a separation test and not as a rank. `CHARTER.md` Amendment 2 retires the leaderboard clause for every later protocol.

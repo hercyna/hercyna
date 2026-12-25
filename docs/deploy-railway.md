@@ -14,7 +14,7 @@ Set these build/runtime variables in the Railway service dashboard (never commit
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `HERCYNA_SITE_URL` | Yes | Canonical HTTPS origin (e.g. `https://hercyna.org`) used in canonical tags, Open Graph URLs, `sitemap.xml`, and `feed.xml`. |
-| `HERCYNA_NEWSLETTER_ACTION` | Optional | HTTPS form POST URL from your double-opt-in newsletter provider (leave empty to show "Email coming soon"). |
+| `HERCYNA_NEWSLETTER_ACTION` | Optional | HTTPS form POST URL from your double-opt-in newsletter provider (leave empty to show only the Atom feed and GitHub release links). |
 | `HERCYNA_ANALYTICS_SRC` | Optional | HTTPS URL of a cookie-free, self-hosted analytics collector script (leave empty for zero analytics). |
 
 Do not put API keys or Keychain secrets into Railway variables; none are needed to serve the static site.
@@ -45,7 +45,7 @@ curl -s -o /dev/null -w "%{http_code}\n" "$SITE/does-not-exist-check"  # expect 
 
 Confirm:
 - `Content-Security-Policy` does **not** contain `unsafe-inline` or `unsafe-eval`.
-- `favicon.ico`, `og/index.png`, `badge/graphiti.svg`, and `data/hercyna-v2-chat-68af8d8e.csv` return HTTP 200.
+- `favicon.ico`, `og/index.png`, `badge/graphiti.svg`, and `data/hercyna-v2-chat-93f71f89.csv` return HTTP 200.
 - `Cache-Control` returns `public, max-age=300, must-revalidate` on HTML and pack JSON files so corrections propagate quickly.
 
 ## 5. Rollback

@@ -227,7 +227,7 @@ def png_to_ico(png_bytes: bytes, size: int = 32) -> bytes:
     return header + entry + png_bytes
 
 
-def render_neutral_badge_svg(display_name: str, proto_label: str = "v2", sha8: str = "68af8d8e") -> str:
+def render_neutral_badge_svg(display_name: str, proto_label: str = "v2", sha8: str = "93f71f89") -> str:
     """Neutral participation badge SVG: states protocol evaluation only, never rank or score."""
     left = f"Hercyna {proto_label}"
     right = f"Evaluated - {display_name} ({sha8})"
@@ -258,7 +258,7 @@ def render_explainer_poster_svg() -> str:
         '<text x="104" y="136" font-family="Georgia, serif" font-size="44" font-weight="600" fill="#121716">'
         'How one memory view changes an agent decision</text>'
         '<text x="104" y="182" font-family="monospace" font-size="20" fill="#4b5653">'
-        '40-second walkthrough · Protocol v2 (68af8d8e) · 300 synthetic multi-session chat cases</text>'
+        '40-second walkthrough · Protocol v2 (93f71f89) · 300 synthetic multi-session chat cases</text>'
         '<g font-family="monospace" font-size="18" font-weight="600">'
         '<rect x="104" y="250" width="220" height="150" fill="#efece5" stroke="#121716"/>'
         '<text x="124" y="294" fill="#0b666d">01 HISTORY</text>'

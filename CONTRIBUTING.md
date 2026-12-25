@@ -138,7 +138,7 @@ After a run on all 300 cases, add `--cases data/v3/chat_agent/table_cases.jsonl`
 For an adapter or another code change:
 
 - Leave the packs of `bench submit pack` out of the pull request. They are for checks on your own machine.
-- Confirm `uv run bench freeze --check --protocol protocol/v2.json` passes untouched and tests pass (`uv run pytest -q`).
+- Confirm `uv run bench freeze --check --protocol protocol/v2.json` and `uv run python scripts/check_v3_freeze.py` pass untouched and tests pass (`uv run pytest -q`).
 
 For a row on the community page, send a community pack made with the kit:
 

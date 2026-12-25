@@ -1552,11 +1552,8 @@ def _updates_panel(newsletter_action: str | None) -> str:
             '</form></div>'
         )
     else:
-        email_col = (
-            '<div class="upd-col"><h3>Email updates</h3>'
-            '<p><strong>Email coming soon.</strong> External double-opt-in signups open once the mailing endpoint is set; '
-            'zero emails are stored on Hercyna (<a href="privacy.html">Privacy</a>).</p></div>'
-        )
+        # No mailing endpoint: the panel shows the feed and the releases only, with no email column.
+        email_col = ""
     feed_col = (
         '<div class="upd-col"><h3>Atom feed</h3>'
         '<p>Subscribe in any feed reader with zero accounts or scripts.</p>'
@@ -1568,11 +1565,13 @@ def _updates_panel(newsletter_action: str | None) -> str:
         '<p>Follow protocol updates, new table releases, and verified corrections on GitHub.</p>'
         '<p><a class="more" href="https://github.com/hercyna/hercyna/releases" rel="noopener">Watch releases</a></p></div>'
     )
+    title = "Get updates: email, Atom feed, or GitHub releases" if email_col else "Get updates: Atom feed or GitHub releases"
+    grid_cls = "updates-grid" if email_col else "updates-grid two"
     return (
         '<details class="updates-box" id="updates">'
-        '<summary><span>Get updates: email, Atom feed, or GitHub releases</span>'
+        f'<summary><span>{title}</span>'
         '<span class="updates-sub">Cookie-free · no third-party scripts</span></summary>'
-        f'<div class="updates-grid">{email_col}{feed_col}{gh_col}</div>'
+        f'<div class="{grid_cls}">{email_col}{feed_col}{gh_col}</div>'
         '</details>'
     )
 
@@ -5207,7 +5206,7 @@ def build(
         _write_blob("favicon.svg", icon_svg_src.read_bytes())
 
     # Open Graph / Twitter share cards (1200x630 PNG + SVG)
-    sha8 = str((proto_v2 or {}).get("protocol_sha256") or "68af8d8e")[:8]
+    sha8 = str((proto_v2 or {}).get("protocol_sha256") or "93f71f89")[:8]
     sha8_v3 = str((proto_v3 or {}).get("protocol_sha256") or "e6e6627c")[:8]
     coding_og_tag = f"PROTOCOL V3 - {sha8_v3}" if root_tag == "v3" else f"PROTOCOL V2 - {sha8}"
     og_c3 = _s3_consts(study3_bundle or {})
