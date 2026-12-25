@@ -49,3 +49,19 @@ test("golden verdicts on hand-written edge cases", () => {
     assert.deepEqual([v.facts.map((f) => f.state), v.merged], [e.states, e.merged], e.name);
   }
 });
+
+test("conflicting-rule check stays linear on 200,000-char single lines", () => {
+  const rep = (unit, n, prefix = "") => (prefix + unit.repeat(Math.ceil((n - prefix.length) / unit.length))).slice(0, n);
+  const cases = [
+    rep("turn_010 2026-03-01 note: plan was to check purchase_approval queue, ", 200_000),
+    rep("was to ", 200_000, "purchase_approval "),
+    rep("previously ", 200_000, "purchase_approval ")
+  ];
+  for (const text of cases) {
+    const t0 = performance.now();
+    const res = rules.check("cv3tabl1296280266-0025", text);
+    const ms = performance.now() - t0;
+    assert.equal(res.merged, false);
+    assert.ok(ms < 300, `expected < 300ms, got ${ms.toFixed(1)}ms`);
+  }
+});

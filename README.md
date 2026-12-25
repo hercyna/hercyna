@@ -23,7 +23,7 @@ First-time `bench` CLI runs display this notice and ask you to type `accept` onc
 
 ## Install
 
-You need Python 3.12 and [uv](https://docs.astral.sh/uv/).
+You need Python 3.12 and [uv](https://docs.astral.sh/uv/). After installing `uv` on Linux or macOS, open a new shell or run `source "$HOME/.local/bin/env"` so `uv` and `uvx` are on your `PATH`.
 
 ```bash
 git clone https://github.com/hercyna/hercyna
@@ -41,14 +41,19 @@ This runs 20 cases with the rule oracle as the decider. It needs no key, costs n
 
 ## Check, run and submit your own memory store
 
-The `hercyna` kit is a small package with no dependency. Its source is in `kit/`. A store is one file with two methods. The kit takes it from a first look to a row on the community page.
+The `hercyna` kit is a small package with no dependency. It needs `uv` and Python 3.10 or newer with no repository clone required (if your default Python is older than 3.10, pass `uvx --python 3.12 hercyna ...`). Its source is in `kit/`. A store is one file with two methods. The kit takes it from a first look to a row on the community page.
 
 ```bash
 uvx hercyna init my_store
 uvx hercyna check my_store.py
-uvx hercyna run my_store.py --decider my_decider.json
+uvx hercyna run my_store.py --decider my_decider.json          # first run writes my_decider.json and exits 2
+# Edit my_decider.json to set base_url, model and price (for example {"input_per_m": 0, "output_per_m": 0} for a local model)
+uvx hercyna run my_store.py --decider my_decider.json --dry-run
+# After a finished paid run (see kit/README.md), pack it for submission:
 uvx hercyna submit runs/my_store-haiku-5-5 --product "My Store" --product-version 1.4.0 --submitter "Your Name" --attempts 1 --accept-data-license
 ```
+
+`uvx` runs `hercyna` without installing a `hercyna` command on your `PATH`. Prefix any `hercyna ...` hints printed by the tool (such as `hercyna check my_store.py`) with `uvx`, or install it once with `uv tool install hercyna`.
 
 | Command | What it does | What it needs |
 | --- | --- | --- |
@@ -72,7 +77,7 @@ Every Study 3 derived file, paper ledger value (`values_v3.tex`, `claims_v3.csv`
 # Verify the 4 core Study 3 derived JSON files (4/4 MATCH in both private and public checkouts)
 bash paper_rebuild/rebuild.sh
 
-# Full Study 3 verification (13/13 MATCH in full checkout; 11/11 MATCH + 2/2 committed SHA-256 checks + freeze check in public export)
+# Full Study 3 verification (13/13 MATCH in full checkout; 11 MATCH + 2 SKIP committed SHA-256 checks + 0 MISMATCH + freeze check in public export)
 bash paper_rebuild/rebuild.sh --all
 
 # Public-subset protocol v3 SHA-256 freeze check
@@ -85,7 +90,7 @@ uv run python scripts/run_v3_predictions_d4.py --build2-root results/v3/build2 -
 cmp /tmp/hercyna-build2.json results/v3/build2_scored/predictions.json
 ```
 
-The two scoring runs take a few minutes each. `cmp` prints nothing when the files are identical. `bench verify` checks submission packs, so it does not apply to the Study 3 cell folders.
+Expect `rebuild.sh` to take ~2 to 3 minutes, `rebuild.sh --all` ~10 minutes and each prediction scoring script (`d2` and `d4`) ~7 minutes, with long stretches of silent bootstrap resampling before lines print. In a public export, the two committed SHA-256 checks print lines starting with `SKIP` (meaning the private cache or raw log is omitted and the committed digest matched `study3-bundle.json`). `cmp` prints nothing when the files are identical. `bench verify` checks submission packs, so it does not apply to the Study 3 cell folders.
 
 See [paper_rebuild/README.md](paper_rebuild/README.md) and [docs/freeze.md](docs/freeze.md) for details on each script. In a full checkout with private sqlite caches and raw add-on call logs, `bash paper_rebuild/rebuild.sh --all` regenerates and byte-matches all `13` targets from scratch. In a stripped public export created with `--include-views` (which ships the `8` canonical `_shared_views` files under `LICENSE-DATA` while excluding private caches and raw add-on `calls.jsonl`), `bash paper_rebuild/rebuild.sh --all` rebuilds and byte-matches the `11` public targets (`paper-values-build1.json`, `pipeline-counts-build1.json`, `addon_b_scored.json`, `addon_c2_gated.json`, `stage2-held3-build2.json`, `stage2-diagnosis-provenance.json`, `posthoc-p3-slots.json`, `ledger_out/values_v3_posthoc.tex`, `ledger_out/values_v3.tex`, `ledger_out/claims_v3.csv` and `study3-bundle.json`), verifies the committed SHA-256 digests of `stage2-telemetry.json` and `stage2-addons-spend.json` against `study3-bundle.json` and runs `scripts/check_v3_freeze.py`. If a public export omits `_shared_views` (exported without `--include-views`), `pipeline-counts-build1.json` and `stage2-diagnosis-provenance.json` likewise verify their committed SHA-256 digests cleanly.
 
@@ -254,7 +259,7 @@ UV_PROJECT_ENVIRONMENT=.venv-graphiti uv sync --extra graphiti
 
 Graphiti requires FalkorDB 6.0.2 listening on host port `6390` (configured via `FALKORDB_HOST=127.0.0.1` and `FALKORDB_PORT=6390` in the adapter): `docker run -d --name bench-falkordb -p 127.0.0.1:6390:6379 falkordb/falkordb:6.0.2`.
 
-2. To score your own store, create one file, `adapters/my_store/adapter.py`, in the root of your clone. Use your own name in place of `my_store`. Run `bench` from that root and it finds the adapter by name. You need to edit no file in `src/`, `configs/` or `protocol/`. `CONTRIBUTING.md` has a full working example and `docs/adapter-guide.md` has the rules. The Mem0, LangMem and Graphiti adapters in `src/memory_bench/adapters/` show how a product that calls a model is wired.
+2. To score your own store, create one file, `adapters/my_store/adapter.py`, in the root of your clone. Use your own name in place of `my_store`. Run `bench` from that root and it finds the adapter by name. If `adapters/my_store/adapter.py` is missing (or you run from another directory), step 3 raises `ValueError: unknown adapter 'my_store'`. To try step 3 before you write an adapter, pass a built-in name such as `--adapters bm25`. You need to edit no file in `src/`, `configs/` or `protocol/`. `CONTRIBUTING.md` has a full working example and `docs/adapter-guide.md` has the rules. The Mem0, LangMem and Graphiti adapters in `src/memory_bench/adapters/` show how a product that calls a model is wired.
 3. Run the free smoke test, then print its table:
 
 ```bash

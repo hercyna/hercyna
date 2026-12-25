@@ -6,12 +6,14 @@ An agent acts on what its memory returns. If the store drops an expiry date or m
 
 ## Start
 
+Install [uv](https://docs.astral.sh/uv/) with Python 3.10 or newer. After a fresh `uv` install on Linux or macOS, open a new shell or run `source "$HOME/.local/bin/env"` first. If your default Python is older than 3.10, pass `uvx --python 3.12` before `hercyna`.
+
 ```bash
 uvx hercyna init my_store
 uvx hercyna check my_store.py
 ```
 
-The first command writes a small store that works as it is. Replace its two method bodies with calls to your own store.
+The first command writes `my_store.py` in the current folder and works as it is. The store name must use only lowercase letters, digits and `_` (no `/` path or `-`). Replace its two method bodies with calls to your own store. Because `uvx` does not add `hercyna` to your `PATH`, prefix any printed hints such as `hercyna check my_store.py` with `uvx` (or run `uv tool install hercyna` once to use bare `hercyna`).
 
 From a clone of the repository the same two commands are `uvx --from ./kit hercyna init my_store` and `uvx --from ./kit hercyna check my_store.py`.
 
@@ -72,7 +74,7 @@ The second command exits with 1 when a count is worse than the baseline. The JSO
 uvx hercyna run my_store.py --decider my_decider.json
 ```
 
-The first time, the command writes `my_decider.json` for you to fill in. It holds four things.
+The first time, the command writes `my_decider.json` for you to fill in and exits with status 2. Before running `--dry-run` or a paid run, replace the placeholder `base_url`, `model` and `price` (for example `{"input_per_m": 0, "output_per_m": 0}` for a local model). The file holds four things.
 
 - The address of an endpoint that speaks the OpenAI chat format.
 - The model.
@@ -82,14 +84,17 @@ The first time, the command writes `my_decider.json` for you to fill in. It hold
 The key itself is never written to a file and never printed.
 
 ```bash
-export HERCYNA_API_KEY=your-key
+# Check the plan and cost guess first (needs no API key, calls nothing and writes nothing)
 uvx hercyna run my_store.py --decider my_decider.json --dry-run
+
+# Then set your key and run under a spend cap above the dry-run estimate
+export HERCYNA_API_KEY=your-key
 uvx hercyna run my_store.py --decider my_decider.json --cap 1.00
 ```
 
-- `--dry-run` prints the plan and a first cost guess. It calls nothing and writes nothing.
-- `--cap` is in US dollars. The default is 1.00. Before a call is sent it is counted at the most it can cost: its text by the token rule of the benchmark and its reply at `max_tokens`. The run stops before a call that could pass the cap, so it can stop under it by the size of the calls in flight. Keep `max_tokens` in the decider file. Without it the reply has no sure upper size.
-- Run the same command again to finish a stopped run. Each finished decision is stored in the run folder and is not paid twice.
+- `--dry-run` prints the plan and a first cost guess once `base_url`, `model` and `price` are set. It needs no API key, calls nothing and writes nothing.
+- `--cap` is in US dollars. The default is 1.00. Raise `--cap` if the `--dry-run` estimate or thinking tokens exceed 1.00, because `hercyna submit` rejects a partial run stopped at the cap. Before a call is sent it is counted at the most it can cost: its text by the token rule of the benchmark and its reply at `max_tokens`. The run stops before a call that could pass the cap, so it can stop under it by the size of the calls in flight. Keep `max_tokens` in the decider file. Without it the reply has no sure upper size.
+- Run the same command again (with a higher `--cap` if it stopped at the cap) to finish a stopped run. Each finished decision is stored in the run folder and is not paid twice.
 - The command ends with 0 when the run is whole, with 3 at the cap and with 4 when the endpoint stops answering.
 - Start small with `--kind H2 --n 5`.
 
@@ -127,7 +132,7 @@ After drift, do not read your row against the rows from the release. Run with `-
 - The cases are synthetic and public. Do not tune to them.
 - Before you publish a number, read the [reporting checklist](https://github.com/hercyna/hercyna/blob/main/REPORTING_CHECKLIST.md).
 
-The prompt, the parser and the scoring rule are copies of the frozen Study 3 ones. A test holds each copy equal to its source.
+The prompt, the parser and the scoring rule are copies of the frozen Study 3 ones. A test holds each copy equal to its source. From a clone of the repository after `uv sync`, run:
 
 ```bash
 uv run pytest -q tests/test_kit_run.py
@@ -192,6 +197,8 @@ A pack that fails one of the two keeps the label Self-reported and carries a fla
 - Every row says "public cases, may be tuned", because the cases are public.
 - Every row shows its label, its flags and the number of attempts.
 
+From a clone of the repository after `uv sync`, you can run the submission tests locally:
+
 ```bash
 uv run pytest -q tests/test_kit_submit.py tests/test_submission_pr.py
 ```
@@ -211,7 +218,7 @@ I compared the check with 25,689 stored decisions of Study 3. When it said the f
 
 ## How it stays equal in two places
 
-The rules are data, in `src/hercyna/data/facts_v3.json`. `src/hercyna/check.py` and `js/check.mjs` read the same file. `golden/` holds 4,773 verdicts on Study 3 views that both must give.
+The rules are data, in `src/hercyna/data/facts_v3.json`. `src/hercyna/check.py` and `js/check.mjs` read the same file. `golden/` holds 4,773 verdicts on Study 3 views that both must give. From a clone of the repository after `uv sync`, run:
 
 ```bash
 uv run pytest -q tests/test_kit_check.py

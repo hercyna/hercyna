@@ -23,15 +23,16 @@ import json
 import re
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "kit" / "src"))
 
-from hercyna.submit import EXIT_REFUSED, FILES, MAX_BYTES, _slug  # noqa: E402
+from hercyna.submit import EXIT_REFUSED, FILES, MAX_BYTES, _check_depth, _is_name, _no_const, _no_dups, _slug  # noqa: E402
 
 NAMES = ("submission.json", *FILES)
-PACK = re.compile(r"submissions/([a-z0-9][a-z0-9-]{0,63})/(\d{4}-\d{2}-\d{2}-[a-z0-9][a-z0-9-]{0,63})/([a-z]+\.jsonl?)")
+PACK = re.compile(r"submissions/([a-z0-9][a-z0-9-]{0,63})/([0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9][a-z0-9-]{0,63})/([a-z]+\.jsonl?)")
 SHA = re.compile(r"[0-9a-f]{40,64}")
 PLAIN_FILE = "100644"
 
@@ -67,7 +68,11 @@ def take(repo: Path, base: str, head: str, out: Path) -> str:
     if len(folders) != 1 or names != set(NAMES):
         raise Refused("the pull request must add one pack folder with its five files")
     folder = next(iter(folders))
-    if git(repo, "ls-tree", base, "--", f"submissions/{folder}").strip():
+    norm_folder = unicodedata.normalize("NFC", folder).lower()
+    existing = git(repo, "ls-tree", "-r", "--name-only", "-z", base, "--", "submissions").decode("utf-8", "replace").split("\0")
+    if git(repo, "ls-tree", base, "--", f"submissions/{folder}").strip() or any(
+            len(parts := p.split("/")) >= 3 and unicodedata.normalize("NFC", f"{parts[1]}/{parts[2]}").lower() == norm_folder
+            for p in existing):
         raise Refused("the pack folder is already in the base branch")
 
     out.mkdir(parents=True, exist_ok=False)
@@ -82,7 +87,11 @@ def take(repo: Path, base: str, head: str, out: Path) -> str:
 
     # The folder says what the pack says, so two packs of one product sit side by side.
     try:
-        sub = json.loads((out / "submission.json").read_text(encoding="utf-8"))
+        sub = json.loads((out / "submission.json").read_text(encoding="utf-8"),
+                         object_pairs_hook=_no_dups, parse_constant=_no_const)
+        _check_depth(sub)
+        if not isinstance(sub, dict) or not _is_name(sub.get("product")) or not _is_name(sub["decider"].get("id")):
+            raise ValueError("bad name")
         named = f"{_slug(sub['product'])}/{sub['packed']}-{_slug(sub['decider']['id'])}"
     except (ValueError, KeyError, TypeError, AttributeError, RecursionError):
         raise Refused("submission.json does not have the form of a pack") from None

@@ -16,7 +16,7 @@ You can pass a custom repository path with `--repo-root`:
 bash paper_rebuild/rebuild.sh --repo-root /path/to/repo
 ```
 
-The script regenerates all four core JSON files into a temporary folder and compares each file by SHA-256 against the committed copy in `paper_rebuild/derived/`. It prints `MATCH` or `DIFF` for each output.
+The script regenerates all four core JSON files into a temporary folder and compares each file by SHA-256 against the committed copy in `paper_rebuild/derived/`. It prints `MATCH` or `DIFF` for each output and takes ~2 to 3 minutes (mostly silent while running bootstrap resamples).
 
 To verify the full Study 3 pipeline (all four core JSON files, the four extended analysis JSON files, the post hoc files `posthoc-p3-slots.json` and `values_v3_posthoc.tex`, the ledger files `values_v3.tex` and `claims_v3.csv`, `study3-bundle.json` and `scripts/check_v3_freeze.py`), run:
 
@@ -24,7 +24,7 @@ To verify the full Study 3 pipeline (all four core JSON files, the four extended
 bash paper_rebuild/rebuild.sh --all
 ```
 
-In a full checkout with private caches and raw addon call logs (`results/v3/cache/proxy_graphiti_b1.sqlite`, `results/v3/addons/addon_a/*/qa_metrics.jsonl` and `results/v3/addons/addon_b/*/calls.jsonl`), `--all` (`verify-v3`) regenerates and byte-matches all 13 targets from scratch. In a stripped public export where those private logs are omitted by `scripts/export_public.py`, `--all` rebuilds and byte-matches the 11 public targets (`paper-values-build1.json`, `pipeline-counts-build1.json`, `addon_b_scored.json`, `addon_c2_gated.json`, `stage2-held3-build2.json`, `stage2-diagnosis-provenance.json`, `posthoc-p3-slots.json`, `ledger_out/values_v3_posthoc.tex`, `ledger_out/values_v3.tex`, `ledger_out/claims_v3.csv` and `study3-bundle.json`), verifies the committed SHA-256 digests of `stage2-telemetry.json` and `stage2-addons-spend.json` against `study3-bundle.json` and runs `scripts/check_v3_freeze.py`. Missing `ledger_out/values_v3.tex` or `ledger_out/claims_v3.csv` fails with a non-zero exit code.
+Expect `rebuild.sh --all` to take ~10 minutes, with long silent stretches while running bootstrap resamples. In a full checkout with private caches and raw addon call logs (`results/v3/cache/proxy_graphiti_b1.sqlite`, `results/v3/addons/addon_a/*/qa_metrics.jsonl` and `results/v3/addons/addon_b/*/calls.jsonl`), `--all` (`verify-v3`) regenerates and byte-matches all 13 targets from scratch. In a stripped public export where those private logs are omitted by `scripts/export_public.py`, `--all` prints `11` `MATCH` lines for the rebuilt public targets (`paper-values-build1.json`, `pipeline-counts-build1.json`, `addon_b_scored.json`, `addon_c2_gated.json`, `stage2-held3-build2.json`, `stage2-diagnosis-provenance.json`, `posthoc-p3-slots.json`, `ledger_out/values_v3_posthoc.tex`, `ledger_out/values_v3.tex`, `ledger_out/claims_v3.csv` and `study3-bundle.json`), prints `2` `SKIP` lines while verifying the committed SHA-256 digests of `stage2-telemetry.json` and `stage2-addons-spend.json` against `study3-bundle.json` and runs `scripts/check_v3_freeze.py` (`0` `MISMATCH`). Missing `ledger_out/values_v3.tex` or `ledger_out/claims_v3.csv` fails with a non-zero exit code.
 
 The comparison is a plain byte match. The scripts write their stored path fields as repo-relative paths, or as `<repo root>`, so the same bytes come out in the private repo and in the public release.
 

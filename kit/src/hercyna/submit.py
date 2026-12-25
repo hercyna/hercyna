@@ -32,6 +32,7 @@ from typing import Any, Mapping, Sequence
 from urllib.parse import urlsplit
 
 from . import __version__
+from ._text import is_clean_unicode, nfkc_casefold
 from .check import BUDGET, LOST, Rules, baseline_view, cut, tokens
 from .contract import StoreError
 from .decider import ACTIONS, ASK, PARSE_ERROR
@@ -42,6 +43,7 @@ SUBMISSION, VERDICT, COMMUNITY = "hercyna.submission/1", "hercyna.verdict/1", "h
 DRAW, REPRODUCTION = "hercyna.draw/1", "hercyna.reproduction/1"
 FILES = ("run.json", "metrics.jsonl", "views.jsonl", "result.json")
 MAX_BYTES = 8_000_000
+MAX_DEPTH = 32
 EXIT_REFUSED = 5
 DATA_LICENSE = "CC-BY-4.0"
 PUBLIC_CASES = "public cases, may be tuned"
@@ -79,14 +81,23 @@ LEAK_RULES = {
     "windows-path": re.compile(r"[A-Za-z]:\\Users\\"),
     "key-github": re.compile(r"gh[pousr]_[A-Za-z0-9]{30,}"),
     "bearer-token": re.compile(r"Bearer\s+[A-Za-z0-9._\-]{20,}"),
-    "email": re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)+"),
+    "email": re.compile(r"[A-Za-z0-9._%+\-]@[A-Za-z0-9\-]+\.[A-Za-z0-9\-]"),
 }
 
-_NAME = re.compile(r"[^\x00-\x1f\x7f<>`]{1,80}")
+_NAME = re.compile(r"[^\x00-\x1f\x7f-\x9f<>`\u0300-\u036f\u1ab0-\u1aff\u1dc0-\u1dff\u200e\u200f\u2028-\u202e\u2066-\u2069\u20d0-\u20ff\ufe20-\ufe2f\uff00-\uffef]{1,80}")
 _VERSION = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+\-]{0,39}")
 _SOURCE = re.compile(r"https://[A-Za-z0-9.\-]+(?:/[A-Za-z0-9._~/\-]*)?")
 _HEX = re.compile(r"[0-9a-f]{64}")
-_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+_SUB_KEYS = frozenset({
+    "schema", "hercyna", "packed", "cases", "product", "product_version", "config", "store",
+    "submitter", "organisation", "adapter_source", "attempts", "data_license", "decider", "floor", "files",
+})
+_RUN_KEYS = frozenset({
+    "schema", "hercyna", "store", "store_sha256", "decider", "floor", "floor_sha256",
+    "cases_sha256", "rules_sha256", "cases", "repeats", "budget",
+})
+_DECIDER_KEYS = frozenset({"id", "model", "endpoint", "params", "key_from"})
 
 
 class Refused(Exception):
@@ -217,9 +228,45 @@ def _file(folder: Path, name: str) -> bytes:
     return path.read_bytes()
 
 
+def _no_dups(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    obj: dict[str, Any] = {}
+    for k, v in pairs:
+        if k in obj:
+            raise ValueError("duplicate key")
+        obj[k] = v
+    return obj
+
+
+def _no_const(token: str) -> Any:
+    raise ValueError(f"non-finite number {token}")
+
+
+def _check_depth(obj: Any, limit: int = MAX_DEPTH) -> None:
+    stack: list[tuple[Any, int]] = [(obj, 1)]
+    while stack:
+        cur, depth = stack.pop()
+        if depth > limit:
+            raise ValueError("nesting too deep")
+        if isinstance(cur, dict):
+            stack.extend((v, depth + 1) for v in cur.values() if isinstance(v, (dict, list)))
+        elif isinstance(cur, list):
+            stack.extend((v, depth + 1) for v in cur if isinstance(v, (dict, list)))
+
+
+def _exact(a: Any, b: Any) -> bool:
+    if type(a) is not type(b):
+        return False
+    if isinstance(a, dict):
+        return len(a) == len(b) and all(k in b and _exact(v, b[k]) for k, v in a.items())
+    if isinstance(a, list):
+        return len(a) == len(b) and all(_exact(x, y) for x, y in zip(a, b))
+    return a == b
+
+
 def _json(raw: bytes, name: str) -> dict[str, Any]:
     try:
-        obj = json.loads(raw.decode("utf-8"))
+        obj = json.loads(raw.decode("utf-8"), object_pairs_hook=_no_dups, parse_constant=_no_const)
+        _check_depth(obj)
     except (UnicodeDecodeError, ValueError, RecursionError):
         obj = None
     if not isinstance(obj, dict):
@@ -229,7 +276,10 @@ def _json(raw: bytes, name: str) -> dict[str, Any]:
 
 def _jsonl(raw: bytes, name: str) -> list[dict[str, Any]]:
     try:
-        rows = [json.loads(line) for line in raw.decode("utf-8").split("\n") if line.strip()]
+        rows = [json.loads(line, object_pairs_hook=_no_dups, parse_constant=_no_const)
+                for line in raw.decode("utf-8").split("\n") if line.strip()]
+        for r in rows:
+            _check_depth(r)
     except (UnicodeDecodeError, ValueError, RecursionError):
         rows = [None]
     if not rows or not all(isinstance(r, dict) for r in rows):
@@ -242,13 +292,34 @@ def pack_sha256(folder: Path) -> str:
     return _sha("\n".join(f"{name} {_sha(_file(folder, name))}" for name in FILES).encode())
 
 
+def _is_name(value: Any) -> bool:
+    return isinstance(value, str) and bool(_NAME.fullmatch(value)) and value == value.strip() and is_clean_unicode(value)
+
+
+def _valid_endpoint(endpoint: Any) -> bool:
+    if not isinstance(endpoint, str) or not endpoint or len(endpoint) > 200 or endpoint != endpoint.strip():
+        return False
+    if any(ch.isspace() or ch in "<>`\"'" for ch in endpoint) or not is_clean_unicode(endpoint):
+        return False
+    try:
+        u = urlsplit(endpoint)
+        port = u.port
+    except ValueError:
+        return False
+    if u.scheme not in ("http", "https") or not endpoint.startswith(f"{u.scheme}://"):
+        return False
+    if not u.hostname or u.username is not None or u.password is not None or u.query or u.fragment:
+        return False
+    return port is None or 1 <= port <= 65535
+
+
 def _who(sub: Mapping[str, Any]) -> None:
     """The fields a person fills in. They are shown on a public page, so their form is checked."""
     def text(key: str, pattern: re.Pattern[str], needed: bool) -> None:
         value = sub.get(key)
         if value is None and not needed:
             return
-        if not isinstance(value, str) or not pattern.fullmatch(value) or value != value.strip():
+        if not isinstance(value, str) or not pattern.fullmatch(value) or value != value.strip() or not is_clean_unicode(value):
             raise Refused(f"submission: {key} is missing or has a form that cannot be shown")
 
     text("product", _NAME, True)
@@ -267,6 +338,10 @@ def _who(sub: Mapping[str, Any]) -> None:
         raise Refused(f"submission: data_license must be {DATA_LICENSE}. The views are released under it")
     if not isinstance(sub.get("packed"), str) or not _DATE.fullmatch(sub["packed"]):
         raise Refused("submission: packed needs a date as YYYY-MM-DD")
+    try:
+        datetime.date.fromisoformat(sub["packed"])
+    except ValueError:
+        raise Refused("submission: packed needs a valid date as YYYY-MM-DD") from None
 
 
 def verify(folder: str | Path) -> dict[str, Any]:
@@ -301,32 +376,58 @@ def _verify(folder: Path) -> dict[str, Any]:
             raise Refused(f"files: {name} trips the leak rule {hits[0]}")
 
     # 2. The submission.
-    if sub.get("schema") != SUBMISSION:
+    if sub.get("schema") != SUBMISSION or not set(sub) <= _SUB_KEYS:
         raise Refused("submission: submission.json was not written by hercyna submit")
+    if sub.get("cases") != PUBLIC_CASES:
+        raise Refused(f"submission: cases must be {PUBLIC_CASES}")
+    if not isinstance(sub.get("hercyna"), str) or not _VERSION.fullmatch(sub["hercyna"]):
+        raise Refused("submission: hercyna version is missing or has a form that cannot be shown")
     _who(sub)
     listed = sub.get("files")
     if not isinstance(listed, dict) or {n: listed.get(n) for n in FILES} != {n: _sha(raw[n]) for n in FILES} or len(listed) != len(FILES):
         raise Refused("submission: a file does not have the sha256 that submission.json names")
 
     # 3. The plan. Released cases only, all of them, three repeats.
-    if plan.get("schema") != RUN_SCHEMA:
+    if plan.get("schema") != RUN_SCHEMA or not set(plan) <= _RUN_KEYS:
         raise Refused("plan: run.json was not written by hercyna run")
+    if not isinstance(plan.get("hercyna"), str) or not _VERSION.fullmatch(plan["hercyna"]):
+        raise Refused("plan: run.json hercyna version is missing or has a form that cannot be shown")
+    if not isinstance(plan.get("store_sha256"), str) or not _HEX.fullmatch(plan["store_sha256"]):
+        raise Refused("plan: store_sha256 must be a sha256 hex digest")
     if (plan.get("cases_sha256"), plan.get("rules_sha256"), plan.get("floor_sha256")) != (hashes["cases_sha256"], hashes["rules_sha256"], floor_sha):
         raise Refused(f"plan: the run used other cases, rules or released rows than hercyna {__version__} holds")
-    if plan.get("cases") != [c["id"] for c in cases] or plan.get("repeats") != 3 or plan.get("budget") != BUDGET:
+    if (plan.get("cases") != [c["id"] for c in cases] or type(plan.get("repeats")) is not int
+            or plan.get("repeats") != 3 or type(plan.get("budget")) is not int or plan.get("budget") != BUDGET):
         raise Refused(f"plan: a pack holds all {len(cases)} cases, three repeats and the {BUDGET:,}-token budget")
     if plan.get("floor") not in ("own", "release"):
         raise Refused("plan: floor must be own or release")
     decider = plan.get("decider")
-    if not isinstance(decider, dict) or not all(isinstance(decider.get(k), str) and decider[k] for k in ("id", "model", "endpoint")):
+    if (not isinstance(decider, dict) or not set(decider) <= _DECIDER_KEYS
+            or not all(isinstance(decider.get(k), str) and decider[k] for k in ("id", "model", "endpoint"))
+            or decider.get("key_from") not in ("env", None)):
         raise Refused("plan: run.json names no decider")
-    if "mock" in decider["id"].lower() or "mock" in decider["model"].lower():
+    if not all(_is_name(decider[k]) for k in ("id", "model")):
+        raise Refused("plan: decider id or model has a form that cannot be shown")
+    if not _valid_endpoint(decider["endpoint"]):
+        raise Refused("plan: decider endpoint must be an http or https URL")
+    params = decider.get("params")
+    if params is not None:
+        if not isinstance(params, dict) or not set(params) <= {"temperature", "max_tokens"}:
+            raise Refused("plan: decider params has a value that is not valid")
+        temp, mt = params.get("temperature"), params.get("max_tokens")
+        if temp is not None and (type(temp) not in (int, float) or not 0 <= temp <= 2):
+            raise Refused("plan: decider params has a value that is not valid")
+        if mt is not None and (type(mt) is not int or mt < 1):
+            raise Refused("plan: decider params has a value that is not valid")
+    if "mock" in nfkc_casefold(decider["id"]) or "mock" in nfkc_casefold(decider["model"]):
         raise Refused("mock: the decider is a mock. A mock run checks the wiring and is not a result")
     own = plan["floor"] == "own"
     if not own and decider["id"] not in floor["deciders"]:
         raise Refused("plan: the decider is not a Study 3 decider, so the release has no floor for it")
     if sub.get("decider") != {"id": decider["id"], "model": decider["model"]} or sub.get("floor") != plan["floor"]:
         raise Refused("submission: the decider or the floor differs from run.json")
+    if sub.get("store") != plan.get("store"):
+        raise Refused("submission: the store differs from run.json")
 
     # 4. The decisions. One line for each decision of the plan, and no other line.
     tasks = _tasks(plan, floor)
@@ -334,8 +435,11 @@ def _verify(folder: Path) -> dict[str, Any]:
     actions: dict[tuple, str] = {}
     view_sha: dict[tuple[str, str], str] = {}
     for r in rows:
+        if set(r) != {"kind", "system", "case", "repeat", "action", "view_sha256"}:
+            raise Refused("decisions: a line of metrics.jsonl holds a field that a pack may not hold")
         key = (r["kind"], r["system"], r["case"], r["repeat"])
-        if key in actions or r["action"] not in (*ACTIONS, PARSE_ERROR) or not isinstance(r.get("view_sha256"), str):
+        if (key in actions or type(r["repeat"]) is not int or r["action"] not in (*ACTIONS, PARSE_ERROR)
+                or not isinstance(r.get("view_sha256"), str)):
             raise Refused("decisions: metrics.jsonl holds a line twice or a line with no known action")
         actions[key] = r["action"]
         if view_sha.setdefault((r["system"], r["case"]), r["view_sha256"]) != r["view_sha256"]:
@@ -350,8 +454,19 @@ def _verify(folder: Path) -> dict[str, Any]:
 
     # 5. The counts, counted again.
     again = recount(plan, actions, floor, cases)
-    if any(result.get(k) != v for k, v in again.items()) or any(result.get(k) != plan[k] for k in plan):
+    if (not set(result) <= set(plan) | set(again) | {"store_failed", "spend"}
+            or any(not _exact(result.get(k), v) for k, v in again.items())
+            or any(not _exact(result.get(k), plan[k]) for k in plan)):
         raise Refused("counts: result.json does not hold the counts that the decisions give")
+    spend = result.get("spend")
+    spend_keys = {"usd", "decisions", "input_tokens", "output_tokens", "estimated", "paid_without_decision", "cap_usd"}
+    if (not isinstance(spend, dict) or set(spend) != spend_keys
+            or type(spend["usd"]) not in (int, float) or spend["usd"] < 0
+            or type(spend["cap_usd"]) not in (int, float) or spend["cap_usd"] <= 0
+            or type(spend["decisions"]) is not int or spend["decisions"] != len(tasks)
+            or any(type(spend[k]) is not int or spend[k] < 0 for k in ("input_tokens", "output_tokens", "estimated", "paid_without_decision"))
+            or spend["estimated"] > spend["decisions"] + spend["paid_without_decision"]):
+        raise Refused("counts: result.json spend is missing or has invalid numbers")
     if own and not again["gate"]["passes"]:
         raise Refused("gate: the decider did not read the full history right often enough, so the rates are not valid")
     if not own and again["floor_check"]["drift"]:
@@ -362,18 +477,22 @@ def _verify(folder: Path) -> dict[str, Any]:
     views: dict[str, str] = {}
     failed: list[str] = []
     for v in lines:
+        if not set(v) <= {"case", "sha256", "tokens", "text", "failed"}:
+            raise Refused("views: a line of views.jsonl holds a field that a pack may not hold")
         cid, text = v["case"], v["text"]
         if cid in views or cid not in by_id or not isinstance(text, str):
             raise Refused("views: views.jsonl must hold one line for each case and no other line")
         if _sha(text.encode()) != v.get("sha256") or v["sha256"] != view_sha.get((STORE, cid)):
             raise Refused("views: a view does not have the sha256 that its line and its decisions name")
-        if cut(text) != text or v.get("tokens") != tokens(len(text)) or tokens(len(text)) > BUDGET:
+        if cut(text) != text or type(v.get("tokens")) is not int or v.get("tokens") != tokens(len(text)) or tokens(len(text)) > BUDGET:
             raise Refused(f"views: a view is not cut to the {BUDGET:,}-token budget by the shared token rule")
         hits = leak_hits(text)
         if hits:
             raise Refused(f"views: the view of case {cid[-4:]} trips the leak rule {hits[0]}")
         views[cid] = text
-        if v.get("failed"):
+        if "failed" in v:
+            if v["failed"] is not True or text != "":
+                raise Refused("views: a failed view must have failed as true and an empty text")
             failed.append(cid)
     if len(views) != len(cases):
         raise Refused("views: views.jsonl must hold one line for each case and no other line")
