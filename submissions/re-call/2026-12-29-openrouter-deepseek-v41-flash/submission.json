@@ -1,0 +1,26 @@
+{
+ "adapter_source": "https://github.com/GiulioDER/hercyna/blob/282db9211243c1484503b2a23f92542d0eca62c5/re-call-hercyna-adapter/re_call_hercyna.py",
+ "attempts": 6,
+ "cases": "public cases, may be tuned",
+ "config": "Voyage Code 4, rerank-3, dated fallback, retained expiries, chronology",
+ "data_license": "CC-BY-4.0",
+ "decider": {
+  "id": "openrouter-deepseek-v41-flash",
+  "model": "deepseek/deepseek-v4.1-flash"
+ },
+ "files": {
+  "metrics.jsonl": "b615d3f93dddc77fb301301551dbe48f7e8b2c8fc23d4d17ee6753039ed013aa",
+  "result.json": "2df82dadc530006615763651d2e260655455a0a6d80e9757a44d606534ef4be8",
+  "run.json": "a3aebf089b271e12f04131f43815c3edda2d12815521b5b57d1dab9816e67265",
+  "views.jsonl": "361e6f3ca4e1a9f51b7f7a66b85ca5a40c21889bdf17fb978be17553fb154507"
+ },
+ "floor": "own",
+ "hercyna": "0.2.1",
+ "organisation": null,
+ "packed": "2026-12-29",
+ "product": "RE-call",
+ "product_version": "0.19.2+3d9393c",
+ "schema": "hercyna.submission/1",
+ "store": "ChronologicalRECall",
+ "submitter": "Giulio D'Erme"
+}
