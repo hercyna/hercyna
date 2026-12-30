@@ -2,41 +2,33 @@
 
 All notable changes to Hercyna, the agent-memory benchmark.
 
-## Unreleased
+## v3.2.0 (2026-12-29)
 
-These changes are on `main`. They change no Study 3 file and no Study 3 number. The `hercyna` package 0.2.1 on PyPI holds the kit changes. The check of a submission pull request runs the code of the repository, so it uses these rules now.
+This release ships `hercyna` 0.2.2 with a byte-exact checkout, a strict rebuild mode and clearer kit messages. It also holds the `hercyna` 0.2.1 fixes that were already on PyPI. It changes no Study 3 file and no Study 3 number.
 
-The entries marked as proposed are a candidate for v3.2.0 with `hercyna` 0.2.2. They are not released. The introduction above does not cover them. The last published release is v3.1.0 and the current version on PyPI is 0.2.1. The proposed entries change no Study 3 file and no Study 3 number.
-
-### Added (proposed)
+### Added
 
 - **Byte-exact checkout (`.gitattributes`, `tests/test_checkout_bytes.py`):** Git no longer changes line endings in `kit/src/hercyna/data`, `data`, `protocol`, `submissions` and `reproductions`. The test makes an export with `core.autocrlf=true`, compares the files of these folders with their Git blobs and runs `hercyna verify` and `hercyna maintain index` from it. Other paths are not covered.
 - **Strict rebuild (`paper_rebuild/rebuild.sh`, `paper_rebuild/README.md`, `tests/test_rebuild_strict.py`):** The new `--strict` flag fails unless each required target was checked once and matched. In the full scope `stage2-telemetry.json` and `stage2-addons-spend.json` may still pass by committed digest when their private inputs are absent. The freeze check must pass there too. Without the flag nothing changes. Huseyin Buldurgan of LatentAtlas suggested the strict mode. See the [LatentAtlas audit of Hercyna](https://latentatlas.ai/benchmark-audits/hercyna/).
 - **Case mix note (`README.md`):** Under the limits, a note gives a descriptive post hoc reweighting of the `HU2` case share from the same [outside audit](https://latentatlas.ai/benchmark-audits/hercyna/). The registered result stands.
 
-### Changed (proposed)
+### Changed
 
 - **Refusal for other cases, rules or released rows (`kit/src/hercyna/submit.py`, `tests/test_kit_submit.py`):** `hercyna` 0.2.2 names each of `cases_sha256`, `rules_sha256` and `floor_sha256` that differs, with the first eight characters of the expected and the found digest. A found value that is not a sha256 reads `invalid`. When the rules and the released rows both differ, the line says that line endings may be the cause. The exit code is the same and the same packs are accepted.
-- **Kit version (`kit/pyproject.toml`, `kit/src/hercyna/__init__.py`):** The proposed version is 0.2.2.
+- **Kit version (`kit/pyproject.toml`, `kit/src/hercyna/__init__.py`):** The kit version is now 0.2.2.
 - **Dry run words (`kit/src/hercyna/cli.py`, `kit/src/hercyna/run.py`, `kit/README.md`, `tests/test_kit_run.py`):** `hercyna run --dry-run` now says that it makes no decider call and writes no run files. The help text and the kit guide say that it imports the store file. The guide also covers the missing decider file, the check calls with `--own-floor` and what the spend in `result.json` leaves out. The behavior is the same.
 - **Names and rates (`README.md`, `tests/test_readme_study3.py`, `tests/test_v2_ingest_errors.py`):** The configuration that was run is now called the tested Graphiti adapter everywhere in the README. The Build 2 product rates and the Build 1 `HU2` rates now show wrong, withheld and right together.
 - **Community pack guides (`docs/submission.md`, `.github/pull_request_template.md`):** A pack must come from one finished run of a released kit, with no stitched ledger and no replayed view. The check cannot detect every breach. The guide now separates the pull request job from the index job and lists verification, indexing, the maintainer grant and publication as four steps. The template asks for the product, the version and a pinned source of the store file.
 - **Adapter guide (`docs/adapter-guide.md`):** It now says what text reaches the decider, what to document for a store and what each product adapter passes on.
-
-### Fixed (proposed)
-
-- **Rebuild claim on the front page (`README.md`):** A public export with views rebuilds 11 of the 13 Study 3 targets and checks the other two by committed digest.
+- **First steps (`README.md`, `kit/README.md`, `paper_rebuild/README.md`):** The guides now say how to put `uv` on the `PATH`, that `uvx` does not install a `hercyna` command, that the first `hercyna run` writes `my_decider.json` and stops with status 2, how to use `--dry-run` before a paid run and how long each rebuild takes.
 
 ### Fixed
 
+- **Rebuild claim on the front page (`README.md`):** A public export with views rebuilds 11 of the 13 Study 3 targets and checks the other two by committed digest.
 - **`hercyna` 0.2.1 (`kit/`):** The pack check refuses malformed packs and the slow email rule is fixed.
 - **Check of a community pack (`kit/src/hercyna/submit.py`, `kit/src/hercyna/_text.py`, `scripts/check_submission_pr.py`):** `hercyna verify` and the pull request check now refuse 48 malformed test packs that they took before. The list has duplicate JSON keys, `NaN` and `Infinity`, JSON nested more than 32 deep, a number of the wrong type, a missing or wrong `spend`, extra keys in `views.jsonl`, `metrics.jsonl`, `run.json`, `result.json` and `submission.json`, a date that is not on the calendar, a name with hidden or look-alike characters, a decider address that is not a plain `http` or `https` address and a folder that differs from an older one only by letter case. A pack that was right before is still right. `tests/test_pack_hardening_01.py` to `tests/test_pack_hardening_14.py` hold one test file per rule.
 - **Slow email rule (`kit/src/hercyna/submit.py`):** The leak rule for an email address took more than 30 seconds on 200,000 letters with no `@`. It now reads the same text in linear time and finds the same addresses.
 - **Browser fact check (`kit/js/check.mjs`, `kit/golden/edge_cases.json`):** The `replaced_wording` rule froze the page on a long pasted line. It now runs in linear time and gives the same verdicts as the Python check on spaces and word edges. The 4,773 golden verdicts are the same.
-
-### Changed
-
-- **First steps (`README.md`, `kit/README.md`, `paper_rebuild/README.md`):** The guides now say how to put `uv` on the `PATH`, that `uvx` does not install a `hercyna` command, that the first `hercyna run` writes `my_decider.json` and stops with status 2, how to use `--dry-run` before a paid run and how long each rebuild takes.
 
 ## v3.1.0 (2026-12-21)
 
