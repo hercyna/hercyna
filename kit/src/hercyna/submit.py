@@ -344,6 +344,22 @@ def _who(sub: Mapping[str, Any]) -> None:
         raise Refused("submission: packed needs a valid date as YYYY-MM-DD") from None
 
 
+def _other_digests(plan: Mapping[str, Any], kit: Mapping[str, str]) -> str:
+    """Name each digest of the plan that differs from the kit. A value is shown only when it is a sha256."""
+    parts = []
+    for key, sha in kit.items():
+        found = plan.get(key)
+        if found == sha:
+            continue
+        known = isinstance(found, str) and _HEX.fullmatch(found)
+        part = f"{key} expected {sha[:8]} found {found[:8] if known else 'invalid'}"
+        parts.append(part + (" (different full digests)" if known and found[:8] == sha[:8] else ""))
+    line = f"plan: the run used other cases, rules or released rows than hercyna {__version__} holds. {', '.join(parts)}"
+    if plan.get("rules_sha256") != kit["rules_sha256"] and plan.get("floor_sha256") != kit["floor_sha256"]:
+        line += ". Line endings in the kit data files may be the cause. Use the released PyPI kit for the run and the check"
+    return line
+
+
 def verify(folder: str | Path) -> dict[str, Any]:
     """Check one pack as data. Returns the verdict. Raises `Refused` when the pack gets no label."""
     folder = Path(folder)
@@ -394,8 +410,9 @@ def _verify(folder: Path) -> dict[str, Any]:
         raise Refused("plan: run.json hercyna version is missing or has a form that cannot be shown")
     if not isinstance(plan.get("store_sha256"), str) or not _HEX.fullmatch(plan["store_sha256"]):
         raise Refused("plan: store_sha256 must be a sha256 hex digest")
-    if (plan.get("cases_sha256"), plan.get("rules_sha256"), plan.get("floor_sha256")) != (hashes["cases_sha256"], hashes["rules_sha256"], floor_sha):
-        raise Refused(f"plan: the run used other cases, rules or released rows than hercyna {__version__} holds")
+    kit = {"cases_sha256": hashes["cases_sha256"], "rules_sha256": hashes["rules_sha256"], "floor_sha256": floor_sha}
+    if any(plan.get(key) != sha for key, sha in kit.items()):
+        raise Refused(_other_digests(plan, kit))
     if (plan.get("cases") != [c["id"] for c in cases] or type(plan.get("repeats")) is not int
             or plan.get("repeats") != 3 or type(plan.get("budget")) is not int or plan.get("budget") != BUDGET):
         raise Refused(f"plan: a pack holds all {len(cases)} cases, three repeats and the {BUDGET:,}-token budget")

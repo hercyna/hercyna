@@ -71,7 +71,7 @@ def test_r10_a1_all_40_shipped_cells_and_a4_matched_step(capsys):
     assert "ingest error, documented (13 cases)" in proc.stdout
 
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    assert "Mem0 has 2 ingest-error cases and Graphiti has 13" in readme
+    assert "Mem0 has 2 ingest-error cases and the tested Graphiti adapter has 13." in readme
 
 
 def test_r10_a1_undocumented_missing_row_still_fails_check3_and_textfree_guards_health(tmp_path):

@@ -74,7 +74,7 @@ The second command exits with 1 when a count is worse than the baseline. The JSO
 uvx hercyna run my_store.py --decider my_decider.json
 ```
 
-The first time, the command writes `my_decider.json` for you to fill in and exits with status 2. Before running `--dry-run` or a paid run, replace the placeholder `base_url`, `model` and `price` (for example `{"input_per_m": 0, "output_per_m": 0}` for a local model). The file holds four things.
+The first time, the command writes `my_decider.json` for you to fill in and exits with status 2. It does this with `--dry-run` too. Before running `--dry-run` or a paid run, replace the placeholder `base_url`, `model` and `price` (for example `{"input_per_m": 0, "output_per_m": 0}` for a local model). The file holds four things.
 
 - The address of an endpoint that speaks the OpenAI chat format.
 - The model.
@@ -84,7 +84,7 @@ The first time, the command writes `my_decider.json` for you to fill in and exit
 The key itself is never written to a file and never printed.
 
 ```bash
-# Check the plan and cost guess first (needs no API key, calls nothing and writes nothing)
+# Check the plan and cost guess first (needs no API key, makes no decider call and writes no run files)
 uvx hercyna run my_store.py --decider my_decider.json --dry-run
 
 # Then set your key and run under a spend cap above the dry-run estimate
@@ -92,10 +92,11 @@ export HERCYNA_API_KEY=your-key
 uvx hercyna run my_store.py --decider my_decider.json --cap 1.00
 ```
 
-- `--dry-run` prints the plan and a first cost guess once `base_url`, `model` and `price` are set. It needs no API key, calls nothing and writes nothing.
+- `--dry-run` prints the plan and a first cost guess once `base_url`, `model` and `price` are set. It needs no API key, makes no decider call and writes no run files. It does import your store file first, so code at the import level of that file runs.
 - `--cap` is in US dollars. The default is 1.00. Raise `--cap` if the `--dry-run` estimate or thinking tokens exceed 1.00, because `hercyna submit` rejects a partial run stopped at the cap. Before a call is sent it is counted at the most it can cost: its text by the token rule of the benchmark and its reply at `max_tokens`. The run stops before a call that could pass the cap, so it can stop under it by the size of the calls in flight. Keep `max_tokens` in the decider file. Without it the reply has no sure upper size.
 - Run the same command again (with a higher `--cap` if it stopped at the cap) to finish a stopped run. Each finished decision is stored in the run folder and is not paid twice.
 - The command ends with 0 when the run is whole, with 3 at the cap and with 4 when the endpoint stops answering.
+- The spend in `result.json` is the decider spend only. What an external store costs is separate and is not in that sum.
 - Start small with `--kind H2 --n 5`.
 
 ### The four rows
@@ -121,9 +122,9 @@ In a full benchmark run the decider reads every full history four times. That is
 - `opencode-minimax-m3`
 - `opencode-qwen3.8-flash`
 
-A provider can change a model and keep its name. Every run therefore makes 30 live calls on full histories and compares them with the release. The output gives the count of calls where the model picked an action the release never gave for that case. At a set mark the output says Drift. The mark is 3 of 30 for a steady decider and higher for one whose own repeats differ more.
+A provider can change a model and keep its name. Every run on the floor from the release therefore makes 30 live calls on full histories and compares them with the release. The output gives the count of calls where the model picked an action the release never gave for that case. At a set mark the output says Drift. The mark is 3 of 30 for a steady decider and higher for one whose own repeats differ more.
 
-After drift, do not read your row against the rows from the release. Run with `--own-floor`. The command then runs the full history, BM25 and Empty on your own key too. Use `--own-floor` for any model outside Study 3 as well. It also tells you if that model passes the gate of the benchmark: right on 0.90 of all full histories and on 0.80 of every kind.
+After drift, do not read your row against the rows from the release. Run with `--own-floor`. The command then runs the full history, BM25 and Empty on your own key too. Use `--own-floor` for any model outside Study 3 as well. Such a run makes none of the 30 check calls. It has its own gate and tells you if that model passes the gate of the benchmark: right on 0.90 of all full histories and on 0.80 of every kind.
 
 ### What the run is not
 

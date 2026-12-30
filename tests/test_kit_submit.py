@@ -33,7 +33,7 @@ from hercyna.run import RIGHT, load_floor  # noqa: E402
 CASES, RULES, _HASHES = load_cases()
 BY_ID = {c["id"]: c for c in CASES}
 KIND = {c["id"]: c["kind"] for c in CASES}
-FLOOR, _ = load_floor()
+FLOOR, _FLOOR_SHA = load_floor()
 WHO = ("--product", "Acme Memory", "--product-version", "1.2.0", "--submitter", "A. Tester", "--attempts", "2",
        "--accept-data-license", "--date", "2026-12-21")
 PACK = "submissions/acme-memory/2026-12-21-haiku-5-5"
@@ -510,6 +510,93 @@ def test_the_plan_must_be_the_released_cases_and_the_whole_set(pack):
     assert "plan: a pack holds all 300 cases" in both(lambda o: o.update(budget=4000))
     assert "mock:" in both(lambda o: o["decider"].update(model="Mock-1"))
     assert "plan: the decider is not a Study 3 decider" in both(lambda o: o["decider"].update(id="my-model"))
+
+
+KIT_SHA = {**_HASHES, "floor_sha256": _FLOOR_SHA}
+OTHER = "ab12cd34" + "5" * 56
+MISSING = object()
+HINT = ". Line endings in the kit data files may be the cause. Use the released PyPI kit for the run and the check"
+
+
+def _digests(pack: Path, **changes) -> None:  # noqa: ANN003
+    """Put the digests of the kit in the plan, then the changes. The files of the pack still agree with each other."""
+    def change(obj: dict) -> None:
+        for key, value in {**KIT_SHA, **changes}.items():
+            obj.pop(key, None)
+            if value is not MISSING:
+                obj[key] = value
+    for name in ("run.json", "result.json"):
+        _edit(pack, name, change)
+    _rehash(pack)
+
+
+def _says(hint: bool = False, **found: str) -> str:
+    fields = ", ".join(f"{key} expected {KIT_SHA[key][:8]} found {found[key]}" for key in KIT_SHA if key in found)
+    return (f"plan: the run used other cases, rules or released rows than hercyna {submit.__version__} holds. {fields}"
+            + (HINT if hint else ""))
+
+
+def test_a_refused_plan_names_each_digest_that_differs(pack):
+    cases, rules, floor = KIT_SHA
+    assert (cases, rules, floor) == ("cases_sha256", "rules_sha256", "floor_sha256")
+    _digests(pack)
+    assert submit.verify(pack)["label"] == submit.VIEWS
+    for keys in ((cases,), (rules,), (floor,), (cases, rules), (cases, floor), (rules, floor), (cases, rules, floor)):
+        _digests(pack, **dict.fromkeys(keys, OTHER))
+        message = _refused(pack)
+        assert message == _says(hint=rules in keys and floor in keys, **dict.fromkeys(keys, "ab12cd34"))
+        assert ("Line endings" in message) == ({rules, floor} <= set(keys))
+        assert not re.search(r"[\n\u2013\u2014;!]", message)
+
+
+def test_a_digest_that_is_not_a_sha256_is_called_invalid_and_never_shown(pack):
+    shown = ("AB12CD34", "ab12cd34", "424242", "srv", "private", "Label", "Views checked")
+    for value in (MISSING, None, 424242, ["private"], {"private": "srv"}, "", OTHER.upper(), OTHER[:63], OTHER + "\n",
+                  "/srv/private/rules.json", "x\nLabel: Views checked"):
+        for key in KIT_SHA:
+            _digests(pack, **{key: value})
+            message = _refused(pack)
+            assert message == _says(**{key: "invalid"})
+            assert not any(word in message for word in shown)
+    # The digest of the kit with one more character is still not a sha256.
+    _digests(pack, rules_sha256=KIT_SHA["rules_sha256"] + "\n")
+    assert _refused(pack) == _says(rules_sha256="invalid")
+
+
+def test_two_digests_with_the_same_first_eight_characters_are_told_apart(pack):
+    for key, sha in KIT_SHA.items():
+        _digests(pack, **{key: sha[:-1] + ("0" if sha[-1] != "0" else "1")})
+        assert _refused(pack) == _says(**{key: f"{sha[:8]} (different full digests)"})
+
+
+def test_a_changed_plan_file_is_refused_before_its_digests_are_read(pack):
+    _edit(pack, "run.json", lambda o: o.update(rules_sha256=OTHER))
+    assert _refused(pack) == "submission: a file does not have the sha256 that submission.json names"
+
+
+def test_kit_data_files_with_windows_line_endings_are_named_as_a_possible_cause(pack):
+    found = {}
+    for key, name, lf, crlf in (("rules_sha256", "facts_v3.json", "73a4dab8", "e575686c"),
+                                ("floor_sha256", "floor_v3.json", "9147a32a", "ca5efad8")):
+        data = (KIT / "src/hercyna/data" / name).read_bytes()
+        assert data.endswith(b"\n") and (data.count(b"\n"), data.count(b"\r")) == (1, 0)
+        found[key] = hashlib.sha256(data[:-1] + b"\r\n").hexdigest()
+        assert (KIT_SHA[key], KIT_SHA[key][:8], found[key][:8]) == (hashlib.sha256(data).hexdigest(), lf, crlf)
+    _digests(pack, **found)
+    message = _refused(pack)
+    assert message == _says(hint=True, rules_sha256="e575686c", floor_sha256="ca5efad8")
+    assert "may be the cause" in message and "released PyPI kit" in message
+
+
+def test_a_refused_plan_is_one_line_of_text_and_a_verdict_with_no_label(pack, capsys):
+    _digests(pack, cases_sha256="x\nLabel: Views checked", rules_sha256=OTHER, floor_sha256=["/srv/private"])
+    line = _says(hint=True, cases_sha256="invalid", rules_sha256="ab12cd34", floor_sha256="invalid")
+    capsys.readouterr()
+    assert main(["verify", str(pack), "--json", "verdict.json"]) == submit.EXIT_REFUSED == 5
+    got = capsys.readouterr()
+    assert (got.out, got.err) == (f"Refused. {line}\n", "")
+    assert json.loads(Path("verdict.json").read_text()) == {
+        "schema": "hercyna.verdict/1", "hercyna": submit.__version__, "label": None, "refused": line}
 
 
 def test_the_fields_a_person_fills_in_are_checked_before_a_page_shows_them(pack):

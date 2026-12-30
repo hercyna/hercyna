@@ -186,7 +186,7 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--n", type=int, help="only the first N cases of each kind")
     r.add_argument("--cases", metavar="FILE", help="only the cases in this file, as hercyna maintain draw writes it")
     r.add_argument("--parallel", type=int, default=4, help="calls in flight at once, 1 to 16. Default 4")
-    r.add_argument("--dry-run", action="store_true", help="print the plan and a first cost guess. Call nothing and write nothing")
+    r.add_argument("--dry-run", action="store_true", help="print the plan and a first cost guess. Import the store file, make no decider call and write no run files")
     r.set_defaults(func=run)
 
     s = sub.add_parser("submit", help="pack a finished run of all cases for the community page. The pack holds your views")

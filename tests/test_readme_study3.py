@@ -36,14 +36,59 @@ def test_build2_scoring_command_names_the_build2_rows_and_an_output_file():
     assert "--build2-root results/v3/build2 " in next(ln for ln in lines if "_d4.py" in ln)
 
 
+HU2_SYSTEMS = ("mem0", "bm25", "dense_raw")
+
+
+def _triples(pattern: str) -> list[tuple[str, ...]]:
+    m = re.search(pattern, README)
+    assert m, pattern
+    return [m.groups()[i : i + 3] for i in range(0, len(m.groups()), 3)]
+
+
+def _hu2_rates(system: str) -> tuple[str, ...]:
+    """Wrong, withheld and right on the gated HU2 cases, as the plain mean over the deciders."""
+    deciders = [d for d in (REPO / "results/v3/table/chat_agent").iterdir() if not d.name.startswith("_")]
+    assert len(deciders) == 5
+    per_decider = []
+    for decider in deciders:
+        text = (decider / system / "metrics.jsonl").read_text(encoding="utf-8")
+        rows = [json.loads(line) for line in text.splitlines()]
+        gated = {r["case_id"] for r in rows if r["kind"] == "gate" and r["action"] == r["a_star"]}
+        views = [r for r in rows if r["kind"] == "view" and r["mechanism"] == "HU2" and r["case_id"] in gated]
+        right = sum(r["action"] == r["a_star"] for r in views)
+        withheld = sum(r["action"] == "REQUEST_INFO" != r["a_star"] for r in views)
+        # A parse error counts in the denominator and in none of the three rates.
+        parse_errors = sum(r["action"] == "PARSE_ERROR" for r in views)
+        wrong = len(views) - right - withheld - parse_errors
+        per_decider.append([n / len(views) for n in (wrong, withheld, right)])
+    return tuple(f"{sum(col) / len(col):.3f}" for col in zip(*per_decider))
+
+
 def test_conflicting_rules_rates_match_the_ledger():
-    m = re.search(
-        r"\(`HU2`\), where the wrong-action rate was `([\d.]+)` for `mem0`, `([\d.]+)` for `bm25` and `([\d.]+)` for `dense_raw`",
-        README,
+    rate = r"`([\d.]+)` / `([\d.]+)` / `([\d.]+)`"
+    found = _triples(
+        rf"\(`HU2`\), where the wrong / withheld / right rates were {rate} for `mem0`, {rate} for `bm25` and {rate} for `dense_raw`\."
     )
-    assert m
     led = _ledger()
-    assert m.groups() == (led["s3.hu2.mem0.wrong"], led["s3.hu2.bm25.wrong"], led["s3.hu2.dense.wrong"])
+    assert [t[0] for t in found] == [led["s3.hu2.mem0.wrong"], led["s3.hu2.bm25.wrong"], led["s3.hu2.dense.wrong"]]
+    assert found == [_hu2_rates(s) for s in HU2_SYSTEMS]
+
+
+def test_build2_product_rates_match_the_derived_file():
+    rate = r"`([\d.]+)` / `([\d.]+)` / `([\d.]+)`"
+    found = _triples(rf"the tested Graphiti adapter {rate}, `LangMem` {rate}, `Mem0` {rate}\)")
+    derived = json.loads((REPO / "paper_rebuild/derived/stage2-held3-build2.json").read_text(encoding="utf-8"))
+    rows = derived["build2_rates"]["overall"]["complete_cases_own"]
+    assert found == [
+        tuple(f"{rows[s]['pooled'][k]:.3f}" for k in ("wrong", "withheld", "right"))
+        for s in ("graphiti", "langmem", "mem0")
+    ]
+
+
+def test_study3_text_never_names_the_tested_configuration_by_package_name_alone():
+    text = README[README.index("## Study 3 (protocol v3)") : README.index("## Score your own memory")]
+    prose = re.sub(r"```.*?```|`[^`\n]*`", "", text, flags=re.S)
+    assert not re.search(r"(?<!tested )(?<!this )Graphiti", prose)
 
 
 def test_named_protocol_files_exist():

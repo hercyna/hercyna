@@ -33,16 +33,37 @@ It sees rendered records and the query string. It never sees a `Case`, the right
 | 12 | Telemetry is switched off before import | No run data leaves the machine |
 | 13 | The chunking rule (`records_per_add` or its equal) is a config value, hashed into the manifest, and its effect is measured on five cases before it is fixed | Ingest cost is the largest unknown |
 
+### What reaches the decider
+
+A real decider gets the query and the view text after the cut to the budget, inside its own fixed prompt. It gets no separate metadata channel. A date, a validity range or a supersession note reaches it only when the view text holds it.
+
+A default adapter keeps the native text and the native order of the product, as rules 1 and 8 say. A kit store or a new study configuration may write dates or supersession notes into the text, inside the budget. It then gets its own identifier and its own row. Its results are never merged with the `e25` configuration of the tested Graphiti adapter.
+
+### What to document for a store
+
+A kit store is sent with `hercyna submit`. Write these notes in the store file, then link that file with `--source`.
+
+| Item | What to write |
+| --- | --- |
+| Source revision | The product version and the commit of the store file. `--source` links to that commit and not to a branch |
+| Group isolation | What keeps one case apart from the next. The kit makes a new store object for each case, which does not clear a shared server or folder |
+| As-of | What `search(query, as_of)` does with `as_of`, the date of the request: filter, mark or ignore. A `bench` adapter gets no such argument, only the query string |
+| Ordering | The order of the returned items. A list becomes one line for each item |
+| Truncation | Any limit the store sets. The kit then keeps the first 1,000 tokens by its character rule, so later text is lost |
+| Missing metadata | What the text leaves out, such as dates or validity. Also what the store does when a record lacks it |
+
+`--config` names the setup in a few words: 1 to 80 characters on one line, without `<`, `>` or a backtick. `--source` is an `https` link of at most 200 characters. It takes letters, digits and `. _ ~ / -`, with no query and no `#` part. Neither one changes the files or the schema of a pack.
+
 ## 3. Per product
 
-| Product | Pin | Ingest path | Chat calls per case | Model needs | Store |
-| --- | --- | --- | --- | --- | --- |
-| Mem0 | `mem0ai==2.2.1` | one `add` per record, `infer` on | about 400 | JSON mode | Qdrant on disk, one temp folder per case |
-| LangMem | `langmem==0.0.30` | memory store manager, 25 records per chunk | about 16 | tool calling | `InMemoryStore`, one per case |
-| Graphiti | `graphiti-core[falkordb]==0.31.2` | `add_episode` per record, `group_id` per case | 2,400 to 4,000 (read from source, not measured) | JSON-schema output | FalkorDB in Docker |
-| Letta | `letta[sqlite]==0.16.8` (end-of-life) | `passages.create` per record | 0 | none on this path | SQLite |
+| Product | Pin | Ingest path | Chat calls per case | Model needs | Store | Text that reaches the decider |
+| --- | --- | --- | --- | --- | --- | --- |
+| Mem0 | `mem0ai==2.2.1` | one `add` per 25 records, `infer` on | about 5 in Study 3 | JSON mode | Qdrant on disk, one temp folder per case | The `memory` text of each search hit, in search order |
+| LangMem | `langmem==0.0.30` | memory store manager, 25 records per chunk | about 5 in Study 3 | tool calling | `InMemoryStore`, one per case | The text of each stored memory that the search returns, in search order |
+| the tested Graphiti adapter | `graphiti-core[falkordb]==0.31.2` | one `add_episode` per 25 records, `group_id` per case | 27 to 28 in Study 3 | JSON-schema output | FalkorDB in Docker | The tested Graphiti adapter passes edge facts in search order, with no `valid_at` or `invalid_at` date and no node summary |
+| Letta | `letta[sqlite]==0.16.8` (end-of-life) | `passages.create` per record | 0 | none on this path | SQLite | No adapter in this repository |
 
-Sources: `docs/research/*-2026-11-19.md`.
+Sources: `configs/adapters/mem0-k25.json`, `configs/adapters/graphiti-e25.json` and `paper_rebuild/derived/stage2-telemetry.json`.
 
 ## 4. How the engine calls a product adapter
 

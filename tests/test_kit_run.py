@@ -645,8 +645,22 @@ def test_a_dry_run_calls_nothing_and_writes_nothing(there, fake, capsys):
     before = names()
     assert _go("stores.py:Counted", "--decider", _decider(there, fake), "--dry-run") == 0
     out = capsys.readouterr().out
-    assert "900 decisions on your views and 30 floor checks" in out and "Nothing was called and nothing was written." in out
+    assert "900 decisions on your views and 30 floor checks" in out and "The kit made no decider call and wrote no run files." in out
     assert fake.seen == [] and names() == sorted({*before, "decider.json"})
+
+
+def test_a_dry_run_with_no_decider_file_writes_the_template_and_stops(there, fake, capsys):
+    assert _go("stores.py:Counted", "--decider", "mine.json", "--dry-run") == 2
+    assert "Wrote mine.json. Set base_url, model and price in it." in capsys.readouterr().out
+    assert (there / "mine.json").is_file() and fake.seen == [] and not (there / "runs").exists()
+
+
+def test_a_dry_run_imports_the_store_file(there, fake):
+    marked = 'from pathlib import Path\nPath("imported.txt").write_text("x")\n' + STORES
+    (there / "marked.py").write_text(marked, encoding="utf-8")
+    assert _go("marked.py:Counted", "--decider", _decider(there, fake), "--dry-run") == 0
+    assert (there / "imported.txt").is_file() and not (there / "made.txt").exists()
+    assert fake.seen == [] and not (there / "runs").exists()
 
 
 def test_a_missing_decider_file_is_written_to_fill_in(there, fake, capsys):

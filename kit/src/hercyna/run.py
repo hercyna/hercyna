@@ -261,7 +261,7 @@ def run(args: argparse.Namespace) -> int:
         guess = Meter(cfg["price"], float("inf"))
         print(f"A first guess from text length: {dollars(sum(guess.guess(chars(t)) for t in tasks))}. "
               f"Thinking tokens can add to it. The cap is {dollars(args.cap)}")
-        print("Nothing was called and nothing was written.")
+        print("The kit made no decider call and wrote no run files.")
         return 0
 
     # The run folder. A folder that holds another plan is left alone.

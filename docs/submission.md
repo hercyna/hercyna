@@ -90,6 +90,14 @@ Sections 1 to 6 describe the packs of `bench submit pack`. They hold no view tex
 
 ### 7.1 The pack
 
+A community pack comes from one finished run of a released kit. The run covers all 300 cases with three repeats for each row.
+
+- Running the same command again may finish a stopped run of the same plan. Raise `--cap` if the run stopped at the cap.
+- A ledger stitched together from more than one run is not allowed.
+- Views replayed from another run or from a saved file are not allowed.
+
+These are requirements on the submitter. The check cannot detect every breach of them.
+
 `hercyna submit RUN --product NAME --product-version V --submitter NAME --attempts N --accept-data-license` writes `submissions/<product>/<YYYY-MM-DD>-<decider>/` with exactly five files.
 
 | File | Content |
@@ -131,6 +139,16 @@ A pack that passes checks 1 to 6 is **Self-reported**. A pack that also fits is 
 
 Other flags do not change the label: an endpoint on the machine or the network of the submitter, cases where the store failed, slots with no valid reply and an Empty row of the run that commits.
 
+Check your own pack before you open a pull request. `PACK` is the folder that `hercyna submit` wrote.
+
+```bash
+uvx hercyna verify PACK
+```
+
+The kit from PyPI, as `uvx` installs it, holds the expected bytes of its data files. A clone with `core.autocrlf=true` can change line endings in data files and so change their digests. The `.gitattributes` file of the repository keeps the bytes of `kit/src/hercyna/data`, `data`, `protocol`, `submissions` and `reproductions`. It does not cover other paths.
+
+Kit 0.2.2 says more when a pack was made on other cases, rules or released rows than the kit holds. The refusal names each of `cases_sha256`, `rules_sha256` and `floor_sha256` that differs. It gives the first eight characters of the expected digest and of the found one. A found value that is not a sha256 reads `invalid`.
+
 ### 7.3 What the labels do not say
 
 A label says what was checked. No label proves a run. The forged pack of the pre-freeze review set every action on a view to the right answer and built the counts and the hashes again. Check 7 now catches that pack when the views lack the facts. The check cannot see a view that was written by hand. It cannot see a forged action on a view that holds the deciding fact. Only a rerun can.
@@ -144,17 +162,25 @@ A label says what was checked. No label proves a run. The forged pack of the pre
 
 The record lives in `reproductions/`, outside `submissions/`, so a pull request for a pack cannot write one. The label needs a record that is granted, names the pack by its hash and holds the cases its seed gives.
 
-### 7.5 The check of a pull request
+### 7.5 The check of a pull request and the index after a merge
 
-`.github/workflows/submissions.yml` runs only when a pull request touches `submissions/`.
+Open the pull request from a fork. It adds one pack folder with `run.json`, `metrics.jsonl`, `views.jsonl`, `result.json` and `submission.json`. It changes no other file.
+
+`.github/workflows/submissions.yml` holds two jobs. A repository or organisation policy can delay a run.
+
+**The pull request job** runs on `pull_request_target` for a pull request that touches `submissions/`.
 
 - It runs the workflow, `scripts/check_submission_pr.py` and the kit of the base branch. A pull request cannot change its own check.
 - The pull request is never checked out. The script reads the five files from git as blobs and writes them to a fresh folder. A link, a program file, a sixth file or a change outside one new pack folder is refused.
 - The token can read the repository and nothing else. The job has no secret.
-- The log prints counts and fixed words only. No path, name or text of the pull request is printed.
+- The log holds counts and fixed words. No path, name or text of the pull request is printed. A leak refusal for a view adds the last four characters of the released case id. The refusal for other cases, rules or released rows adds the first eight characters of digests.
 - The general checks in `ci.yml` do not run on a pull request that only adds a pack, so no step runs a file of it.
 
-After a merge the same workflow verifies every pack again and builds the file of the community page with `hercyna maintain index submissions`.
+**The index job** runs on a push to main that touches `submissions/` or `reproductions/`.
+
+- It verifies every community pack with `hercyna maintain index submissions` and builds the file of the community page.
+- It keeps that file as a workflow artifact. A refused pack fails the job and no file is built.
+- Its log names each pack folder with its label or its refusal.
 
 ### 7.6 The community page
 
@@ -164,4 +190,13 @@ The page reads one generated file, schema `hercyna.community/1`.
 - Rows are in the order of the alphabet by product name. No rank, no badge with a number and no number pooled over packs.
 - Each row shows wrong, withheld and right together, with BM25, Empty and the floor of the same decider. Empty has all three rates.
 - Each row shows its label, its flags, the number of attempts and the words "public cases, may be tuned".
-- The page stays unpublished until the first outside pack is merged.
+- The page is not published before a first outside pack is merged. A merge alone publishes nothing.
+
+### 7.7 Four separate steps
+
+| Step | What happens | What it does not do |
+| --- | --- | --- |
+| 1. Pack verification | `hercyna verify` checks one pack. It gives the pack Self-reported or Views checked or it refuses the pack | It does not merge the pack |
+| 2. Indexing after a merge | The index job builds the community file from the merged packs | It does not publish a row on the portal |
+| 3. Maintainer grant | After a rerun of 30 drawn cases the maintainer may grant Maintainer-reproduced | It does not follow from a fixed share of equal actions |
+| 4. Publication | The community page on the portal shows the rows | It does not follow from a merge by itself |

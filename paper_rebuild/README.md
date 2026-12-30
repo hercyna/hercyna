@@ -28,6 +28,31 @@ Expect `rebuild.sh --all` to take ~10 minutes, with long silent stretches while 
 
 The comparison is a plain byte match. The scripts write their stored path fields as repo-relative paths, or as `<repo root>`, so the same bytes come out in the private repo and in the public release.
 
+### Strict mode
+
+Without `--strict`, a target that cannot be rebuilt can still pass by a digest check. Add `--strict` to fail unless every required target was really rebuilt and matched:
+
+```bash
+bash paper_rebuild/rebuild.sh --strict
+bash paper_rebuild/rebuild.sh --all --strict
+```
+
+The order of the arguments does not matter. `verify-v3` works in place of `--all`. Strict mode checks each target by its exact name:
+
+- **Core scope (`--strict`).** The four core JSON files must match. This needs the Build 1 stored views.
+- **Full scope (`--all --strict`).** The 11 public targets listed above must match and `scripts/check_v3_freeze.py` must pass. This needs the stored views of both builds.
+- **Private targets (full scope).** `stage2-telemetry.json` and `stage2-addons-spend.json` must match when they are rebuilt. Each one may pass by its committed digest only when its own private inputs are absent. The input of the first is `results/v3/cache/proxy_graphiti_b1.sqlite`. The inputs of the second are the 15 private add-on logs. If only some of the 15 are present, strict mode fails.
+
+A public export with the stored views passes the core scope with 4 matches. It passes the full scope with 11 matches and 2 digest checks. A full private checkout can pass the full scope with 13 matches. Private files are never required.
+
+The last line gives the result, for example `STRICT PASS  scope all: 11 matched, 2 passed by digest check`. On a failure, each problem has its own `STRICT ERROR` line above it.
+
+Exit codes, with or without `--strict`:
+
+- `0`: every check passed
+- `1`: a check failed
+- `2`: an argument is unknown or `--repo-root` has no path after it
+
 ## What the release rebuilds
 
 The public release holds every input these scripts and the ledger generator read:
