@@ -85,10 +85,29 @@ def test_build2_product_rates_match_the_derived_file():
     ]
 
 
+# In Study 3 prose the configuration that was run has one name: the tested Graphiti adapter.
+BARE_PACKAGE_NAME = re.compile(r"(?<![Tt]he tested )Graphiti|\bGraphiti(?! adapter\b)")
+
+
 def test_study3_text_never_names_the_tested_configuration_by_package_name_alone():
     text = README[README.index("## Study 3 (protocol v3)") : README.index("## Score your own memory")]
     prose = re.sub(r"```.*?```|`[^`\n]*`", "", text, flags=re.S)
-    assert not re.search(r"(?<!tested )(?<!this )Graphiti", prose)
+    assert not BARE_PACKAGE_NAME.search(prose)
+
+
+@pytest.mark.parametrize(
+    "wording",
+    [
+        "These results are scoped to this Graphiti adapter configuration.",
+        "Graphiti withheld more than Mem0.",
+        "tested Graphiti",
+        "an untested Graphiti adapter",
+    ],
+)
+def test_the_earlier_names_for_the_tested_configuration_fail(wording):
+    assert BARE_PACKAGE_NAME.search(wording)
+    assert not BARE_PACKAGE_NAME.search("the tested Graphiti adapter")
+    assert not BARE_PACKAGE_NAME.search("The tested Graphiti adapter withheld more than Mem0.")
 
 
 def test_named_protocol_files_exist():
